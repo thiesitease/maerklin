@@ -28,16 +28,17 @@ part "Eckhälfte 2" {
   haut = extrude(haut_s, 0.6 mm)
   sketch ok on xy(80.3 mm) { p = polygon([[-173.778 mm, -47.630 mm], [0.000 mm, 126.148 mm], [173.778 mm, -47.630 mm], [166.282 mm, -55.125 mm], [63.328 mm, 47.830 mm], [-63.328 mm, 47.830 mm], [-166.282 mm, -55.125 mm]]) }
   okc = cut(ok, depth: 4.8 mm, both: true)
+  // Halterung für die U-Schiene; die Wand reicht bis auf die untere Platte, damit kein Spalt offen bleibt
   sketch haenger on place(origin: [14.537 mm, 76.821 mm, 0.000 mm], z: [0.707107, -0.707107, 0.000000], x: [0.707107, 0.707107, 0.000000]) {
-    steg = polygon([[10.700 mm, 12.000 mm], [14.000 mm, 12.000 mm], [14.000 mm, 78.200 mm], [10.700 mm, 78.200 mm]])
+    steg = polygon([[10.700 mm, -15.000 mm], [14.000 mm, -15.000 mm], [14.000 mm, 78.200 mm], [10.700 mm, 78.200 mm]])
     nase = polygon([[13.800 mm, 32.200 mm], [21.500 mm, 32.200 mm], [21.500 mm, 35.000 mm], [13.800 mm, 43.000 mm]])
     zunge = polygon([[16.500 mm, 33.000 mm], [16.500 mm, 24.000 mm], [18.000 mm, 22.000 mm], [20.000 mm, 22.000 mm], [21.500 mm, 24.000 mm], [21.500 mm, 33.000 mm]])
     outline = steg + nase + zunge
   }
   haken = extrude(haenger, 200.000 mm)
-  // Steg verbindet das freie Ende der Schienenhalterung mit der gebogenen Rückwand, geschlossen von der unteren Platte bis unter den Kabelraum
+  // Steg verbindet das freie Ende der Schienenhalterung mit der gebogenen Rückwand, geschlossen von der unteren Platte bis unters Dach
   sketch strebe_s on xy(-15.000 mm) { p = polygon([[31.266 mm, 10.103 mm], [27.597 mm, 82.801 mm], [24.601 mm, 82.650 mm], [28.270 mm, 9.951 mm]]) }
-  strebe = extrude(strebe_s, 67.200 mm)
+  strebe = extrude(strebe_s, 93.200 mm)
   sketch nu on place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { p = polygon([[11.250 mm, -25.000 mm], [12.750 mm, -25.000 mm], [12.750 mm, 45.000 mm], [11.250 mm, 45.000 mm]]) }
   nut = cut(nu, depth: 2.900 mm, both: true)
   frame print_bed = place(origin: [155.959 mm, -64.600 mm, 30.000 mm], z: [0.707107, -0.707107, 0.000000])
