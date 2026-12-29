@@ -1,0 +1,22 @@
+partdown 3
+part "Kabelraum-Deckel Ecke" {
+  material "PETG"
+  color "#a8a49a"
+  made by print(walls: 3, infill: 15)
+
+  // Lose eingelegt, bündig mit dem Dach beider Eckhälften; an der Griffmulde abheben. Umgedreht drucken, ohne Stützen
+  sketch s on xy(80 mm) { p = polygon([[3755.841 mm, -0.400 mm], [3999.600 mm, -0.400 mm], [3999.600 mm, -244.159 mm], [3990.200 mm, -244.159 mm], [3990.200 mm, -99.559 mm], [3900.441 mm, -9.800 mm], [3755.841 mm, -9.800 mm]]) }
+  platte = extrude(s, 2.6 mm)
+  sketch b0 on xy(54.05 mm) { c = circle(d: 6 mm, center: [3994.000 mm, -6.000 mm]) }
+  bein0 = extrude(b0, 26.05 mm)
+  sketch b1 on xy(54.05 mm) { c = circle(d: 6 mm, center: [3777.441 mm, -5.000 mm]) }
+  bein1 = extrude(b1, 26.05 mm)
+  sketch b2 on xy(54.05 mm) { c = circle(d: 6 mm, center: [3995.000 mm, -222.559 mm]) }
+  bein2 = extrude(b2, 26.05 mm)
+  sketch b3 on xy(54.05 mm) { c = circle(d: 6 mm, center: [3952.000 mm, -48.000 mm]) }
+  bein3 = extrude(b3, 26.05 mm)
+  sketch gr on xy(81 mm) { c = circle(d: 14 mm, center: [3945.221 mm, -54.779 mm]) }
+  griff = cut(gr, depth: 6 mm, both: true)
+  frame print_bed = place(origin: [3940.000 mm, -60.000 mm, 82.600 mm], z: [0, 0, 1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,47 @@
+partdown 3
+part "Ast 7" {
+  material "PETG"
+  color "#6b4a32"
+  made by print(walls: 4, infill: 40)
+
+  // Flach gedruckter Ast: die Schichten liegen in der Biegeebene
+  sketch profil on yz {
+    z0 = rect(24 mm, 222 mm, center: [-12 mm, -121 mm], corner: 2 mm)
+    z1 = stroke([-14.0 mm, -212.0 mm], arc([-68.286 mm, -125.506 mm], through: [-39.793 mm, -166.59 mm]), width: 18 mm)
+    z2 = stroke([-63.062 mm, -132.442 mm], arc([-125.156 mm, -63.557 mm], through: [-92.837 mm, -95.962 mm]), width: 13.68 mm)
+    z3 = stroke([-117.087 mm, -71.038 mm], arc([-204.5 mm, -7.0 mm], through: [-158.925 mm, -36.026 mm]), width: 10.26 mm)
+    z4 = stroke([-18 mm, -17 mm], arc([-102.25 mm, -13 mm], through: [-59.985 mm, -12.051 mm]), width: 8 mm)
+    z5 = stroke([-102.25 mm, -13 mm], arc([-204.5 mm, -7 mm], through: [-153.555 mm, -13.067 mm]), width: 8 mm)
+    z6 = stroke([-28.845 mm, -184.764 mm], arc([-40.0 mm, -7 mm], through: [-13.091 mm, -94.544 mm]), width: 7.5 mm)
+    z7 = stroke([-51.198 mm, -149.149 mm], arc([-58.356 mm, -74.051 mm], through: [-47.267 mm, -110.884 mm]), width: 5.6 mm)
+    z8 = stroke([-58.356 mm, -74.051 mm], arc([-51.198 mm, -12.607 mm], through: [-60.921 mm, -42.614 mm]), width: 4.6 mm)
+    z9 = stroke([-58.356 mm, -74.051 mm], arc([-78.806 mm, -11.744 mm], through: [-73.565 mm, -44.534 mm]), width: 4.6 mm)
+    z10 = stroke([-88.162 mm, -101.227 mm], arc([-95.319 mm, -52.167 mm], through: [-86.835 mm, -75.981 mm]), width: 5.6 mm)
+    z11 = stroke([-95.319 mm, -52.167 mm], arc([-88.162 mm, -12.026 mm], through: [-95.755 mm, -31.381 mm]), width: 4.6 mm)
+    z12 = stroke([-95.319 mm, -52.167 mm], arc([-113.724 mm, -13.549 mm], through: [-107.611 mm, -34.33 mm]), width: 4.6 mm)
+    z13 = stroke([-129.246 mm, -59.906 mm], arc([-136.404 mm, -34.548 mm], through: [-130.289 mm, -46.511 mm]), width: 5.6 mm)
+    z14 = stroke([-136.404 mm, -34.548 mm], arc([-129.246 mm, -13.8 mm], through: [-134.9 mm, -23.458 mm]), width: 4.6 mm)
+    z15 = stroke([-136.404 mm, -34.548 mm], arc([-150.719 mm, -13.215 mm], through: [-145.268 mm, -25.027 mm]), width: 4.6 mm)
+    z16 = rect(10 mm, 9 mm, center: [-40.0 mm, -4.5 mm], corner: 1 mm)
+    z17 = rect(10 mm, 9 mm, center: [-204.5 mm, -4.5 mm], corner: 1 mm)
+    z18 = rect(10 mm, 5.0 mm, center: [-40.0 mm, 2.3 mm])
+    z19 = rect(10 mm, 5.0 mm, center: [-204.5 mm, 2.3 mm])
+    outline = z0 + z1 + z2 + z3 + z4 + z5 + z6 + z7 + z8 + z9 + z10 + z11 + z12 + z13 + z14 + z15 + z16 + z17 + z18 + z19
+  }
+  ast = extrude(profil, 12 mm, both: true)
+  // Feder, die in die Nut im Stamm greift
+  sketch feder_plan on yz(6 mm) { fe = rect(6 mm, 222 mm, center: [-3 mm, -121 mm]) }
+  feder = extrude(feder_plan, 4 mm)
+  sketch pilot0_plan on xy(4.8 mm) { p = circle(d: 2.5 mm, center: [0, -40.0 mm]) }
+  pilot0 = cut(pilot0_plan, depth: 12 mm)
+  sketch pilot1_plan on xy(4.8 mm) { p = circle(d: 2.5 mm, center: [0, -204.5 mm]) }
+  pilot1 = cut(pilot1_plan, depth: 12 mm)
+  // Hinten frei für das U-Profil an der Wand
+  sketch spar_plan on xy(-40 mm) { r = polygon([[-56.164 mm, 21.224 mm], [54.459 mm, -25.28 mm], [70.813 mm, 13.622 mm], [-39.81 mm, 60.126 mm]]) }
+  aussparung = cut(spar_plan, depth: 28 mm)
+  // Sicherungsschraube von unten durch den Stammboden
+  sketch fuss_plan on xy(-220 mm) { p = circle(d: 2.5 mm, center: [0, -3 mm]) }
+  fuss = cut(fuss_plan, depth: 12 mm)
+  frame print_bed = place(ast.left, at: [-12 mm, -121 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

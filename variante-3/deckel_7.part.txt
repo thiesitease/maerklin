@@ -1,0 +1,14 @@
+partdown 3
+part "LED-Kanal-Deckel 7" {
+  material "PETG"
+  color "#d9822b"
+  made by print(walls: 3, infill: 100)
+
+  // In den Falz unter dem Bogen drücken (Punkt Kleber). Flach drucken
+  sketch s on xy(0 mm) { p = polygon([[-44.556 mm, 71.298 mm], [-42.187 mm, 64.691 mm], [-39.520 mm, 58.198 mm], [-36.563 mm, 51.833 mm], [-33.320 mm, 45.607 mm], [-29.798 mm, 39.535 mm], [-26.005 mm, 33.629 mm], [-21.949 mm, 27.901 mm], [-17.637 mm, 22.362 mm], [-13.079 mm, 17.023 mm], [-8.284 mm, 11.897 mm], [-3.261 mm, 6.993 mm], [1.978 mm, 2.322 mm], [7.423 mm, -2.108 mm], [13.063 mm, -6.286 mm], [18.887 mm, -10.204 mm], [24.882 mm, -13.855 mm], [31.037 mm, -17.231 mm], [37.338 mm, -20.325 mm], [43.772 mm, -23.130 mm], [50.327 mm, -25.640 mm], [56.989 mm, -27.852 mm], [63.744 mm, -29.759 mm], [70.578 mm, -31.359 mm], [77.478 mm, -32.647 mm], [76.495 mm, -38.668 mm], [69.324 mm, -37.329 mm], [62.220 mm, -35.666 mm], [55.199 mm, -33.683 mm], [48.275 mm, -31.385 mm], [41.462 mm, -28.775 mm], [34.774 mm, -25.860 mm], [28.225 mm, -22.645 mm], [21.829 mm, -19.136 mm], [15.597 mm, -15.341 mm], [9.544 mm, -11.268 mm], [3.682 mm, -6.926 mm], [-1.978 mm, -2.322 mm], [-7.423 mm, 2.533 mm], [-12.643 mm, 7.630 mm], [-17.627 mm, 12.958 mm], [-22.365 mm, 18.507 mm], [-26.846 mm, 24.264 mm], [-31.062 mm, 30.218 mm], [-35.004 mm, 36.357 mm], [-38.665 mm, 42.668 mm], [-42.035 mm, 49.138 mm], [-45.109 mm, 55.754 mm], [-47.881 mm, 62.503 mm], [-50.344 mm, 69.370 mm]]) }
+  deckel = extrude(s, 0.75 mm)
+  sketch m on xy(2 mm) { c = circle(d: 3 mm, center: [0.000 mm, 0.000 mm]) }
+  mc = cut(m, depth: 3 mm)
+  frame print_bed = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Sicherungskeil" {
+  material "PETG"
+  color "#6b4a32"
+  made by print(walls: 3, infill: 30)
+
+  // Nach dem Einhängen von außen unter die Schiene schieben. Auf der Seite drucken
+  sketch k on xz { p = polygon([[-52.000 mm, -5.950 mm], [44.000 mm, -5.950 mm], [44.000 mm, 11.400 mm], [-52.000 mm, 11.950 mm]]) }
+  keil = extrude(k, 9.2 mm, both: true)
+  frame print_bed = place(origin: [0 mm, 4.6 mm, 3 mm], z: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

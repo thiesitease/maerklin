@@ -1,0 +1,110 @@
+partdown 3
+part "Strecke 3" {
+  material "PETG"
+  color "#8d8a82"
+  made by print(walls: 3, infill: 25)
+
+  param gleis = 12.4 mm in 11.5..13.5 mm "Rinnenbreite (Schwellen)"
+  param tiefe = 1.4 mm in 1..1.8 mm "Rinnentiefe"
+  param lippe = 0.35 mm in 0..0.6 mm "Haltenase je Seite"
+  param gelaender = 10 mm in 8..20 mm "Höhe des Geländers"
+  // Zweigleisige Gerade, Gleise mittig mit je 25 mm Rand, Gleisabstand 25 mm; hinten 5 mm in den Wandabsatz
+  sketch plan on xy {
+    d = polygon([[-853.0 mm, 5 mm], [-603.0 mm, 5 mm], [-603.0 mm, -70.0 mm], [-853.0 mm, -70.0 mm]])
+  }
+  bett = extrude(plan, 12 mm)
+  // Schrauben in den Rinnen, unsichtbar unter den Gleisen
+  halter_schraube = hole(bett.end, at: [[-728.0 mm, -20 mm], [-728.0 mm, -45 mm]], d: 3.4 mm, countersink_d: 6.4 mm + 2 * tiefe)
+  // Tasche unten für die breite Lasche unter beiden Gleisen
+  sketch bt0_plan on xy { t = polygon([[-873.1 mm, -14.4 mm], [-832.9 mm, -14.4 mm], [-832.9 mm, -50.6 mm], [-873.1 mm, -50.6 mm]]) }
+  bt0 = cut(bt0_plan, depth: 6 mm, both: true)
+  sketch bk00_plan on xy(5.2 mm) { k = circle(d: 1.8 mm, center: [-843.0 mm, -20 mm]) }
+  bk00 = cut(bk00_plan, depth: 2.4 mm)
+  sketch bk01_plan on xy(5.2 mm) { k = circle(d: 1.8 mm, center: [-843.0 mm, -45 mm]) }
+  bk01 = cut(bk01_plan, depth: 2.4 mm)
+  // Tasche unten für die breite Lasche unter beiden Gleisen
+  sketch bt1_plan on xy { t = polygon([[-623.1 mm, -14.4 mm], [-582.9 mm, -14.4 mm], [-582.9 mm, -50.6 mm], [-623.1 mm, -50.6 mm]]) }
+  bt1 = cut(bt1_plan, depth: 6 mm, both: true)
+  sketch bk10_plan on xy(5.2 mm) { k = circle(d: 1.8 mm, center: [-613.0 mm, -20 mm]) }
+  bk10 = cut(bk10_plan, depth: 2.4 mm)
+  sketch bk11_plan on xy(5.2 mm) { k = circle(d: 1.8 mm, center: [-613.0 mm, -45 mm]) }
+  bk11 = cut(bk11_plan, depth: 2.4 mm)
+  // Eingelassene Gleisrinne: oben eine kleine Nase, die die Schwellen festhält
+  sketch rinne0_plan on xy(12 mm) {
+    r0 = stroke([-861.0 mm, -20.0 mm], line([-595.0 mm, -20.0 mm]), width: gleis - 2 * lippe)
+    r1 = stroke([-861.0 mm, -45.0 mm], line([-595.0 mm, -45.0 mm]), width: gleis - 2 * lippe)
+    outline = r0 + r1
+  }
+  rinne0 = cut(rinne0_plan, depth: tiefe)
+  sketch rinne1_plan on xy(11.6 mm) {
+    r0 = stroke([-861.0 mm, -20.0 mm], line([-595.0 mm, -20.0 mm]), width: gleis)
+    r1 = stroke([-861.0 mm, -45.0 mm], line([-595.0 mm, -45.0 mm]), width: gleis)
+    outline = r0 + r1
+  }
+  rinne1 = cut(rinne1_plan, depth: tiefe - 0.4 mm)
+  // why: Nutzerwunsch: festes Geländer als Wand mit Dreiecken, Spitze oben, druckt ohne Stützen und Brücken
+  let oh = min(gelaender - 3 mm, 7 mm)
+  sketch wand_plan on xy(11.0 mm) { w = stroke([-851.7 mm, -68.9 mm], line([-604.3 mm, -68.9 mm]), width: 1.8 mm) }
+  wand = extrude(wand_plan, gelaender + 1 mm)
+  sketch wand_o0_plan on place(origin: [-845.150 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o0 = cut(wand_o0_plan, depth: 5 mm, both: true)
+  sketch wand_o1_plan on place(origin: [-833.993 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o1 = cut(wand_o1_plan, depth: 5 mm, both: true)
+  sketch wand_o2_plan on place(origin: [-822.836 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o2 = cut(wand_o2_plan, depth: 5 mm, both: true)
+  sketch wand_o3_plan on place(origin: [-811.679 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o3 = cut(wand_o3_plan, depth: 5 mm, both: true)
+  sketch wand_o4_plan on place(origin: [-800.521 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o4 = cut(wand_o4_plan, depth: 5 mm, both: true)
+  sketch wand_o5_plan on place(origin: [-789.364 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o5 = cut(wand_o5_plan, depth: 5 mm, both: true)
+  sketch wand_o6_plan on place(origin: [-778.207 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o6 = cut(wand_o6_plan, depth: 5 mm, both: true)
+  sketch wand_o7_plan on place(origin: [-767.050 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o7 = cut(wand_o7_plan, depth: 5 mm, both: true)
+  sketch wand_o8_plan on place(origin: [-755.893 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o8 = cut(wand_o8_plan, depth: 5 mm, both: true)
+  sketch wand_o9_plan on place(origin: [-744.736 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o9 = cut(wand_o9_plan, depth: 5 mm, both: true)
+  sketch wand_o10_plan on place(origin: [-733.579 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o10 = cut(wand_o10_plan, depth: 5 mm, both: true)
+  sketch wand_o11_plan on place(origin: [-722.421 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o11 = cut(wand_o11_plan, depth: 5 mm, both: true)
+  sketch wand_o12_plan on place(origin: [-711.264 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o12 = cut(wand_o12_plan, depth: 5 mm, both: true)
+  sketch wand_o13_plan on place(origin: [-700.107 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o13 = cut(wand_o13_plan, depth: 5 mm, both: true)
+  sketch wand_o14_plan on place(origin: [-688.950 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o14 = cut(wand_o14_plan, depth: 5 mm, both: true)
+  sketch wand_o15_plan on place(origin: [-677.793 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o15 = cut(wand_o15_plan, depth: 5 mm, both: true)
+  sketch wand_o16_plan on place(origin: [-666.636 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o16 = cut(wand_o16_plan, depth: 5 mm, both: true)
+  sketch wand_o17_plan on place(origin: [-655.479 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o17 = cut(wand_o17_plan, depth: 5 mm, both: true)
+  sketch wand_o18_plan on place(origin: [-644.321 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o18 = cut(wand_o18_plan, depth: 5 mm, both: true)
+  sketch wand_o19_plan on place(origin: [-633.164 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o19 = cut(wand_o19_plan, depth: 5 mm, both: true)
+  sketch wand_o20_plan on place(origin: [-622.007 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o20 = cut(wand_o20_plan, depth: 5 mm, both: true)
+  sketch wand_o21_plan on place(origin: [-610.850 mm, -68.900 mm, 12 mm], z: [0.00000, -1.00000, 0], x: [1.00000, 0.00000, 0]) { d = polygon([[-oh * 0.65, 1.2 mm], [oh * 0.65, 1.2 mm], [0 mm, 1.2 mm + oh]]) }
+  wand_o21 = cut(wand_o21_plan, depth: 5 mm, both: true)
+  // Lochraster alle 50 mm für die Ablagetunnel
+  sketch raster_plan on xy(12 mm) {
+    l0 = circle(d: 3.2 mm, center: [-828 mm, 1.5 mm])
+    l1 = circle(d: 3.2 mm, center: [-828 mm, -65.0 mm])
+    l2 = circle(d: 3.2 mm, center: [-778 mm, 1.5 mm])
+    l3 = circle(d: 3.2 mm, center: [-778 mm, -65.0 mm])
+    l4 = circle(d: 3.2 mm, center: [-728 mm, 1.5 mm])
+    l5 = circle(d: 3.2 mm, center: [-728 mm, -65.0 mm])
+    l6 = circle(d: 3.2 mm, center: [-678 mm, 1.5 mm])
+    l7 = circle(d: 3.2 mm, center: [-678 mm, -65.0 mm])
+    l8 = circle(d: 3.2 mm, center: [-628 mm, 1.5 mm])
+    l9 = circle(d: 3.2 mm, center: [-628 mm, -65.0 mm])
+    outline = l0 + l1 + l2 + l3 + l4 + l5 + l6 + l7 + l8 + l9
+  }
+  raster = cut(raster_plan, depth: 5.5 mm)
+  frame print_bed = place(bett.start, at: [-728.0 mm, -30 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,43 @@
+partdown 3
+part "Stütze Wandseite" {
+  material "PETG"
+  color "#6b4a32"
+  // Flach auf dem Rücken gedruckt, ohne Stützmaterial
+  made by print(walls: 4, infill: 40)
+
+  // Breiter Fuß, verschraubt: hält die Scheibe gegen Kippen
+  sketch fuss_plan on xy { f = polygon([[-30 mm, -4.5 mm], [30 mm, -4.5 mm], [30 mm, 5 mm], [-30 mm, 5 mm]]) }
+  fuss = extrude(fuss_plan, 5 mm)
+  // Verästelter Stamm, trägt die Scheibe
+  sketch baum_plan on xz(-0.1 mm) {
+    s0 = stroke([0 mm, 4 mm], line([0 mm, 46 mm]), width: 6 mm)
+    s1 = stroke([-18 mm, 4 mm], line([0 mm, 32 mm]), width: 3.2 mm)
+    s2 = stroke([18 mm, 4 mm], line([0 mm, 32 mm]), width: 3.2 mm)
+    s3 = stroke([0 mm, 40 mm], line([-10 mm, 94 mm]), width: 3.2 mm)
+    s4 = stroke([0 mm, 40 mm], line([10 mm, 94 mm]), width: 3.2 mm)
+    s5 = stroke([0 mm, 44 mm], line([0 mm, 94 mm]), width: 3.6 mm)
+    s6 = stroke([-5 mm, 67 mm], line([-14.5 mm, 93 mm]), width: 2.2 mm)
+    s7 = stroke([5 mm, 67 mm], line([14.5 mm, 93 mm]), width: 2.2 mm)
+    s8 = stroke([-4 mm, 62 mm], line([-1 mm, 93 mm]), width: 2 mm)
+    s9 = stroke([4 mm, 62 mm], line([1 mm, 93 mm]), width: 2 mm)
+    s10 = stroke([-16 mm, 94 mm], line([16 mm, 94 mm]), width: 4 mm)
+    outline = s0 + s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8 + s9 + s10
+  }
+  baum = extrude(baum_plan, 4.6 mm)
+  // Zapfen in die Scheibe (kleben)
+  sketch zapfen_plan on xz(-0.1 mm) {
+    l = polygon([[-12 mm, 95.5 mm], [-6 mm, 95.5 mm], [-6 mm, 98 mm], [-12 mm, 98 mm]])
+    r = polygon([[6 mm, 95.5 mm], [12 mm, 95.5 mm], [12 mm, 98 mm], [6 mm, 98 mm]])
+    outline = l + r
+  }
+  zapfen = extrude(zapfen_plan, 4.6 mm)
+  // Schraubenlöcher für 4 x 10 Linsenkopf ins Lochraster
+  sketch loch_plan on xy {
+    a = circle(d: 4.2 mm, center: [-25 mm, 1.5 mm])
+    b = circle(d: 4.2 mm, center: [25 mm, 1.5 mm])
+    outline = a + b
+  }
+  loecher = cut(loch_plan, depth: 12 mm, both: true)
+  frame print_bed = place(baum.start, at: [0, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

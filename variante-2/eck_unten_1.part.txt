@@ -1,0 +1,34 @@
+partdown 3
+part "Ecke unten 1" {
+  material "PETG"
+  color "#8d8a82"
+  made by print(walls: 3, infill: 12)
+
+  // Mit Abschluss bis an beide Wände; aufrecht auf der geraden Stirnseite drucken, ohne Stützen
+  sketch q on place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, -4.000 mm], [13.500 mm, -4.000 mm], [13.500 mm, 0.000 mm], [5.850 mm, 0.000 mm], [5.850 mm, -0.400 mm], [6.200 mm, -0.400 mm], [6.200 mm, -1.400 mm], [-6.200 mm, -1.400 mm], [-6.200 mm, -0.400 mm], [-5.850 mm, -0.400 mm], [-5.850 mm, 0.000 mm], [-10.700 mm, 0.000 mm]])
+    rinne = polygon([[-14.500 mm, -4.000 mm], [-10.500 mm, -4.000 mm], [-10.500 mm, -2.000 mm], [-14.500 mm, -2.000 mm]])
+    nase = polygon([[-14.500 mm, -2.200 mm], [-13.300 mm, -2.200 mm], [-13.300 mm, 1.000 mm], [-14.500 mm, 1.000 mm]])
+    hinten = polygon([[10.500 mm, -16.000 mm], [13.500 mm, -16.000 mm], [13.500 mm, 36.000 mm], [10.500 mm, 36.000 mm]])
+    outline = boden + rinne + nase + hinten
+  }
+  zug = sweep(q, along: helix(pitch: 0.001 mm, turns: 0.125, about: place(origin: [0.000 mm, -195.000 mm, 0.000 mm], z: [0, 0, 1]), hand: left))
+  sketch ab on xy(-15.980 mm) { p = polygon([[0.000 mm, 23.600 mm], [0.000 mm, 12.000 mm], [6.773 mm, 11.889 mm], [13.538 mm, 11.557 mm], [20.290 mm, 11.003 mm], [27.019 mm, 10.229 mm], [33.719 mm, 9.235 mm], [40.384 mm, 8.023 mm], [47.005 mm, 6.593 mm], [53.576 mm, 4.947 mm], [60.089 mm, 3.087 mm], [66.538 mm, 1.015 mm], [72.916 mm, -1.267 mm], [79.215 mm, -3.757 mm], [85.430 mm, -6.451 mm], [91.554 mm, -9.347 mm], [97.579 mm, -12.442 mm], [103.500 mm, -15.733 mm], [109.310 mm, -19.215 mm], [115.003 mm, -22.886 mm], [120.573 mm, -26.741 mm], [126.014 mm, -30.776 mm], [131.319 mm, -34.987 mm], [136.485 mm, -39.369 mm], [141.504 mm, -43.918 mm], [146.371 mm, -48.629 mm], [218.600 mm, 23.600 mm]]) }
+  abschluss = extrude(ab, 2 mm)
+  sketch a00 on place(origin: [0.000 mm, -8.200 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[3.400 mm, -5.000 mm], [4.600 mm, -5.000 mm], [4.600 mm, -2.600 mm], [5.100 mm, -2.600 mm], [5.100 mm, -0.800 mm], [3.400 mm, -0.800 mm]]) }
+  a00c = cut(a00, depth: 3.3 mm, both: true)
+  sketch a01 on place(origin: [0.000 mm, 8.200 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[3.400 mm, -5.000 mm], [4.600 mm, -5.000 mm], [4.600 mm, -2.600 mm], [5.100 mm, -2.600 mm], [5.100 mm, -0.800 mm], [3.400 mm, -0.800 mm]]) }
+  a01c = cut(a01, depth: 3.3 mm, both: true)
+  sketch b00 on place(origin: [143.684 mm, -51.316 mm, 0.000 mm], z: [0.707107, 0.707107, 0.000000], x: [-0.707107, 0.707107, 0.000000]) { p = polygon([[3.400 mm, -5.000 mm], [4.600 mm, -5.000 mm], [4.600 mm, -2.600 mm], [5.100 mm, -2.600 mm], [5.100 mm, -0.800 mm], [3.400 mm, -0.800 mm]]) }
+  b00c = cut(b00, depth: 3.3 mm, both: true)
+  sketch b01 on place(origin: [132.088 mm, -62.912 mm, 0.000 mm], z: [0.707107, 0.707107, 0.000000], x: [-0.707107, 0.707107, 0.000000]) { p = polygon([[3.400 mm, -5.000 mm], [4.600 mm, -5.000 mm], [4.600 mm, -2.600 mm], [5.100 mm, -2.600 mm], [5.100 mm, -0.800 mm], [3.400 mm, -0.800 mm]]) }
+  b01c = cut(b01, depth: 3.3 mm, both: true)
+  sketch au on xy(-16.000 mm) { c = circle(d: 9 mm, center: [80.746 mm, -0.061 mm]) }
+  auge = extrude(au, 52.000 mm)
+  sketch lo on xy(46.000 mm) { c = circle(d: 3.4 mm, center: [80.746 mm, -0.061 mm]) }
+  loch = cut(lo, depth: 72.000 mm)
+  sketch mu on xy(-13 mm) { c = circle(d: 7 mm, center: [80.746 mm, -0.061 mm]) }
+  muc = cut(mu, depth: 6 mm)
+  frame print_bed = place(origin: [0.000 mm, 0.000 mm, 10.000 mm], z: [-1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

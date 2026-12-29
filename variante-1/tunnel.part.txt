@@ -1,0 +1,51 @@
+partdown 3
+part "Ablagetunnel" {
+  material "PETG"
+  color "#6b4a32"
+  // Auf der Stirnseite gedruckt: ohne Stützmaterial
+  made by print(walls: 3, infill: 25)
+
+  // Rundes Gewölbe: Portale 59 mm breit, mittig über beiden Gleisen
+  sketch mantel_plan on yz { m = polygon([[-67.6 mm, 0 mm], [4 mm, 0 mm], [4 mm, 50 mm], [-67.6 mm, 50 mm]]) }
+  mantel = extrude(mantel_plan, 120 mm, both: true)
+  sketch bogen_plan on yz {
+    r = polygon([[-62 mm, -1 mm], [-3 mm, -1 mm], [-3 mm, 20.1 mm], [-62 mm, 20.1 mm]])
+    k = circle(d: 59 mm, center: [-32.5 mm, 20.1 mm])
+    outline = r + k
+  }
+  bogen = cut(bogen_plan, depth: 130 mm, both: true)
+  // Ablagedeck, 50 mm lichte Höhe über dem Bett
+  sketch deck_plan on xy(50 mm) { d = polygon([[-60 mm, -70 mm], [60 mm, -70 mm], [60 mm, 5 mm], [-60 mm, 5 mm]]) }
+  deck = extrude(deck_plan, 3 mm)
+  // Rand, damit nichts herunterrollt
+  sketch rand_plan on xy(53 mm) {
+    h = polygon([[-60 mm, 3.4 mm], [60 mm, 3.4 mm], [60 mm, 5 mm], [-60 mm, 5 mm]])
+    v = polygon([[-60 mm, -70 mm], [60 mm, -70 mm], [60 mm, -68.4 mm], [-60 mm, -68.4 mm]])
+    outline = h + v
+  }
+  rand = extrude(rand_plan, 4 mm)
+  sketch stirn_plan on xy(53 mm) {
+    l = polygon([[-60 mm, -68.6 mm], [-58.4 mm, -68.6 mm], [-58.4 mm, 3.6 mm], [-60 mm, 3.6 mm]])
+    r = polygon([[58.4 mm, -68.6 mm], [60 mm, -68.6 mm], [60 mm, 3.6 mm], [58.4 mm, 3.6 mm]])
+    outline = l + r
+  }
+  stirnrand = extrude(stirn_plan, 2.5 mm)
+  // Spitze Fenster passend zum Baum, ohne Brücken druckbar
+  sketch fenster_plan on xz {
+    f0 = polygon([[-42 mm, 25 mm], [-25 mm, 8 mm], [-19 mm, 8 mm], [-2 mm, 25 mm], [-19 mm, 42 mm], [-25 mm, 42 mm]])
+    f1 = polygon([[2 mm, 25 mm], [19 mm, 8 mm], [25 mm, 8 mm], [42 mm, 25 mm], [25 mm, 42 mm], [19 mm, 42 mm]])
+    outline = f0 + f1
+  }
+  fenster = cut(fenster_plan, depth: 130 mm, both: true)
+  // Sacklöcher für die Steckstifte, Abstand 100 mm
+  sketch stift_plan on xy {
+    s0 = circle(d: 3.2 mm, center: [-50 mm, 1.5 mm])
+    s1 = circle(d: 3.2 mm, center: [50 mm, 1.5 mm])
+    s2 = circle(d: 3.2 mm, center: [-50 mm, -65.0 mm])
+    s3 = circle(d: 3.2 mm, center: [50 mm, -65.0 mm])
+    outline = s0 + s1 + s2 + s3
+  }
+  stiftloecher = cut(stift_plan, depth: 11 mm, both: true)
+  frame print_bed = place(mantel.left, at: [-60 mm, 1.5 mm, 4 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

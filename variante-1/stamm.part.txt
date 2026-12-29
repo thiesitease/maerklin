@@ -1,0 +1,42 @@
+partdown 3
+part "Stamm" {
+  material "PETG"
+  color "#59402c"
+  made by print(walls: 5, infill: 40)
+
+  // Steht an der Wand; die sieben Äste werden von oben in die Nuten geschoben
+  // Stehend drucken: alle Nuten sind dann senkrechte Wände ohne Stützen
+  sketch quer on xy(-242 mm) {
+    q = polygon([[-83.065 mm, 0 mm], [83.065 mm, 0 mm], [91.992 mm, -25 mm], [-91.992 mm, -25 mm]])
+  }
+  stamm = extrude(quer, 234 mm)
+  // Senklöcher im Boden: Schraube 3 x 20 in jeden Astfuß
+  fussloecher = hole(stamm.start, at: [[-67.767 mm, -10.424 mm, -242 mm], [-45.031 mm, -10.817 mm, -242 mm], [-22.546 mm, -10.95 mm, -242 mm], [0.0 mm, -11.0 mm, -242 mm], [22.546 mm, -10.95 mm, -242 mm], [45.031 mm, -10.817 mm, -242 mm], [67.163 mm, -10.766 mm, -242 mm]], d: 3.4 mm, countersink_d: 6.5 mm)
+  sketch nut0_plan on xy(-8 mm) { n = polygon([[-60.872 mm, -11.491 mm], [-74.125 mm, -1.83 mm], [-77.895 mm, -7.002 mm], [-74.662 mm, -9.358 mm], [-97.518 mm, -40.712 mm], [-87.498 mm, -48.016 mm]]) }
+  nut0 = cut(nut0_plan, depth: 224 mm)
+  sketch nut1_plan on xy(-8 mm) { n = polygon([[-38.109 mm, -9.943 mm], [-53.51 mm, -4.306 mm], [-55.71 mm, -10.317 mm], [-51.953 mm, -11.691 mm], [-65.289 mm, -48.128 mm], [-53.644 mm, -52.39 mm]]) }
+  nut1 = cut(nut1_plan, depth: 224 mm)
+  sketch nut2_plan on xy(-8 mm) { n = polygon([[-15.867 mm, -8.932 mm], [-31.993 mm, -5.947 mm], [-33.158 mm, -12.24 mm], [-29.225 mm, -12.968 mm], [-36.288 mm, -51.119 mm], [-24.095 mm, -53.377 mm]]) }
+  nut2 = cut(nut2_plan, depth: 224 mm)
+  sketch nut3_plan on xy(-8 mm) { n = polygon([[-6.2 mm, -7.8 mm], [10.2 mm, -7.8 mm], [10.2 mm, -14.2 mm], [6.2 mm, -14.2 mm], [6.2 mm, -53.0 mm], [-6.2 mm, -53.0 mm]]) }
+  nut3 = cut(nut3_plan, depth: 224 mm)
+  sketch nut4_plan on xy(-8 mm) { n = polygon([[15.867 mm, -8.932 mm], [31.993 mm, -5.947 mm], [33.158 mm, -12.24 mm], [29.225 mm, -12.968 mm], [36.288 mm, -51.119 mm], [24.095 mm, -53.377 mm]]) }
+  nut4 = cut(nut4_plan, depth: 224 mm)
+  sketch nut5_plan on xy(-8 mm) { n = polygon([[38.109 mm, -9.943 mm], [53.51 mm, -4.306 mm], [55.71 mm, -10.317 mm], [51.953 mm, -11.691 mm], [65.289 mm, -48.128 mm], [53.644 mm, -52.39 mm]]) }
+  nut5 = cut(nut5_plan, depth: 224 mm)
+  sketch nut6_plan on xy(-8 mm) { n = polygon([[60.207 mm, -10.218 mm], [75.325 mm, -3.863 mm], [77.806 mm, -9.763 mm], [74.118 mm, -11.313 mm], [89.154 mm, -47.081 mm], [77.723 mm, -51.886 mm]]) }
+  nut6 = cut(nut6_plan, depth: 224 mm)
+  // Hinten ausgespart für das wahlweise U-Profil; darunter liegt der Stamm wieder an der Wand an
+  sketch spar_plan on xy(-40 mm) { r = polygon([[-88.065 mm, -10.2 mm], [88.065 mm, -10.2 mm], [88.065 mm, 2 mm], [-88.065 mm, 2 mm]]) }
+  aussparung = cut(spar_plan, depth: 28 mm)
+  // Zunge, die von oben in das U-Profil greift
+  sketch zunge_plan on xy(-51 mm) { z = polygon([[-81.065 mm, -7.7 mm], [81.065 mm, -7.7 mm], [81.065 mm, -2.3 mm], [-81.065 mm, -2.3 mm]]) }
+  zunge = extrude(zunge_plan, 11 mm)
+  // Vier Wandschrauben, vor dem Einschieben der Äste eindrehen
+  wand0 = hole(stamm.near([-11.0 mm, -25 mm, -30 mm]), at: [-11.0 mm, -25 mm, -30 mm], d: 5 mm, countersink_d: 9.5 mm)
+  wand1 = hole(stamm.near([-11.0 mm, -25 mm, -200 mm]), at: [-11.0 mm, -25 mm, -200 mm], d: 5 mm, countersink_d: 9.5 mm)
+  wand2 = hole(stamm.near([13.0 mm, -25 mm, -30 mm]), at: [13.0 mm, -25 mm, -30 mm], d: 5 mm, countersink_d: 9.5 mm)
+  wand3 = hole(stamm.near([13.0 mm, -25 mm, -200 mm]), at: [13.0 mm, -25 mm, -200 mm], d: 5 mm, countersink_d: 9.5 mm)
+  frame print_bed = place(stamm.start, at: [0 mm, -2 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

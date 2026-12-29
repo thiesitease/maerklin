@@ -1,0 +1,48 @@
+partdown 3
+part "Front Gleiswechsel B" {
+  material "PETG"
+  color "#c9b38c"
+  made by print(walls: 2, infill: 15)
+
+  // Abnehmbar: anheben, unten herausschwenken. Flach drucken
+  sketch pl on xz(37.117 mm) { r = polygon([[0.400 mm, -1.900 mm], [299.600 mm, -1.900 mm], [299.600 mm, 76.500 mm], [0.400 mm, 76.500 mm]]) }
+  platte = extrude(pl, 2.2 mm, both: true)
+  // Vorderseite bündig mit Dachblende und Bodennase
+  sketch au on xz(38.867 mm) { r = polygon([[0.400 mm, 1.400 mm], [299.600 mm, 1.400 mm], [299.600 mm, 69.500 mm], [0.400 mm, 69.500 mm]]) }
+  aufdickung = extrude(au, 1.5 mm, both: true)
+  sketch fe0 on xz(37.617 mm) { t = polygon([[19.000 mm, 4.000 mm], [53.000 mm, 4.000 mm], [81.000 mm, 32.000 mm], [47.000 mm, 32.000 mm]]) }
+  fen0 = cut(fe0, depth: 5 mm, both: true)
+  sketch fe1 on xz(37.617 mm) { t = polygon([[59.000 mm, 4.000 mm], [93.000 mm, 4.000 mm], [121.000 mm, 32.000 mm], [87.000 mm, 32.000 mm]]) }
+  fen1 = cut(fe1, depth: 5 mm, both: true)
+  sketch fe2 on xz(37.617 mm) { t = polygon([[99.000 mm, 4.000 mm], [133.000 mm, 4.000 mm], [161.000 mm, 32.000 mm], [127.000 mm, 32.000 mm]]) }
+  fen2 = cut(fe2, depth: 5 mm, both: true)
+  sketch fe3 on xz(37.617 mm) { t = polygon([[139.000 mm, 4.000 mm], [173.000 mm, 4.000 mm], [201.000 mm, 32.000 mm], [167.000 mm, 32.000 mm]]) }
+  fen3 = cut(fe3, depth: 5 mm, both: true)
+  sketch fe4 on xz(37.617 mm) { t = polygon([[179.000 mm, 4.000 mm], [213.000 mm, 4.000 mm], [241.000 mm, 32.000 mm], [207.000 mm, 32.000 mm]]) }
+  fen4 = cut(fe4, depth: 5 mm, both: true)
+  sketch fe5 on xz(37.617 mm) { t = polygon([[219.000 mm, 4.000 mm], [253.000 mm, 4.000 mm], [281.000 mm, 32.000 mm], [247.000 mm, 32.000 mm]]) }
+  fen5 = cut(fe5, depth: 5 mm, both: true)
+  sketch fe6 on xz(37.617 mm) { t = polygon([[19.000 mm, 44.000 mm], [53.000 mm, 44.000 mm], [81.000 mm, 72.000 mm], [47.000 mm, 72.000 mm]]) }
+  fen6 = cut(fe6, depth: 5 mm, both: true)
+  sketch fe7 on xz(37.617 mm) { t = polygon([[59.000 mm, 44.000 mm], [93.000 mm, 44.000 mm], [121.000 mm, 72.000 mm], [87.000 mm, 72.000 mm]]) }
+  fen7 = cut(fe7, depth: 5 mm, both: true)
+  sketch fe8 on xz(37.617 mm) { t = polygon([[99.000 mm, 44.000 mm], [133.000 mm, 44.000 mm], [161.000 mm, 72.000 mm], [127.000 mm, 72.000 mm]]) }
+  fen8 = cut(fe8, depth: 5 mm, both: true)
+  sketch fe9 on xz(37.617 mm) { t = polygon([[139.000 mm, 44.000 mm], [173.000 mm, 44.000 mm], [201.000 mm, 72.000 mm], [167.000 mm, 72.000 mm]]) }
+  fen9 = cut(fe9, depth: 5 mm, both: true)
+  sketch fe10 on xz(37.617 mm) { t = polygon([[179.000 mm, 44.000 mm], [213.000 mm, 44.000 mm], [241.000 mm, 72.000 mm], [207.000 mm, 72.000 mm]]) }
+  fen10 = cut(fe10, depth: 5 mm, both: true)
+  sketch fe11 on xz(37.617 mm) { t = polygon([[219.000 mm, 44.000 mm], [253.000 mm, 44.000 mm], [281.000 mm, 72.000 mm], [247.000 mm, 72.000 mm]]) }
+  fen11 = cut(fe11, depth: 5 mm, both: true)
+  // Kappen über den raumseitigen Weichenantrieben
+  sketch ka0 on yz(38.574 mm) { p = polygon([[-38.117 mm, -1.900 mm], [-45.617 mm, -1.900 mm], [-47.617 mm, 0.100 mm], [-47.617 mm, 10.500 mm], [-45.617 mm, 12.500 mm], [-38.117 mm, 12.500 mm]]) }
+  kappe0 = extrude(ka0, 112.626 mm)
+  sketch ka1 on yz(38.574 mm) { p = polygon([[-38.117 mm, 34.000 mm], [-45.617 mm, 34.000 mm], [-47.617 mm, 36.000 mm], [-47.617 mm, 50.500 mm], [-45.617 mm, 52.500 mm], [-38.117 mm, 52.500 mm]]) }
+  kappe1 = extrude(ka1, 112.626 mm)
+  sketch hk0 on xy(4.400 mm) { p = polygon([[39.774 mm, -46.117 mm], [150.000 mm, -46.117 mm], [150.000 mm, -30.117 mm], [39.774 mm, -30.117 mm]]) }
+  hk0c = cut(hk0, depth: 11.800 mm, both: true)
+  sketch hk1 on xy(42.850 mm) { p = polygon([[39.774 mm, -46.117 mm], [150.000 mm, -46.117 mm], [150.000 mm, -30.117 mm], [39.774 mm, -30.117 mm]]) }
+  hk1c = cut(hk1, depth: 14.900 mm, both: true)
+  frame print_bed = place(origin: [150.000 mm, -36.017 mm, 60.000 mm], z: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

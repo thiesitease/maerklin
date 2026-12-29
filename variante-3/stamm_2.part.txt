@@ -1,0 +1,45 @@
+partdown 3
+part "Stamm 2" {
+  material "PETG"
+  color "#59402c"
+  made by print(walls: 4, infill: 20)
+
+  // Steht an der Wand; die vier Äste werden von oben in die Nuten geschoben
+  sketch q on xy(-200 mm) { h = polygon([[-43.963 mm, -13.800 mm], [-43.378 mm, -19.375 mm], [-42.088 mm, -24.830 mm], [-40.115 mm, -30.078 mm], [-37.491 mm, -35.031 mm], [-34.258 mm, -39.611 mm], [-30.470 mm, -43.743 mm], [-26.186 mm, -47.359 mm], [-21.478 mm, -50.402 mm], [-16.421 mm, -52.821 mm], [-11.098 mm, -54.577 mm], [-5.594 mm, -55.643 mm], [0.000 mm, -56.000 mm], [5.594 mm, -55.643 mm], [11.098 mm, -54.577 mm], [16.421 mm, -52.821 mm], [21.478 mm, -50.402 mm], [26.186 mm, -47.359 mm], [30.470 mm, -43.743 mm], [34.258 mm, -39.611 mm], [37.491 mm, -35.031 mm], [40.115 mm, -30.078 mm], [42.088 mm, -24.830 mm], [43.378 mm, -19.375 mm], [43.963 mm, -13.800 mm]]) }
+  stamm = extrude(q, 172 mm)
+  sketch nut0_plan on xy(-28 mm) { n = polygon([[-18.295 mm, -15.979 mm], [-55.297 mm, -35.850 mm], [-50.424 mm, -44.924 mm], [-13.421 mm, -25.053 mm]]) }
+  nut0 = cut(nut0_plan, depth: 162 mm)
+  sketch f0 on xy(-187 mm) { c = circle(d: 3.4 mm, center: [-25.109 mm, -25.484 mm]) }
+  fl0 = cut(f0, depth: 20 mm)
+  sketch fk0 on xy(-196 mm) { c = circle(d: 6.6 mm, center: [-25.109 mm, -25.484 mm]) }
+  fk0c = cut(fk0, depth: 8 mm)
+  sketch nut1_plan on xy(-28 mm) { n = polygon([[-10.267 mm, -27.656 mm], [-22.751 mm, -67.758 mm], [-12.917 mm, -70.819 mm], [-0.433 mm, -30.717 mm]]) }
+  nut1 = cut(nut1_plan, depth: 162 mm)
+  sketch f1 on xy(-187 mm) { c = circle(d: 3.4 mm, center: [-8.471 mm, -39.212 mm]) }
+  fl1 = cut(f1, depth: 20 mm)
+  sketch fk1 on xy(-196 mm) { c = circle(d: 6.6 mm, center: [-8.471 mm, -39.212 mm]) }
+  fk1c = cut(fk1, depth: 8 mm)
+  sketch nut2_plan on xy(-28 mm) { n = polygon([[2.253 mm, -30.586 mm], [18.583 mm, -69.282 mm], [28.072 mm, -65.277 mm], [11.743 mm, -26.582 mm]]) }
+  nut2 = cut(nut2_plan, depth: 162 mm)
+  sketch f2 on xy(-187 mm) { c = circle(d: 3.4 mm, center: [11.081 mm, -38.258 mm]) }
+  fl2 = cut(f2, depth: 20 mm)
+  sketch fk2 on xy(-196 mm) { c = circle(d: 6.6 mm, center: [11.081 mm, -38.258 mm]) }
+  fk2c = cut(fk2, depth: 8 mm)
+  sketch nut3_plan on xy(-28 mm) { n = polygon([[12.538 mm, -25.904 mm], [48.160 mm, -48.154 mm], [53.617 mm, -39.418 mm], [17.995 mm, -17.168 mm]]) }
+  nut3 = cut(nut3_plan, depth: 162 mm)
+  sketch f3 on xy(-187 mm) { c = circle(d: 3.4 mm, center: [24.172 mm, -27.098 mm]) }
+  fl3 = cut(f3, depth: 20 mm)
+  sketch fk3 on xy(-196 mm) { c = circle(d: 6.6 mm, center: [24.172 mm, -27.098 mm]) }
+  fk3c = cut(fk3, depth: 8 mm)
+  // Zum Hänger: 4 x M3 x 12 von hinten
+  sketch h0 on xz(14 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -35.000 mm]) }
+  hl0 = cut(h0, depth: 20 mm, both: true)
+  sketch h1 on xz(14 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -60.000 mm]) }
+  hl1 = cut(h1, depth: 20 mm, both: true)
+  sketch h2 on xz(14 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -130.000 mm]) }
+  hl2 = cut(h2, depth: 20 mm, both: true)
+  sketch h3 on xz(14 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -165.000 mm]) }
+  hl3 = cut(h3, depth: 20 mm, both: true)
+  frame print_bed = place(stamm.start, at: [0 mm, -30 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

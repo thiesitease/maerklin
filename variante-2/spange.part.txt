@@ -1,0 +1,12 @@
+partdown 3
+part "Dachspange" {
+  material "PETG"
+  color "#d9822b"
+  made by print(walls: 4, infill: 100)
+
+  // Oben in die Dachrille einhängen, unten unter die Blende rasten. Auf der Stirnfläche drucken
+  sketch s on yz { p = polygon([[-16.100 mm, 72.600 mm], [-13.500 mm, 72.600 mm], [-13.500 mm, 73.900 mm], [-14.750 mm, 73.900 mm], [-14.750 mm, 82.600 mm], [-12.450 mm, 82.600 mm], [-12.450 mm, 81.700 mm], [-11.350 mm, 81.700 mm], [-11.350 mm, 82.600 mm], [-10.900 mm, 82.600 mm], [-10.900 mm, 84.200 mm], [-16.100 mm, 84.200 mm]]) }
+  spange = extrude(s, 12 mm, both: true)
+  frame print_bed = place(origin: [6 mm, -13.5 mm, 78 mm], z: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

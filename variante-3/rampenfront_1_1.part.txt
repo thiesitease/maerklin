@@ -1,0 +1,39 @@
+partdown 3
+part "Front Rampe 1.1" {
+  material "PETG"
+  color "#c9b38c"
+  made by print(walls: 2, infill: 15)
+
+  // Abnehmbar: anheben, unten herausschwenken. Flach drucken
+  sketch pl on xz(37.117 mm) { r = polygon([[0.400 mm, 19.842 mm], [35.000 mm, 20.336 mm], [50.000 mm, 20.550 mm], [65.000 mm, 20.765 mm], [80.000 mm, 20.979 mm], [95.000 mm, 21.193 mm], [295.295 mm, 24.055 mm], [295.295 mm, 76.500 mm], [0.400 mm, 76.500 mm]]) }
+  platte = extrude(pl, 2.2 mm, both: true)
+  // Vorderseite bündig mit Dachblende und Bodennase
+  sketch au on xz(38.867 mm) { r = polygon([[0.400 mm, 23.142 mm], [35.000 mm, 23.636 mm], [50.000 mm, 23.850 mm], [65.000 mm, 24.065 mm], [80.000 mm, 24.279 mm], [95.000 mm, 24.493 mm], [295.295 mm, 27.355 mm], [295.295 mm, 69.500 mm], [0.400 mm, 69.500 mm]]) }
+  aufdickung = extrude(au, 1.5 mm, both: true)
+  sketch fe0 on xz(37.617 mm) { t = polygon([[17.848 mm, 25.991 mm], [51.848 mm, 26.477 mm], [68.371 mm, 43.000 mm], [34.857 mm, 43.000 mm]]) }
+  fen0 = cut(fe0, depth: 5 mm, both: true)
+  sketch fe1 on xz(37.617 mm) { t = polygon([[17.848 mm, 46.000 mm], [51.848 mm, 46.000 mm], [77.848 mm, 72.000 mm], [43.848 mm, 72.000 mm]]) }
+  fen1 = cut(fe1, depth: 5 mm, both: true)
+  sketch fe2 on xz(37.617 mm) { t = polygon([[57.848 mm, 26.562 mm], [91.848 mm, 27.048 mm], [107.800 mm, 43.000 mm], [74.285 mm, 43.000 mm]]) }
+  fen2 = cut(fe2, depth: 5 mm, both: true)
+  sketch fe3 on xz(37.617 mm) { t = polygon([[57.848 mm, 46.000 mm], [91.848 mm, 46.000 mm], [117.848 mm, 72.000 mm], [83.848 mm, 72.000 mm]]) }
+  fen3 = cut(fe3, depth: 5 mm, both: true)
+  sketch fe4 on xz(37.617 mm) { t = polygon([[97.848 mm, 27.134 mm], [131.848 mm, 27.620 mm], [147.228 mm, 43.000 mm], [113.714 mm, 43.000 mm]]) }
+  fen4 = cut(fe4, depth: 5 mm, both: true)
+  sketch fe5 on xz(37.617 mm) { t = polygon([[97.848 mm, 46.000 mm], [131.848 mm, 46.000 mm], [157.848 mm, 72.000 mm], [123.848 mm, 72.000 mm]]) }
+  fen5 = cut(fe5, depth: 5 mm, both: true)
+  sketch fe6 on xz(37.617 mm) { t = polygon([[137.848 mm, 27.705 mm], [171.848 mm, 28.191 mm], [186.657 mm, 43.000 mm], [153.142 mm, 43.000 mm]]) }
+  fen6 = cut(fe6, depth: 5 mm, both: true)
+  sketch fe7 on xz(37.617 mm) { t = polygon([[137.848 mm, 46.000 mm], [171.848 mm, 46.000 mm], [197.848 mm, 72.000 mm], [163.848 mm, 72.000 mm]]) }
+  fen7 = cut(fe7, depth: 5 mm, both: true)
+  sketch fe8 on xz(37.617 mm) { t = polygon([[177.848 mm, 28.277 mm], [211.848 mm, 28.762 mm], [226.085 mm, 43.000 mm], [192.571 mm, 43.000 mm]]) }
+  fen8 = cut(fe8, depth: 5 mm, both: true)
+  sketch fe9 on xz(37.617 mm) { t = polygon([[177.848 mm, 46.000 mm], [211.848 mm, 46.000 mm], [237.848 mm, 72.000 mm], [203.848 mm, 72.000 mm]]) }
+  fen9 = cut(fe9, depth: 5 mm, both: true)
+  sketch fe10 on xz(37.617 mm) { t = polygon([[217.848 mm, 28.848 mm], [251.848 mm, 29.334 mm], [265.514 mm, 43.000 mm], [232.000 mm, 43.000 mm]]) }
+  fen10 = cut(fe10, depth: 5 mm, both: true)
+  sketch fe11 on xz(37.617 mm) { t = polygon([[217.848 mm, 46.000 mm], [251.848 mm, 46.000 mm], [277.848 mm, 72.000 mm], [243.848 mm, 72.000 mm]]) }
+  fen11 = cut(fe11, depth: 5 mm, both: true)
+  frame print_bed = place(origin: [147.848 mm, -36.017 mm, 60.000 mm], z: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

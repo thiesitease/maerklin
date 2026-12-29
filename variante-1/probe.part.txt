@@ -1,0 +1,40 @@
+partdown 3
+part "Probestück" {
+  material "PETG"
+  color "#8d8a82"
+  made by print(walls: 3, infill: 25)
+
+  param gleis = 12.4 mm in 11.5..13.5 mm "Rinnenbreite (Schwellen)"
+  param tiefe = 1.4 mm in 1..1.8 mm "Rinnentiefe"
+  param lippe = 0.35 mm in 0..0.6 mm "Haltenase je Seite"
+  // Drei Rinnen: 0.3 schmaler, wie eingestellt, 0.3 breiter. Erst drucken, Gleis einlegen.
+  sketch plan on xy { p = rect(60 mm, 57 mm, corner: 3 mm) }
+  bett = extrude(plan, 7 mm)
+  sketch a0_plan on xy(7 mm) { r = rect(64 mm, gleis - 0.3 mm - 2 * lippe, center: [0, -18 mm]) }
+  a0 = cut(a0_plan, depth: tiefe)
+  sketch b0_plan on xy(6.6 mm) { r = rect(64 mm, gleis - 0.3 mm, center: [0, -18 mm]) }
+  b0 = cut(b0_plan, depth: tiefe - 0.4 mm)
+  sketch a1_plan on xy(7 mm) { r = rect(64 mm, gleis + 0 mm - 2 * lippe, center: [0, 0 mm]) }
+  a1 = cut(a1_plan, depth: tiefe)
+  sketch b1_plan on xy(6.6 mm) { r = rect(64 mm, gleis + 0 mm, center: [0, 0 mm]) }
+  b1 = cut(b1_plan, depth: tiefe - 0.4 mm)
+  sketch a2_plan on xy(7 mm) { r = rect(64 mm, gleis + 0.3 mm - 2 * lippe, center: [0, 18 mm]) }
+  a2 = cut(a2_plan, depth: tiefe)
+  sketch b2_plan on xy(6.6 mm) { r = rect(64 mm, gleis + 0.3 mm, center: [0, 18 mm]) }
+  b2 = cut(b2_plan, depth: tiefe - 0.4 mm)
+  // 1, 2 oder 3 Kerben zählen die Rinnen
+  sketch m00_plan on xy { c = circle(d: 2 mm, center: [-30 mm, -21 mm]) }
+  m00 = cut(m00_plan, depth: 14 mm, both: true)
+  sketch m10_plan on xy { c = circle(d: 2 mm, center: [-30 mm, -3 mm]) }
+  m10 = cut(m10_plan, depth: 14 mm, both: true)
+  sketch m11_plan on xy { c = circle(d: 2 mm, center: [-30 mm, 0 mm]) }
+  m11 = cut(m11_plan, depth: 14 mm, both: true)
+  sketch m20_plan on xy { c = circle(d: 2 mm, center: [-30 mm, 15 mm]) }
+  m20 = cut(m20_plan, depth: 14 mm, both: true)
+  sketch m21_plan on xy { c = circle(d: 2 mm, center: [-30 mm, 18 mm]) }
+  m21 = cut(m21_plan, depth: 14 mm, both: true)
+  sketch m22_plan on xy { c = circle(d: 2 mm, center: [-30 mm, 21 mm]) }
+  m22 = cut(m22_plan, depth: 14 mm, both: true)
+  frame print_bed = place(bett.end, at: [0, 9 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

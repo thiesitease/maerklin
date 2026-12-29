@@ -1,0 +1,28 @@
+partdown 3
+part "Runde Ablage" {
+  material "PETG"
+  color "#c9b38c"
+  made by print(walls: 3, infill: 20)
+
+  // Teller mit 10 cm Durchmesser, Oberseite 10 cm über dem Bett
+  sketch teller_plan on xy(96 mm) { t = circle(d: 100 mm, center: [0 mm, -45 mm]) }
+  teller = extrude(teller_plan, 4 mm)
+  // Umlaufender Rand
+  sketch rand_plan on xy(100 mm) {
+    a = circle(d: 100 mm, center: [0 mm, -45 mm])
+    i = circle(d: 96 mm, center: [0 mm, -45 mm])
+    outline = a - i
+  }
+  rand = extrude(rand_plan, 3 mm)
+  // Taschen unten für die vier Zapfen
+  sketch tasche_plan on xy(96 mm) {
+    w0 = polygon([[-12.2 mm, -4.6 mm], [-5.8 mm, -4.6 mm], [-5.8 mm, 0.2 mm], [-12.2 mm, 0.2 mm]])
+    r0 = polygon([[-12.2 mm, -67.4 mm], [-5.8 mm, -67.4 mm], [-5.8 mm, -62.6 mm], [-12.2 mm, -62.6 mm]])
+    w1 = polygon([[5.8 mm, -4.6 mm], [12.2 mm, -4.6 mm], [12.2 mm, 0.2 mm], [5.8 mm, 0.2 mm]])
+    r1 = polygon([[5.8 mm, -67.4 mm], [12.2 mm, -67.4 mm], [12.2 mm, -62.6 mm], [5.8 mm, -62.6 mm]])
+    outline = w0 + r0 + w1 + r1
+  }
+  taschen = cut(tasche_plan, depth: 4.4 mm, both: true)
+  frame print_bed = place(teller.start, at: [0, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

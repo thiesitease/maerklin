@@ -1,0 +1,25 @@
+partdown 3
+part "Ast 5" {
+  material "PETG"
+  color "#6b4a32"
+  made by print(walls: 4, infill: 30)
+
+  // Flach gedruckter Ast: die Schichten liegen in der Biegeebene
+  sketch profil on yz {
+    fuss = rect(19 mm, 90 mm, center: [-28.500 mm, -145.000 mm], corner: 1.5 mm)
+    s1 = stroke([-33.000 mm, -160.000 mm], arc([-106.710 mm, -95.000 mm], through: [-61.563 mm, -135.000 mm]), width: 16 mm)
+    s2 = stroke([-106.710 mm, -95.000 mm], arc([-174.429 mm, -39.176 mm], through: [-143.648 mm, -69.588 mm]), width: 12 mm)
+    s3 = stroke([-174.429 mm, -39.176 mm], arc([-205.211 mm, -2.252 mm], through: [-194.950 mm, -16.077 mm]), width: 9 mm)
+    t1 = stroke([-36.000 mm, -108.000 mm], arc([-174.429 mm, -39.176 mm], through: [-112.866 mm, -59.725 mm]), width: 6 mm)
+    pad = rect(28 mm, 5 mm, center: [-205.211 mm, 0.248 mm], corner: 1 mm)
+    hals = rect(9 mm, 14 mm, center: [-205.211 mm, -6.252 mm], corner: 1 mm)
+    outline = fuss + s1 + s2 + s3 + t1 + pad + hals
+  }
+  ast = extrude(profil, 10 mm, both: true)
+  sketch p on xy(2.748 mm) { c = circle(d: 2.1 mm, center: [0.000 mm, -205.211 mm]) }
+  pilot = cut(p, depth: 12 mm)
+  sketch p2 on xy(-177 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -28.500 mm]) }
+  fusspilot = cut(p2, depth: 14 mm)
+  frame print_bed = place(ast.left, at: [-102.605 mm, -100.000 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

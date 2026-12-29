@@ -1,0 +1,23 @@
+partdown 3
+part "Ecke Front" {
+  material "PETG"
+  color "#c9b38c"
+  made by print(walls: 3, infill: 12)
+
+  sketch q on place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    p = polygon([[-13.100 mm, -1.900 mm], [-10.900 mm, -1.900 mm], [-10.900 mm, 76.500 mm], [-13.100 mm, 76.500 mm]])
+    v = polygon([[-13.000 mm, 1.200 mm], [-14.500 mm, 2.700 mm], [-14.500 mm, 69.500 mm], [-13.000 mm, 69.500 mm]])
+    outline = p + v
+  }
+  zug = sweep(q, along: helix(pitch: 0.001 mm, turns: 0.125, about: place(origin: [0.000 mm, -195.000 mm, 0.000 mm], z: [0, 0, 1]), hand: left))
+  sketch fe0 on place(origin: [50.903 mm, -19.951 mm, 0.000 mm], z: [-0.279228, -0.960225, 0.000000], x: [0.960225, -0.279228, 0.000000]) { t = polygon([[-30.000 mm, 4.000 mm], [2.000 mm, 4.000 mm], [30.000 mm, 32.000 mm], [-2.000 mm, 32.000 mm]]) }
+  fen0 = cut(fe0, depth: 10 mm, both: true)
+  sketch fe1 on place(origin: [50.903 mm, -19.951 mm, 0.000 mm], z: [-0.279228, -0.960225, 0.000000], x: [0.960225, -0.279228, 0.000000]) { t = polygon([[-30.000 mm, 44.000 mm], [2.000 mm, 44.000 mm], [30.000 mm, 72.000 mm], [-2.000 mm, 72.000 mm]]) }
+  fen1 = cut(fe1, depth: 10 mm, both: true)
+  sketch fe2 on place(origin: [87.784 mm, -35.228 mm, 0.000 mm], z: [-0.481538, -0.876425, 0.000000], x: [0.876425, -0.481538, 0.000000]) { t = polygon([[-30.000 mm, 4.000 mm], [2.000 mm, 4.000 mm], [30.000 mm, 32.000 mm], [-2.000 mm, 32.000 mm]]) }
+  fen2 = cut(fe2, depth: 10 mm, both: true)
+  sketch fe3 on place(origin: [87.784 mm, -35.228 mm, 0.000 mm], z: [-0.481538, -0.876425, 0.000000], x: [0.876425, -0.481538, 0.000000]) { t = polygon([[-30.000 mm, 44.000 mm], [2.000 mm, 44.000 mm], [30.000 mm, 72.000 mm], [-2.000 mm, 72.000 mm]]) }
+  fen3 = cut(fe3, depth: 10 mm, both: true)
+  frame print_bed = place(origin: [0 mm, 0 mm, -1.9 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Gewindestange M3 x 95" {
+  material "Steel"
+  color "#b8bcc0"
+  made bought
+
+  sketch s on xy(-12 mm) { c = circle(d: 3 mm) }
+  stange = extrude(s, 93 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

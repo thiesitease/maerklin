@@ -1,0 +1,31 @@
+partdown 3
+part "Haengearm" {
+  material "PETG"
+  color "#6b4a32"
+  made by print(walls: 4, infill: 40)
+
+  // Zweimal flach drucken (316 x 100 mm, nur eine Düse, ohne Brim); Haken wie bei den Konsolen
+  sketch profil on yz {
+    kopf = rect(16 mm, 6 mm, center: [-8 mm, -37 mm], corner: 1 mm)
+    zunge = rect(5.4 mm, 12 mm, center: [-5 mm, -45 mm], corner: 1 mm)
+    lasche = rect(9 mm, 60 mm, center: [-14.7 mm, -66 mm], corner: 1.5 mm)
+    fuss = rect(12 mm, 28 mm, center: [-6 mm, -82 mm])
+    stamm = rect(9 mm, 252 mm, center: [-14.7 mm, -220 mm], corner: 1.5 mm)
+    ausleger = rect(100 mm, 10 mm, center: [-50 mm, -345 mm], corner: 1.5 mm)
+    ast1 = stroke([-15 mm, -150 mm], arc([-94 mm, -342 mm], through: [-52 mm, -258 mm]), width: 5 mm)
+    ast2 = stroke([-15 mm, -215 mm], arc([-66 mm, -342 mm], through: [-35 mm, -285 mm]), width: 4.5 mm)
+    ast3 = stroke([-15 mm, -280 mm], arc([-40 mm, -342 mm], through: [-23 mm, -316 mm]), width: 4 mm)
+    zweig = stroke([-52 mm, -258 mm], arc([-83 mm, -342 mm], through: [-70 mm, -297 mm]), width: 3.5 mm)
+    outline = kopf + zunge + lasche + fuss + stamm + ausleger + ast1 + ast2 + ast3 + zweig
+  }
+  arm = extrude(profil, 10 mm, both: true)
+  // Zwei Schrauben M3 x 16 halten die Plattform
+  sketch loch_plan on yz {
+    a = circle(d: 3.4 mm, center: [-25 mm, -343 mm])
+    b = circle(d: 3.4 mm, center: [-75 mm, -343 mm])
+    outline = a + b
+  }
+  loecher = cut(loch_plan, depth: 24 mm, both: true)
+  frame print_bed = place(arm.right, at: [-50 mm, -192 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

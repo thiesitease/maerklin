@@ -1,0 +1,1 @@
+{"name":"Bambu Lab H2D","bed":["325 mm","320 mm","325 mm"]}

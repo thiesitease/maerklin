@@ -1,0 +1,10 @@
+partdown 3
+part "Breite Lasche" {
+  material "PETG"
+  color "#c58b3a"
+  made by print(walls: 4, infill: 60)
+  sketch plan on xy { r = rect(39.6 mm, 35.8 mm, corner: 2 mm) }
+  lasche = extrude(plan, 2.9 mm)
+  loecher = hole(lasche.start, at: [[-10 mm, -12.5 mm, 0], [10 mm, -12.5 mm, 0], [-10 mm, 12.5 mm, 0], [10 mm, 12.5 mm, 0]], d: 2.4 mm, countersink_d: 4.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

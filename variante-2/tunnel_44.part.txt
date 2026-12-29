@@ -1,0 +1,40 @@
+partdown 3
+part "Tunnel 44" {
+  material "PETG"
+  color "#8d8a82"
+  made by print(walls: 3, infill: 12)
+
+  // Zwei Röhren, Dach bis an die Wand; aufrecht auf der Stirnseite drucken, ohne Stützen
+  sketch quer on yz {
+    boden = polygon([[-10.700 mm, -4.000 mm], [13.500 mm, -4.000 mm], [13.500 mm, 0.000 mm], [5.850 mm, 0.000 mm], [5.850 mm, -0.400 mm], [6.200 mm, -0.400 mm], [6.200 mm, -1.400 mm], [-6.200 mm, -1.400 mm], [-6.200 mm, -0.400 mm], [-5.850 mm, -0.400 mm], [-5.850 mm, 0.000 mm], [-10.700 mm, 0.000 mm]])
+    rinne = polygon([[-14.500 mm, -4.000 mm], [-10.500 mm, -4.000 mm], [-10.500 mm, -2.000 mm], [-14.500 mm, -2.000 mm]])
+    nase = polygon([[-14.500 mm, -2.200 mm], [-13.300 mm, -2.200 mm], [-13.300 mm, 1.000 mm], [-14.500 mm, 1.000 mm]])
+    mitte = polygon([[-10.500 mm, 36.000 mm], [-10.200 mm, 36.000 mm], [-10.200 mm, 35.000 mm], [-9.200 mm, 35.000 mm], [-9.200 mm, 37.500 mm], [-0.700 mm, 37.500 mm], [-0.700 mm, 35.000 mm], [0.300 mm, 35.000 mm], [0.300 mm, 36.000 mm], [13.500 mm, 36.000 mm], [13.500 mm, 40.000 mm], [5.850 mm, 40.000 mm], [5.850 mm, 39.600 mm], [6.200 mm, 39.600 mm], [6.200 mm, 38.600 mm], [-6.200 mm, 38.600 mm], [-6.200 mm, 39.600 mm], [-5.850 mm, 39.600 mm], [-5.850 mm, 40.000 mm], [-10.500 mm, 40.000 mm]])
+    dach = polygon([[-14.500 mm, 80.000 mm], [-10.200 mm, 80.000 mm], [-10.200 mm, 79.000 mm], [-9.200 mm, 79.000 mm], [-9.200 mm, 81.500 mm], [-0.700 mm, 81.500 mm], [-0.700 mm, 79.000 mm], [0.300 mm, 79.000 mm], [0.300 mm, 80.000 mm], [23.600 mm, 80.000 mm], [23.600 mm, 82.600 mm], [-11.300 mm, 82.600 mm], [-11.300 mm, 81.600 mm], [-12.500 mm, 81.600 mm], [-12.500 mm, 82.600 mm], [-14.500 mm, 82.600 mm]])
+    blende = polygon([[-14.500 mm, 74.000 mm], [-13.300 mm, 74.000 mm], [-13.300 mm, 80.200 mm], [-14.500 mm, 80.200 mm]])
+    zwickel = polygon([[13.300 mm, 72.000 mm], [13.500 mm, 72.000 mm], [21.500 mm, 80.200 mm], [13.300 mm, 80.200 mm]])
+    hinten = polygon([[10.500 mm, -16.000 mm], [13.500 mm, -16.000 mm], [13.500 mm, 82.000 mm], [10.500 mm, 82.000 mm]])
+    abschluss = polygon([[13.300 mm, 52.000 mm], [23.600 mm, 52.000 mm], [23.600 mm, 54.000 mm], [13.300 mm, 54.000 mm]])
+    boden_unten = polygon([[13.300 mm, -16.000 mm], [23.600 mm, -16.000 mm], [23.600 mm, -14.000 mm], [13.300 mm, -14.000 mm]])
+    steg = polygon([[13.300 mm, 27.000 mm], [14.000 mm, 27.000 mm], [14.000 mm, 35.000 mm], [13.300 mm, 35.000 mm]])
+    haken = polygon([[13.300 mm, 32.200 mm], [21.500 mm, 32.200 mm], [21.500 mm, 35.000 mm], [13.300 mm, 35.000 mm]])
+    zunge = polygon([[16.500 mm, 33.000 mm], [16.500 mm, 24.000 mm], [18.000 mm, 22.000 mm], [20.000 mm, 22.000 mm], [21.500 mm, 24.000 mm], [21.500 mm, 33.000 mm]])
+    anlage = polygon([[13.300 mm, 12.000 mm], [14.000 mm, 12.000 mm], [14.000 mm, 18.000 mm], [13.300 mm, 18.000 mm]])
+    outline = boden + rinne + nase + mitte + dach + blende + zwickel + hinten + abschluss + boden_unten + steg + haken + zunge + anlage
+  }
+  rohr = extrude(quer, 44.275 mm)
+  sketch kabel_o on xz(-12 mm) { p = polygon([[18.138 mm, 66.000 mm], [26.138 mm, 66.000 mm], [26.138 mm, 71.000 mm], [18.138 mm, 71.000 mm]]) }
+  kabel_oc = cut(kabel_o, depth: 3.6 mm, both: true)
+  sketch kabel_u on xz(-12 mm) { p = polygon([[17.138 mm, 35.200 mm], [27.138 mm, 35.200 mm], [27.138 mm, 38.000 mm], [17.138 mm, 38.000 mm]]) }
+  kabel_uc = cut(kabel_u, depth: 3.6 mm, both: true)
+  sketch p00 on place(origin: [0.000 mm, -8.200 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[3.400 mm, -5.000 mm], [4.600 mm, -5.000 mm], [4.600 mm, -2.600 mm], [5.100 mm, -2.600 mm], [5.100 mm, -0.800 mm], [3.400 mm, -0.800 mm]]) }
+  p00c = cut(p00, depth: 3.3 mm, both: true)
+  sketch p01 on place(origin: [0.000 mm, 8.200 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[3.400 mm, -5.000 mm], [4.600 mm, -5.000 mm], [4.600 mm, -2.600 mm], [5.100 mm, -2.600 mm], [5.100 mm, -0.800 mm], [3.400 mm, -0.800 mm]]) }
+  p01c = cut(p01, depth: 3.3 mm, both: true)
+  sketch p10 on place(origin: [44.275 mm, 8.200 mm, 0.000 mm], z: [0.000000, 1.000000, 0.000000], x: [-1.000000, 0.000000, 0.000000]) { p = polygon([[3.400 mm, -5.000 mm], [4.600 mm, -5.000 mm], [4.600 mm, -2.600 mm], [5.100 mm, -2.600 mm], [5.100 mm, -0.800 mm], [3.400 mm, -0.800 mm]]) }
+  p10c = cut(p10, depth: 3.3 mm, both: true)
+  sketch p11 on place(origin: [44.275 mm, -8.200 mm, 0.000 mm], z: [0.000000, 1.000000, 0.000000], x: [-1.000000, 0.000000, 0.000000]) { p = polygon([[3.400 mm, -5.000 mm], [4.600 mm, -5.000 mm], [4.600 mm, -2.600 mm], [5.100 mm, -2.600 mm], [5.100 mm, -0.800 mm], [3.400 mm, -0.800 mm]]) }
+  p11c = cut(p11, depth: 3.3 mm, both: true)
+  frame print_bed = place(origin: [0 mm, 0 mm, 30 mm], z: [-1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

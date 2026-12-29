@@ -1,0 +1,11 @@
+partdown 3
+part "Steckstift" {
+  material "PETG"
+  color "#c58b3a"
+  made by print(walls: 6, infill: 100)
+  // Hält den Tunnel gegen Verrutschen und bleibt abziehbar
+  sketch plan on xy { k = circle(d: 3 mm) }
+  stift = extrude(plan, 10 mm)
+  frame print_bed = place(stift.start, at: [0, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

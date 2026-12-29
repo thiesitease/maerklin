@@ -1,0 +1,38 @@
+partdown 3
+part "Konsole Mitte" {
+  material "PETG"
+  color "#6b4a32"
+  made by print(walls: 4, infill: 40)
+
+  // Flach gedruckt: schräg ins U-Profil einhängen, unten an die Wand schwenken; ohne Profil anschrauben
+  sketch profil on yz {
+    z0 = rect(16 mm, 40 mm, center: [-8 mm, -20 mm], corner: 1 mm)
+    z1 = rect(100 mm, 8 mm, center: [-50.0 mm, -4 mm], corner: 2 mm)
+    z2 = rect(9 mm, 60 mm, center: [-14.7 mm, -66 mm], corner: 1.5 mm)
+    z3 = rect(5.4 mm, 12 mm, center: [-5 mm, -45 mm], corner: 1 mm)
+    z4 = rect(12 mm, 28 mm, center: [-6 mm, -82 mm])
+    z5 = stroke([-15.0 mm, -90 mm], arc([-59.193 mm, -50.73 mm], through: [-37.323 mm, -72.483 mm]), width: 8 mm)
+    z6 = stroke([-55.25 mm, -55.0 mm], arc([-94.0 mm, -6 mm], through: [-74.812 mm, -32.25 mm]), width: 6.5 mm)
+    z7 = stroke([-47.32 mm, -63.12 mm], arc([-31.32 mm, -6 mm], through: [-45.032 mm, -32.96 mm]), width: 4.5 mm)
+    z8 = stroke([-47.32 mm, -63.12 mm], arc([-61.32 mm, -6 mm], through: [-58.89 mm, -35.68 mm]), width: 4.5 mm)
+    z9 = stroke([-69.373 mm, -38.973 mm], arc([-53.373 mm, -6 mm], through: [-64.67 mm, -20.886 mm]), width: 4.5 mm)
+    z10 = stroke([-69.373 mm, -38.973 mm], arc([-83.373 mm, -6 mm], through: [-79.011 mm, -23.606 mm]), width: 4.5 mm)
+    outline = z0 + z1 + z2 + z3 + z4 + z5 + z6 + z7 + z8 + z9 + z10
+  }
+  konsole = extrude(profil, 10 mm, both: true)
+  // Zugang für den Schraubendreher durch die Streben
+  sketch zugang_plan on xz(80 mm) { c = circle(d: 8 mm, center: [0, -24 mm]) }
+  zugang = cut(zugang_plan, depth: 64 mm)
+  sketch zugang2_plan on xz(80 mm) { c = circle(d: 8 mm, center: [0, -82 mm]) }
+  zugang2 = cut(zugang2_plan, depth: 61 mm)
+  wandschrauben = hole(konsole.near([0 mm, -16 mm, -24 mm]), at: [0 mm, -16 mm, -24 mm], d: 4.5 mm, countersink_d: 9 mm)
+  // Untere Schraube (Linsenkopf) nur ohne U-Profil
+  sketch loch_plan on xz(10 mm) { c = circle(d: 4.5 mm, center: [0, -82 mm]) }
+  unterschraube = cut(loch_plan, depth: 22 mm, both: true)
+  sketch pilot0_plan on xy { p = circle(d: 2.5 mm, center: [0, -20 mm]) }
+  pilot0 = cut(pilot0_plan, depth: 7.5 mm)
+  sketch pilot1_plan on xy { p = circle(d: 2.5 mm, center: [0, -75.4 mm]) }
+  pilot1 = cut(pilot1_plan, depth: 7.5 mm)
+  frame print_bed = place(konsole.right, at: [-20 mm, -30 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

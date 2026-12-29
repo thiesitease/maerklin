@@ -1,0 +1,14 @@
+partdown 3
+part "Lasche 3" {
+  material "PETG"
+  color "#c58b3a"
+  made by print(walls: 4, infill: 60)
+  // Verbindet zwei Bettstücke von unten
+  sketch plan on xy { l = path([70.902 mm, -214.691 mm], arc([68.7 mm, -190.0 mm], through: [69.252 mm, -202.394 mm]), arc([68.019 mm, -175.698 mm], through: [68.53 mm, -182.841 mm]), line([57.069 mm, -176.743 mm]), arc([57.7 mm, -190.0 mm], through: [57.542 mm, -183.364 mm]), arc([60.076 mm, -216.638 mm], through: [58.295 mm, -203.372 mm])) }
+  lasche = extrude(plan, 2.9 mm)
+  loch0 = hole(lasche.bottom, at: [64.577 mm, -209.937 mm, 0 mm], d: 2.4 mm, countersink_d: 4.6 mm)
+  loch1 = hole(lasche.bottom, at: [63.738 mm, -202.485 mm, 0 mm], d: 2.4 mm, countersink_d: 4.6 mm)
+  loch2 = hole(lasche.bottom, at: [63.199 mm, -189.5 mm, 0 mm], d: 2.4 mm, countersink_d: 4.6 mm)
+  loch3 = hole(lasche.bottom, at: [62.979 mm, -182.004 mm, 0 mm], d: 2.4 mm, countersink_d: 4.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

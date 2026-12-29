@@ -1,0 +1,14 @@
+partdown 3
+part "Dachkeil" {
+  material "PETG"
+  color "#8d8a82"
+  made by print(walls: 4, infill: 100)
+
+  // Von oben in die Taschen am Dachstoß legen, bündig. Mit einer Nadel im Loch ausheben. Flach drucken
+  sketch s on xy(81.1 mm) { p = polygon([[-12.000 mm, -5.000 mm], [0.000 mm, -2.500 mm], [12.000 mm, -5.000 mm], [12.000 mm, 5.000 mm], [0.000 mm, 2.500 mm], [-12.000 mm, 5.000 mm]]) }
+  keil = extrude(s, 1.5 mm)
+  sketch h on xy(82 mm) { c = circle(d: 2 mm) }
+  loch = cut(h, depth: 4 mm, both: true)
+  frame print_bed = place(origin: [0 mm, 0 mm, 81.1 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

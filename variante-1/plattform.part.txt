@@ -1,0 +1,32 @@
+partdown 3
+part "Haenge-Plattform" {
+  material "PETG"
+  color "#8d8a82"
+  made by print(walls: 3, infill: 20)
+
+  // 10 x 10 cm Ablage, flach ohne Stützen gedruckt
+  sketch platte_plan on xy { p = polygon([[-50 mm, -100 mm], [50 mm, -100 mm], [50 mm, 0 mm], [-50 mm, 0 mm]]) }
+  platte = extrude(platte_plan, 6 mm)
+  sketch rand_plan on xy(6 mm) {
+    v = polygon([[-50 mm, -100 mm], [50 mm, -100 mm], [50 mm, -98.4 mm], [-50 mm, -98.4 mm]])
+    h = polygon([[-50 mm, -1.6 mm], [50 mm, -1.6 mm], [50 mm, 0 mm], [-50 mm, 0 mm]])
+    l = polygon([[-50 mm, -98.6 mm], [-48.4 mm, -98.6 mm], [-48.4 mm, -1.4 mm], [-50 mm, -1.4 mm]])
+    r = polygon([[48.4 mm, -98.6 mm], [50 mm, -98.6 mm], [50 mm, -1.4 mm], [48.4 mm, -1.4 mm]])
+    outline = v + h + l + r
+  }
+  rand = extrude(rand_plan, 4 mm)
+  sketch kern_links on yz(-50 mm) {
+    a = circle(d: 2.5 mm, center: [-25 mm, 3 mm])
+    b = circle(d: 2.5 mm, center: [-75 mm, 3 mm])
+    outline = a + b
+  }
+  pilot_links = cut(kern_links, depth: 16 mm, both: true)
+  sketch kern_rechts on yz(50 mm) {
+    a = circle(d: 2.5 mm, center: [-25 mm, 3 mm])
+    b = circle(d: 2.5 mm, center: [-75 mm, 3 mm])
+    outline = a + b
+  }
+  pilot_rechts = cut(kern_rechts, depth: 16 mm, both: true)
+  frame print_bed = place(platte.start, at: [0, -50 mm, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
