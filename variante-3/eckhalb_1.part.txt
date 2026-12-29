@@ -35,9 +35,9 @@ part "Eckhälfte 1" {
     outline = steg + nase + zunge
   }
   haken = extrude(haenger, 200.000 mm)
-  // Steg verbindet das freie Ende der Schienenhalterung mit der gebogenen Rückwand, über die volle Höhe bis unter den Kabelraum
-  sketch strebe_s on xy(12.000 mm) { p = polygon([[143.006 mm, -37.573 mm], [197.006 mm, 11.237 mm], [194.994 mm, 13.463 mm], [140.994 mm, -35.348 mm]]) }
-  strebe = extrude(strebe_s, 40.200 mm)
+  // Steg verbindet das freie Ende der Schienenhalterung mit der gebogenen Rückwand, geschlossen von der unteren Platte bis unter den Kabelraum
+  sketch strebe_s on xy(-15.000 mm) { p = polygon([[143.006 mm, -37.573 mm], [197.006 mm, 11.237 mm], [194.994 mm, 13.463 mm], [140.994 mm, -35.348 mm]]) }
+  strebe = extrude(strebe_s, 67.200 mm)
   sketch fe on place(origin: [155.817 mm, -64.459 mm, 0.000 mm], z: [0.707107, -0.707107, 0.000000], x: [0.707107, 0.707107, 0.000000]) { p = polygon([[11.400 mm, -10.000 mm], [12.600 mm, -10.000 mm], [12.600 mm, 30.000 mm], [11.400 mm, 30.000 mm]]) }
   feder = extrude(fe, 1.400 mm)
   frame print_bed = place(origin: [0.000 mm, 0.000 mm, 30.000 mm], z: [-1, 0, 0])
