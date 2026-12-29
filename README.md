@@ -15,5 +15,6 @@ Sie sind keine STL/STEP-Dateien und lassen sich nicht direkt slicen. Berechnete 
 
 ## Offen (Variante 3)
 - Maße der Weichenantriebe sind angenommen.
+- Die Spitze der Ecke ist 10 mm je Wand abgeschrägt (Zimmerecke ist nicht scharf). Vor dem Druck an der echten Ecke nachmessen.
 - Ein- und Aushängen der Eckhälften, Festigkeit von Verbindungen und Befestigung sind ungeprüft.
 - U-Profil: Wand 1 3894 mm, Wand 2 2994 mm (vor Bestellung am Modell prüfen).
