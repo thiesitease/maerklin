@@ -11,4 +11,7 @@ part "LED-Kanal-Deckel 1" {
   mc = cut(m, depth: 3 mm)
   frame print_bed = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, -1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [-4.168 mm, -3.689 mm, -0.300 mm], z: [0.000000, 0.000000, -1.000000], x: [-0.766044, -0.642788, 0.000000]) { t = text("D1", height: 4.0 mm, font: bold, at: [0 mm, -2.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.60 mm)
 }

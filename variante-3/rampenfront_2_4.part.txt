@@ -24,4 +24,7 @@ part "Front Rampe 2.4" {
   fen5 = cut(fe5, depth: 5 mm, both: true)
   frame print_bed = place(origin: [147.848 mm, -36.017 mm, 60.000 mm], z: [0, 1, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Auf der Rückseite
+  sketch nummer on place(origin: [11.795 mm, -35.717 mm, 53.514 mm], z: [0.000000, 1.000000, 0.000000], x: [-1.000000, 0.000000, 0.000000]) { t = text("F11", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.70 mm)
 }

@@ -177,4 +177,7 @@ part "Bogen zweigleisig Wand 1 Nr 2" {
   sketch eben on place(origin: [276.970 mm, -304.450 mm, 7.877 mm], z: [-0.011486, -0.008779, -0.999895], x: [-0.999934, 0.000000, 0.011487]) { p = polygon([[-260.000 mm, -260.000 mm], [260.000 mm, -260.000 mm], [260.000 mm, 260.000 mm], [-260.000 mm, 260.000 mm]]) }
   ebenc = cut(eben, depth: 0.160 mm, both: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [280.428 mm, -308.934 mm, 7.657 mm], z: [-0.011486, -0.008779, -0.999895], x: [0.999934, -0.000101, -0.011486]) { t = text("B2", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.70 mm)
 }

@@ -175,4 +175,21 @@ part "Rampentunnel Wand 1 Nr 1" {
   sketch sp6 on place(origin: [295.629 mm, -12.559 mm, 22.610 mm], z: [-0.014284, 0.000000, 0.999898], x: [0.999898, 0.000000, 0.014284]) { p = polygon([[-12.800 mm, 2.950 mm], [-12.900 mm, 2.950 mm], [-15.450 mm, 5.500 mm], [-12.900 mm, 8.050 mm], [-12.800 mm, 8.050 mm]]) }
   sp6c = cut(sp6, depth: 2.300 mm, both: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Kabelrillen in der Rückwand: führen die Leitungen hinter der U-Schiene nach oben, Flanken 45°, ohne Stützen
+  sketch kabelrille0 on xy(36.500 mm) { p = polygon([[296.295 mm, 13.600 mm], [296.295 mm, 11.700 mm], [291.495 mm, 11.700 mm], [289.595 mm, 13.600 mm]]) }
+  kabelrille0c = cut(kabelrille0, depth: 12.540 mm)
+  sketch kabelrille1 on xy(36.500 mm) { p = polygon([[281.195 mm, 13.600 mm], [279.295 mm, 11.700 mm], [275.195 mm, 11.700 mm], [273.295 mm, 13.600 mm]]) }
+  kabelrille1c = cut(kabelrille1, depth: 12.540 mm)
+  // Dübellöcher an den Stößen für die wahlweisen Gleisdübel (G1), Ø 2 mm, je 10 mm tief
+  sketch duebel0 on place(origin: [295.895 mm, -33.200 mm, 21.663 mm], z: [0.999898, 0.000000, 0.014284], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel0c = cut(duebel0, depth: 10.5 mm)
+  sketch duebel0s on place(origin: [295.895 mm, -33.200 mm, 21.663 mm], z: [0.999898, 0.000000, 0.014284], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel0sc = cut(duebel0s, depth: 0.6 mm)
+  sketch duebel1 on place(origin: [295.895 mm, 4.500 mm, 21.663 mm], z: [0.999898, 0.000000, 0.014284], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel1c = cut(duebel1, depth: 10.5 mm)
+  sketch duebel1s on place(origin: [295.895 mm, 4.500 mm, 21.663 mm], z: [0.999898, 0.000000, 0.014284], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel1sc = cut(duebel1s, depth: 0.6 mm)
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [59.991 mm, -12.400 mm, 15.523 mm], z: [-0.031529, 0.000000, -0.999503], x: [0.999503, 0.000000, -0.031529]) { t = text("T1", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
 }

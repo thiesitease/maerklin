@@ -29,4 +29,7 @@ part "Lasche 6" {
   ec1 = cut(e1, depth: 4.500 mm)
   frame print_bed = place(origin: [0 mm, 0 mm, 2.500 mm], z: [0, 0, 1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [0.239 mm, 0.174 mm, -0.300 mm], z: [0.000000, 0.000000, -1.000000], x: [0.939693, -0.342020, 0.000000]) { t = text("L6", height: 5.5 mm, font: bold, at: [0 mm, -2.75 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
 }

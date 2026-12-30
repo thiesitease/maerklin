@@ -20,4 +20,7 @@ part "Ecke Front" {
   fen3 = cut(fe3, depth: 10 mm, both: true)
   frame print_bed = place(origin: [0 mm, 0 mm, -1.9 mm], z: [0, 0, -1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Auf der Rückseite
+  sketch nummer on place(origin: [66.987 mm, -48.384 mm, 37.601 mm], z: [0.362023, 0.932169, -0.000977], x: [-0.932169, 0.362023, -0.000171]) { t = text("F8", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.80 mm)
 }

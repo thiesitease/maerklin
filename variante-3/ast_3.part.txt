@@ -22,4 +22,7 @@ part "Ast 3" {
   fusspilot = cut(p2, depth: 14 mm)
   frame print_bed = place(ast.left, at: [-154.678 mm, -100.000 mm])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [0.000 mm, -319.500 mm, 5.271 mm], z: [0.000000, 0.000000, -1.000000], x: [0.000000, -1.000000, 0.000000]) { t = text("A3", height: 5.0 mm, font: bold, at: [0 mm, -2.50 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
 }

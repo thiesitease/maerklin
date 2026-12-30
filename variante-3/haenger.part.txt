@@ -38,4 +38,7 @@ part "Hänger Kehre" {
   kdc = cut(kd, depth: 266.000 mm, both: true)
   frame print_bed = place(origin: [-44 mm, -7 mm, -73 mm], z: [-1, 0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [-2.000 mm, -7.500 mm, -200.300 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000000]) { t = text("H1", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
 }

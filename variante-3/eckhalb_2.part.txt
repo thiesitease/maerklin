@@ -67,4 +67,32 @@ part "Eckhälfte 2" {
   sketch sp0 on place(origin: [148.781 mm, -54.594 mm, 0 mm], z: [0.707107, 0.707107, 0], x: [-0.707107, 0.707107, 0]) { p = polygon([[-0.100 mm, 81.100 mm], [0.000 mm, 81.100 mm], [1.600 mm, 82.700 mm], [-0.100 mm, 82.700 mm]]) }
   sp0c = cut(sp0, depth: 10.300 mm, both: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Dübellöcher an den Stößen für die wahlweisen Gleisdübel (G1), Ø 2 mm, je 10 mm tief
+  sketch duebel0 on place(origin: [-0.200 mm, -33.200 mm, -4.300 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel0c = cut(duebel0, depth: 10.5 mm)
+  sketch duebel0s on place(origin: [-0.200 mm, -33.200 mm, -4.300 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel0sc = cut(duebel0s, depth: 0.6 mm)
+  sketch duebel1 on place(origin: [-0.200 mm, 4.500 mm, -4.300 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel1c = cut(duebel1, depth: 10.5 mm)
+  sketch duebel1s on place(origin: [-0.200 mm, 4.500 mm, -4.300 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel1sc = cut(duebel1s, depth: 0.6 mm)
+  sketch duebel2 on place(origin: [-0.200 mm, -33.200 mm, 38.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel2c = cut(duebel2, depth: 10.5 mm)
+  sketch duebel2s on place(origin: [-0.200 mm, -33.200 mm, 38.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel2sc = cut(duebel2s, depth: 0.6 mm)
+  sketch duebel3 on place(origin: [132.624 mm, -88.218 mm, -4.300 mm], z: [0.707107, -0.707107, 0.000000], x: [-0.707107, -0.707107, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel3c = cut(duebel3, depth: 10.5 mm)
+  sketch duebel3s on place(origin: [132.624 mm, -88.218 mm, -4.300 mm], z: [0.707107, -0.707107, 0.000000], x: [-0.707107, -0.707107, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel3sc = cut(duebel3s, depth: 0.6 mm)
+  sketch duebel4 on place(origin: [159.282 mm, -61.560 mm, -4.300 mm], z: [0.707107, -0.707107, 0.000000], x: [-0.707107, -0.707107, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel4c = cut(duebel4, depth: 10.5 mm)
+  sketch duebel4s on place(origin: [159.282 mm, -61.560 mm, -4.300 mm], z: [0.707107, -0.707107, 0.000000], x: [-0.707107, -0.707107, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel4sc = cut(duebel4s, depth: 0.6 mm)
+  sketch duebel5 on place(origin: [132.624 mm, -88.218 mm, 38.000 mm], z: [0.707107, -0.707107, 0.000000], x: [-0.707107, -0.707107, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel5c = cut(duebel5, depth: 10.5 mm)
+  sketch duebel5s on place(origin: [132.624 mm, -88.218 mm, 38.000 mm], z: [0.707107, -0.707107, 0.000000], x: [-0.707107, -0.707107, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel5sc = cut(duebel5s, depth: 0.6 mm)
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [64.500 mm, -9.272 mm, -8.300 mm], z: [0.000001, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000001]) { t = text("E2", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
 }
