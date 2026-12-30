@@ -24,6 +24,9 @@ Rechts zweigt in T17 vom wandnahen unteren Gleis die Weiche W6 (8563) ab. Gerade
 
 Links gespiegelt: Weiche W7 (8562) in T5, dann unter der Rampe (T5 bis T1) und als N5 geradeaus unter Kehre 1 bis zum linken Ende von Wand 1. N5 liegt auf Stamm 1 und der Wandkonsole C7.
 
+### Abstellbahnhof links
+Hinter N5 folgen auf 400 mm drei Gleise (Platten M5 und M6) mit den Weichen W8 (8562) und W9 (8563), Gleisabstand rund 25 mm. C7 trägt den Stoß zwischen N5 und M5, C8 und C9 hängen in der nach links verlängerten U-Schiene (im Modell bis 414 mm links vom Ende von N5). Die Haube P1 ist an der Stirnseite unten offen, damit die Schiene durchläuft.
+
 ## Offen (Variante 3)
 - In T17 (hinterer Teil) bis T20 und in T5 (hinterer Teil) bis T2 entfallen die Rautenlöcher zum Andocken, weil dort die untere Strecke an der Rückwand sitzt; in T1 entfällt eines.
 - Lage der Antriebe von W2 und K: Neben W2 ist nach den angenommenen Maßen kein Platz für den seitlichen Antrieb. Beide sind im Modell ohne Antrieb gezeichnet; an echten Weichen nachmessen.

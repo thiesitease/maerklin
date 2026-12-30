@@ -85,9 +85,9 @@ part "Untere Strecke 5: unter Kehre 1" {
   sk31c = cut(sk31, depth: 22.898 mm)
   sketch sd32 on xy(-5.251 mm) { p = circle(d: 2.800 mm, center: [-20.000 mm, -9.900 mm]) }
   sd32c = cut(sd32, depth: 40.000 mm)
-  sketch sk33 on xy(-7.358 mm) { p = circle(d: 5.400 mm, center: [-150.000 mm, -9.900 mm]) }
-  sk33c = cut(sk33, depth: 22.636 mm)
-  sketch sd34 on xy(-7.358 mm) { p = circle(d: 2.800 mm, center: [-150.000 mm, -9.900 mm]) }
+  sketch sk33 on xy(-7.374 mm) { p = circle(d: 5.400 mm, center: [-169.800 mm, -9.900 mm]) }
+  sk33c = cut(sk33, depth: 22.901 mm)
+  sketch sd34 on xy(-7.374 mm) { p = circle(d: 2.800 mm, center: [-169.800 mm, -9.900 mm]) }
   sd34c = cut(sd34, depth: 40.000 mm)
   sketch td35 on place(origin: [0.05 mm, -10.000 mm, -29.165 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = circle(d: 2.150 mm, center: [0.000 mm, 0.000 mm]) }
   td35c = cut(td35, depth: 10.500 mm)

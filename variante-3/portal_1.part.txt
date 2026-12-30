@@ -15,16 +15,17 @@ part "Haube Schleifeneinfahrt Wand 1" {
   h1k = extrude(h1, 26.050 mm)
   sketch h2 on xy(-24.000 mm) { p = polygon([[-100.000 mm, 10.500 mm], [-54.300 mm, 10.500 mm], [-54.300 mm, 13.500 mm], [-100.000 mm, 13.500 mm]]) }
   h2k = extrude(h2, 104.100 mm)
-  sketch kappe on xy(-24.000 mm) { p = polygon([[-100.000 mm, 13.300 mm], [-97.500 mm, 13.300 mm], [-97.500 mm, 23.600 mm], [-100.000 mm, 23.600 mm]]) }
-  kappek = extrude(kappe, 104.100 mm)
-  sketch ha on yz(-97.600 mm) {
+  // Unten offen, damit die U-Schiene nach links weiterlaufen kann
+  sketch kappe on xy(32.500 mm) { p = polygon([[-100.000 mm, 13.300 mm], [-97.500 mm, 13.300 mm], [-97.500 mm, 23.600 mm], [-100.000 mm, 23.600 mm]]) }
+  kappek = extrude(kappe, 47.600 mm)
+  sketch ha on yz(-100.000 mm) {
     steg = polygon([[13.300 mm, 27.000 mm], [14.000 mm, 27.000 mm], [14.000 mm, 35.000 mm], [13.300 mm, 35.000 mm]])
     haken = polygon([[13.300 mm, 32.200 mm], [21.500 mm, 32.200 mm], [21.500 mm, 35.000 mm], [13.300 mm, 35.000 mm]])
     zunge = polygon([[16.500 mm, 33.000 mm], [16.500 mm, 24.000 mm], [18.000 mm, 22.000 mm], [20.000 mm, 22.000 mm], [21.500 mm, 24.000 mm], [21.500 mm, 33.000 mm]])
     anlage = polygon([[13.300 mm, 12.000 mm], [14.000 mm, 12.000 mm], [14.000 mm, 18.000 mm], [13.300 mm, 18.000 mm]])
     outline = steg + haken + zunge + anlage
   }
-  haken = extrude(ha, 43.100 mm)
+  haken = extrude(ha, 45.500 mm)
   frame print_bed = place(origin: [-100.000 mm, 0.000 mm, 30.000 mm], z: [-1, 0, 0])
   sketch dkh on xy(81.9 mm) { p = polygon([[-12.150 mm, -3.150 mm], [0.000 mm, -0.650 mm], [12.150 mm, -3.150 mm], [12.150 mm, 7.150 mm], [0.000 mm, 4.650 mm], [-12.150 mm, 7.150 mm]]) }
   dkhc = cut(dkh, depth: 1.6 mm, both: true)
