@@ -5,13 +5,13 @@ part "LED-Kanal-Deckel 7" {
   made by print(walls: 3, infill: 100)
 
   // In den Falz unter dem Bogen drücken (Punkt Kleber). Flach drucken
-  sketch s on xy(0 mm) { p = polygon([[-44.556 mm, 71.298 mm], [-42.187 mm, 64.691 mm], [-39.520 mm, 58.198 mm], [-36.563 mm, 51.833 mm], [-33.320 mm, 45.607 mm], [-29.798 mm, 39.535 mm], [-26.005 mm, 33.629 mm], [-21.949 mm, 27.901 mm], [-17.637 mm, 22.362 mm], [-13.079 mm, 17.023 mm], [-8.284 mm, 11.897 mm], [-3.261 mm, 6.993 mm], [1.978 mm, 2.322 mm], [7.423 mm, -2.108 mm], [13.063 mm, -6.286 mm], [18.887 mm, -10.204 mm], [24.882 mm, -13.855 mm], [31.037 mm, -17.231 mm], [37.338 mm, -20.325 mm], [43.772 mm, -23.130 mm], [50.327 mm, -25.640 mm], [56.989 mm, -27.852 mm], [63.744 mm, -29.759 mm], [70.578 mm, -31.359 mm], [77.478 mm, -32.647 mm], [76.495 mm, -38.668 mm], [69.324 mm, -37.329 mm], [62.220 mm, -35.666 mm], [55.199 mm, -33.683 mm], [48.275 mm, -31.385 mm], [41.462 mm, -28.775 mm], [34.774 mm, -25.860 mm], [28.225 mm, -22.645 mm], [21.829 mm, -19.136 mm], [15.597 mm, -15.341 mm], [9.544 mm, -11.268 mm], [3.682 mm, -6.926 mm], [-1.978 mm, -2.322 mm], [-7.423 mm, 2.533 mm], [-12.643 mm, 7.630 mm], [-17.627 mm, 12.958 mm], [-22.365 mm, 18.507 mm], [-26.846 mm, 24.264 mm], [-31.062 mm, 30.218 mm], [-35.004 mm, 36.357 mm], [-38.665 mm, 42.668 mm], [-42.035 mm, 49.138 mm], [-45.109 mm, 55.754 mm], [-47.881 mm, 62.503 mm], [-50.344 mm, 69.370 mm]]) }
+  sketch s on xy(0 mm) { p = polygon([[1.620 mm, -55.720 mm], [2.124 mm, -48.910 mm], [2.327 mm, -42.084 mm], [2.229 mm, -35.255 mm], [1.831 mm, -28.438 mm], [1.132 mm, -21.645 mm], [0.135 mm, -14.889 mm], [-1.159 mm, -8.184 mm], [-2.747 mm, -1.542 mm], [-4.626 mm, 5.024 mm], [-6.792 mm, 11.500 mm], [-9.242 mm, 17.874 mm], [-11.970 mm, 24.134 mm], [-14.971 mm, 30.268 mm], [-18.240 mm, 36.264 mm], [-21.769 mm, 42.110 mm], [-25.553 mm, 47.795 mm], [-29.583 mm, 53.307 mm], [-33.853 mm, 58.637 mm], [-38.353 mm, 63.773 mm], [-33.854 mm, 67.894 mm], [-29.177 mm, 62.555 mm], [-24.740 mm, 57.016 mm], [-20.550 mm, 51.286 mm], [-16.618 mm, 45.378 mm], [-12.949 mm, 39.302 mm], [-9.552 mm, 33.070 mm], [-6.433 mm, 26.695 mm], [-3.597 mm, 20.188 mm], [-1.051 mm, 13.562 mm], [1.201 mm, 6.831 mm], [3.153 mm, 0.008 mm], [4.804 mm, -6.896 mm], [6.149 mm, -13.865 mm], [7.185 mm, -20.887 mm], [7.911 mm, -27.947 mm], [8.325 mm, -35.033 mm], [8.427 mm, -42.130 mm], [8.216 mm, -49.225 mm], [7.692 mm, -56.304 mm]]) }
   deckel = extrude(s, 0.75 mm)
-  sketch m on xy(2 mm) { c = circle(d: 3 mm, center: [0.000 mm, 0.000 mm]) }
-  mc = cut(m, depth: 3 mm)
+  sketch m0 on xy(2 mm) { c = circle(d: 3.000 mm, center: [0.000 mm, 0.000 mm]) }
+  m0c = cut(m0, depth: 3 mm)
   frame print_bed = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, -1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [4.406 mm, -3.452 mm, -0.300 mm], z: [0.000000, 0.000000, -1.000000], x: [0.766044, -0.642788, 0.000000]) { t = text("D7", height: 4.0 mm, font: bold, at: [0 mm, -2.00 mm], align: center) }
+  sketch nummer on place(origin: [-2.781 mm, 9.241 mm, -0.300 mm], z: [0, 0, -1], x: [-0.323237, 0.946318, 0]) { t = text("D7", height: 4.0 mm, font: bold, at: [0 mm, -2.00 mm], align: center) }
   gravur = cut(nummer, depth: 0.60 mm)
 }

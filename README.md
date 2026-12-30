@@ -16,9 +16,15 @@ Sie sind keine STL/STEP-Dateien und lassen sich nicht direkt slicen. Berechnete 
 ## Teilenummern (Variante 3)
 Jedes Druckteil trägt eine eingeprägte Nummer: Buchstabe für den Typ, dann laufende Nummer entlang der Wände. Sie steht auf der Unterseite, bei Fronten auf der Rückseite. Jeder Tunnel hat eine eigene Nummer (T1 bis T21), weil später einzelne angepasst werden; bei allen anderen Typen haben gleiche Teile dieselbe Nummer. T7 bis T14 und T16 sind bisher baugleich, 300 mm lang. Wo was hinkommt, zeigt `variante-3/teilekarte.pdf`. Die Gleisdübel G1 (Ø 2 mm, 19,6 mm lang, wahlweise an den Stößen) sind zu klein für eine Prägung.
 
+## Abstellbahnhof (Variante 3, Wand 3)
+Die rechte Kehre ist um ein gerades Stück verlängert und ragt etwa 56 cm von Wand 2 in den Raum. Aus beiden Kehrengleisen zweigen die Weichen W1 und W2 (8563) ab, dahinter liegt die Doppelkreuzungsweiche K (8560). W3 (8563), W4 und W5 (8562) verteilen auf die Gleise 2 bis 5, Gleis 1 hängt direkt an W1. Der Bahnhof endet 130 cm von der Zimmerecke. Darunter liegt eine Ablage für Trafos und Schaltpulte.
+
 ## Offen (Variante 3)
-- Längenausgleich: Mit durchweg 300 mm langen Tunneln ist die Anlage je Wand 16 mm länger. Die Kehren stehen damit rechnerisch rund 7 mm über die angenommenen 4,0 m und 3,1 m hinaus. Ausgleichsstück festlegen, sobald die U-Schienen angebohrt sind.
+- Lage der Antriebe von W2 und K: Neben W2 ist nach den angenommenen Maßen kein Platz für den seitlichen Antrieb. Beide sind im Modell ohne Antrieb gezeichnet; an echten Weichen nachmessen.
+- Mit dem Bahnhof reicht die Anlage an Wand 2 rechnerisch bis 3,16 m. Das Ausgleichsstück an Wand 2 muss also rund 6 cm einsparen, wenn die Wand 3,10 m lang ist.
+- Traglast der Konsolen und der Ablage ist nicht geprüft.
+- Längenausgleich: Mit durchweg 300 mm langen Tunneln ist die Anlage je Wand 16 mm länger. Die linke Kehre steht damit rechnerisch rund 7 mm über die angenommenen 4,0 m hinaus (Wand 2 siehe oben). Ausgleichsstück festlegen, sobald die U-Schienen angebohrt sind.
 - Maße der Weichenantriebe sind angenommen.
 - Die Spitze der Ecke ist 10 mm je Wand abgeschrägt (Zimmerecke ist nicht scharf). Vor dem Druck an der echten Ecke nachmessen.
 - Ein- und Aushängen der Eckhälften, Festigkeit von Verbindungen und Befestigung sind ungeprüft.
-- U-Profil: Wand 1 3894 mm, Wand 2 2994 mm (vor Bestellung am Modell prüfen).
+- U-Profil: Wand 1 3894 mm, Wand 2 2994 mm, Wand 3 1005 mm ab 290 mm von der Ecke (vor Bestellung am Modell prüfen).

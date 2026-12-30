@@ -1,0 +1,10 @@
+partdown 3
+part "Schaltpult 72720 (Platzhalter)" {
+  material "ABS"
+  color "#c9ccd1"
+  made bought
+
+  sketch g on xy(0 mm) { r = rect(80 mm, 40 mm, corner: 3 mm) }
+  koerper = extrude(g, 20 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
