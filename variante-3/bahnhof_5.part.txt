@@ -5,7 +5,7 @@ part "Bahnhofsplatte 5 links: Weichen W8 und W9" {
   made by print(walls: 3, infill: 15)
 
   // Kleiner Abstellbahnhof unter Kehre 1, schließt an N5 an. Flach auf der Unterseite drucken
-  sketch e1 on xy(-34.374 mm) { p = polygon([[-0.150 mm, -38.211 mm], [-50.000 mm, -42.000 mm], [-118.000 mm, -60.900 mm], [-224.850 mm, -85.530 mm], [-224.850 mm, -13.900 mm], [-92.000 mm, -13.900 mm], [-92.000 mm, -7.100 mm], [-14.000 mm, -7.100 mm], [-14.000 mm, -13.900 mm], [-0.150 mm, -13.900 mm]]) }
+  sketch e1 on xy(-34.374 mm) { p = polygon([[-0.150 mm, -38.211 mm], [-50.000 mm, -42.000 mm], [-118.000 mm, -60.900 mm], [-224.850 mm, -85.530 mm], [-224.850 mm, -13.900 mm], [-92.000 mm, -13.900 mm], [-92.000 mm, -7.100 mm], [-14.800 mm, -7.100 mm], [-14.800 mm, -13.900 mm], [-0.150 mm, -13.900 mm]]) }
   e1k = extrude(e1, 7.000 mm)
   // Geländer zur Raumseite und zur Wand
   sketch e2 on xy(-28.374 mm) { p = polygon([[-0.150 mm, -38.211 mm], [-50.000 mm, -42.000 mm], [-118.000 mm, -60.900 mm], [-224.850 mm, -85.530 mm], [-224.850 mm, -84.330 mm], [-118.000 mm, -59.700 mm], [-50.000 mm, -40.800 mm], [-0.150 mm, -37.011 mm]]) }
