@@ -46,6 +46,6 @@ part "Front Gleiswechsel B" {
   frame print_bed = place(origin: [150.000 mm, -36.017 mm, 60.000 mm], z: [0, 1, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Auf der Rückseite
-  sketch nummer on place(origin: [13.100 mm, -35.717 mm, 14.600 mm], z: [0.000000, 1.000000, 0.000000], x: [-1.000000, 0.000000, 0.000000]) { t = text("F10", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
+  sketch nummer on place(origin: [13.100 mm, -35.717 mm, 14.600 mm], z: [0.000000, 1.000000, 0.000000], x: [-1.000000, 0.000000, 0.000000]) { t = text("F9", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
   gravur = cut(nummer, depth: 0.70 mm)
 }

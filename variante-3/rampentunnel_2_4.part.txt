@@ -237,6 +237,6 @@ part "Rampentunnel Wand 2 Nr 4" {
   sp5c = cut(sp5, depth: 2.300 mm, both: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [59.996 mm, -12.400 mm, 29.429 mm], z: [-0.013216, 0.000000, -0.999913], x: [0.999913, 0.000000, -0.013216]) { t = text("T15", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
+  sketch nummer on place(origin: [59.996 mm, -12.400 mm, 29.429 mm], z: [-0.013216, 0.000000, -0.999913], x: [0.999913, 0.000000, -0.013216]) { t = text("T18", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)
 }

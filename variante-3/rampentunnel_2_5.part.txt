@@ -319,7 +319,12 @@ part "Rampentunnel Wand 2 Nr 5" {
   sketch sp5 on place(origin: [0.000 mm, -12.559 mm, -3.350 mm], z: [0.000000, 0.000000, 1.000000], x: [1.000000, 0.000000, -0.000000]) { p = polygon([[12.800 mm, 2.950 mm], [12.900 mm, 2.950 mm], [15.450 mm, 5.500 mm], [12.900 mm, 8.050 mm], [12.800 mm, 8.050 mm]]) }
   sp5c = cut(sp5, depth: 2.300 mm, both: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Kabelrillen in der Rückwand: führen die Leitungen hinter der U-Schiene nach oben, Flanken 45°, ohne Stützen
+  sketch kabelrille0 on xy(36.500 mm) { p = polygon([[-0.600 mm, 13.600 mm], [-0.600 mm, 11.700 mm], [4.200 mm, 11.700 mm], [6.100 mm, 13.600 mm]]) }
+  kabelrille0c = cut(kabelrille0, depth: 38.500 mm)
+  sketch kabelrille1 on xy(36.500 mm) { p = polygon([[14.500 mm, 13.600 mm], [16.400 mm, 11.700 mm], [20.500 mm, 11.700 mm], [22.400 mm, 13.600 mm]]) }
+  kabelrille1c = cut(kabelrille1, depth: 38.500 mm)
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [60.000 mm, -12.400 mm, -8.300 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000000]) { t = text("T14", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
+  sketch nummer on place(origin: [60.000 mm, -12.400 mm, -8.300 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000000]) { t = text("T17", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)
 }
