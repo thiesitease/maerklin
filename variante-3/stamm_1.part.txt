@@ -42,4 +42,7 @@ part "Stamm 1" {
   hl3 = cut(h3, depth: 20 mm, both: true)
   frame print_bed = place(stamm.start, at: [0 mm, -30 mm])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [2.537 mm, -28.800 mm, -200.300 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000000]) { t = text("S1", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
 }

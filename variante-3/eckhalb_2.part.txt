@@ -67,4 +67,7 @@ part "Eckhälfte 2" {
   sketch sp0 on place(origin: [148.781 mm, -54.594 mm, 0 mm], z: [0.707107, 0.707107, 0], x: [-0.707107, 0.707107, 0]) { p = polygon([[-0.100 mm, 81.100 mm], [0.000 mm, 81.100 mm], [1.600 mm, 82.700 mm], [-0.100 mm, 82.700 mm]]) }
   sp0c = cut(sp0, depth: 10.300 mm, both: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [64.500 mm, -9.272 mm, -8.300 mm], z: [0.000001, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000001]) { t = text("E2", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
 }

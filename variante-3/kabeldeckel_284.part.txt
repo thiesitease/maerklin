@@ -15,4 +15,7 @@ part "Kabelraum-Deckel 284" {
   griff = cut(g, depth: 6 mm, both: true)
   frame print_bed = place(origin: [141.982 mm, 18.000 mm, 82.600 mm], z: [0, 0, 1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [129.000 mm, 18.100 mm, 79.700 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000000]) { t = text("K3", height: 5.5 mm, font: bold, at: [0 mm, -2.75 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
 }

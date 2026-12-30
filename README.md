@@ -13,6 +13,9 @@
 Die `*.part.txt` und `main.asm.txt` sind der Quelltext der Modelle für den 3D-Builds-Editor in Claude.
 Sie sind keine STL/STEP-Dateien und lassen sich nicht direkt slicen. Berechnete Netze (`*.mesh.txt`) sind nicht enthalten.
 
+## Teilenummern (Variante 3)
+Jedes Druckteil trägt eine eingeprägte Nummer: Buchstabe für den Typ, dann laufende Nummer entlang der Wände. Sie steht auf der Unterseite, bei Fronten auf der Rückseite. Gleiche Teile haben dieselbe Nummer. Wo was hinkommt, zeigt `variante-3/teilekarte.pdf`.
+
 ## Offen (Variante 3)
 - Maße der Weichenantriebe sind angenommen.
 - Die Spitze der Ecke ist 10 mm je Wand abgeschrägt (Zimmerecke ist nicht scharf). Vor dem Druck an der echten Ecke nachmessen.

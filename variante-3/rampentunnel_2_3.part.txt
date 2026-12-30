@@ -202,4 +202,7 @@ part "Rampentunnel Wand 2 Nr 3" {
   sketch sp5 on place(origin: [-0.047 mm, -62.793 mm, -1.934 mm], z: [-0.010059, 0.000000, 0.999949], x: [0.999949, 0.000000, 0.010059]) { p = polygon([[12.800 mm, 2.950 mm], [12.900 mm, 2.950 mm], [15.450 mm, 5.500 mm], [12.900 mm, 8.050 mm], [12.800 mm, 8.050 mm]]) }
   sp5c = cut(sp5, depth: 2.300 mm, both: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [59.996 mm, -12.400 mm, 25.252 mm], z: [-0.014287, 0.000000, -0.999898], x: [0.999898, 0.000000, -0.014287]) { t = text("T16", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
 }
