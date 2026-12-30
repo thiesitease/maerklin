@@ -17,7 +17,7 @@ Sie sind keine STL/STEP-Dateien und lassen sich nicht direkt slicen. Berechnete 
 Jedes Druckteil trägt eine eingeprägte Nummer: Buchstabe für den Typ, dann laufende Nummer entlang der Wände. Sie steht auf der Unterseite, bei Fronten auf der Rückseite. Jeder Tunnel hat eine eigene Nummer (T1 bis T21), weil später einzelne angepasst werden; bei allen anderen Typen haben gleiche Teile dieselbe Nummer. T7 bis T14 und T16 sind bisher baugleich, 300 mm lang. Wo was hinkommt, zeigt `variante-3/teilekarte.pdf`. Die Gleisdübel G1 (Ø 2 mm, 19,6 mm lang, wahlweise an den Stößen) sind zu klein für eine Prägung.
 
 ## Abstellbahnhof (Variante 3, Wand 3)
-Die rechte Kehre ist um ein gerades Stück verlängert und ragt etwa 56 cm von Wand 2 in den Raum. Aus beiden Kehrengleisen zweigen die Weichen W1 und W2 (8563) ab, dahinter liegt die Doppelkreuzungsweiche K (8560). W3 (8563), W4 und W5 (8562) verteilen auf die Gleise 2 bis 5, Gleis 1 hängt direkt an W1. Der Bahnhof endet 130 cm von der Zimmerecke. Darunter liegt eine Ablage für Trafos und Schaltpulte.
+Die rechte Kehre ist um ein gerades Stück verlängert und ragt etwa 57 cm von Wand 2 in den Raum. Aus beiden Kehrengleisen zweigen die Weichen W1 und W2 (8563) ab, dahinter liegt die Doppelkreuzungsweiche K (8560). W3 (8563), W4 und W5 (8562) verteilen auf die Gleise 2 bis 5, Gleis 1 hängt direkt an W1. Der Bahnhof endet 130 cm von der Zimmerecke. Darunter liegt eine Ablage für Trafos und Schaltpulte.
 
 ## Offen (Variante 3)
 - Lage der Antriebe von W2 und K: Neben W2 ist nach den angenommenen Maßen kein Platz für den seitlichen Antrieb. Beide sind im Modell ohne Antrieb gezeichnet; an echten Weichen nachmessen.
