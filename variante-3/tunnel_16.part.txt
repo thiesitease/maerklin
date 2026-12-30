@@ -119,6 +119,31 @@ part "Tunnel T16" {
   kabelrille0c = cut(kabelrille0, depth: 38.500 mm)
   sketch kabelrille1 on xy(36.500 mm) { p = polygon([[14.500 mm, 13.600 mm], [16.400 mm, 11.700 mm], [20.500 mm, 11.700 mm], [22.400 mm, 13.600 mm]]) }
   kabelrille1c = cut(kabelrille1, depth: 38.500 mm)
+  // Dübellöcher an den Stößen für die wahlweisen Gleisdübel (G1), Ø 2 mm, je 10 mm tief
+  sketch duebel0 on place(origin: [-0.200 mm, -33.200 mm, -4.300 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel0c = cut(duebel0, depth: 10.5 mm)
+  sketch duebel0s on place(origin: [-0.200 mm, -33.200 mm, -4.300 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel0sc = cut(duebel0s, depth: 0.6 mm)
+  sketch duebel1 on place(origin: [-0.200 mm, 4.500 mm, -4.300 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel1c = cut(duebel1, depth: 10.5 mm)
+  sketch duebel1s on place(origin: [-0.200 mm, 4.500 mm, -4.300 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel1sc = cut(duebel1s, depth: 0.6 mm)
+  sketch duebel2 on place(origin: [-0.200 mm, -33.200 mm, 38.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel2c = cut(duebel2, depth: 10.5 mm)
+  sketch duebel2s on place(origin: [-0.200 mm, -33.200 mm, 38.000 mm], z: [-1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel2sc = cut(duebel2s, depth: 0.6 mm)
+  sketch duebel3 on place(origin: [300.200 mm, -33.200 mm, -4.300 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel3c = cut(duebel3, depth: 10.5 mm)
+  sketch duebel3s on place(origin: [300.200 mm, -33.200 mm, -4.300 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel3sc = cut(duebel3s, depth: 0.6 mm)
+  sketch duebel4 on place(origin: [300.200 mm, 4.500 mm, -4.300 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel4c = cut(duebel4, depth: 10.5 mm)
+  sketch duebel4s on place(origin: [300.200 mm, 4.500 mm, -4.300 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel4sc = cut(duebel4s, depth: 0.6 mm)
+  sketch duebel5 on place(origin: [300.200 mm, -33.200 mm, 38.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel5c = cut(duebel5, depth: 10.5 mm)
+  sketch duebel5s on place(origin: [300.200 mm, -33.200 mm, 38.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel5sc = cut(duebel5s, depth: 0.6 mm)
   // Teilenummer laut Übersichtskarte. Von unten lesbar
   sketch nummer on place(origin: [60.000 mm, -12.400 mm, -8.300 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000000]) { t = text("T16", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)
