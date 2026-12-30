@@ -19,7 +19,11 @@ Jedes Druckteil trägt eine eingeprägte Nummer: Buchstabe für den Typ, dann la
 ## Abstellbahnhof (Variante 3, Wand 3)
 Die rechte Kehre ist um ein gerades Stück verlängert und ragt etwa 57 cm von Wand 2 in den Raum. Aus beiden Kehrengleisen zweigen die Weichen W1 und W2 (8563) ab, dahinter liegt die Doppelkreuzungsweiche K (8560). W3 (8563), W4 und W5 (8562) verteilen auf die Gleise 2 bis 5, Gleis 1 hängt direkt an W1. Der Bahnhof endet 130 cm von der Zimmerecke. Darunter liegt eine Ablage für Trafos und Schaltpulte.
 
+### Untere Strecke
+In T17 zweigt vom wandnahen unteren Gleis die Weiche W6 (8563) ab. Geradeaus fällt die Strecke mit 1,9 % an der Wand unter der Rampe hindurch (T17 bis T21), läuft mit Radius 145 mm durch die Zimmerecke und endet unter Gleis 1, 32 mm unter der Tunnelebene und 31 mm von Wand 3 entfernt, offen zum Weiterbauen. N1 bis N4 liegen auf Stamm 2, der Eckkonsole C6 und Absätzen an C1 bis C5. Sie werden vor den Bahnhofsplatten M1 bis M4 verschraubt.
+
 ## Offen (Variante 3)
+- In T17 (hinterer Teil) bis T20 entfallen die Rautenlöcher zum Andocken, weil dort die untere Strecke an der Rückwand sitzt.
 - Lage der Antriebe von W2 und K: Neben W2 ist nach den angenommenen Maßen kein Platz für den seitlichen Antrieb. Beide sind im Modell ohne Antrieb gezeichnet; an echten Weichen nachmessen.
 - Mit dem Bahnhof reicht die Anlage an Wand 2 rechnerisch bis 3,16 m. Das Ausgleichsstück an Wand 2 muss also rund 6 cm einsparen, wenn die Wand 3,10 m lang ist.
 - Traglast der Konsolen und der Ablage ist nicht geprüft.

@@ -6,22 +6,20 @@ part "Stamm 3" {
 
   // Steht an der Wand; die Äste werden von oben in die Nuten geschoben
   sketch q on xy(-200 mm) { h = polygon([[-43.963 mm, -13.800 mm], [-43.378 mm, -19.375 mm], [-42.088 mm, -24.830 mm], [-40.115 mm, -30.078 mm], [-37.491 mm, -35.031 mm], [-34.258 mm, -39.611 mm], [-30.470 mm, -43.743 mm], [-26.186 mm, -47.359 mm], [-21.478 mm, -50.402 mm], [-16.421 mm, -52.821 mm], [-11.098 mm, -54.577 mm], [-5.594 mm, -55.643 mm], [0.000 mm, -56.000 mm], [5.594 mm, -55.643 mm], [11.098 mm, -54.577 mm], [16.421 mm, -52.821 mm], [21.478 mm, -50.402 mm], [26.186 mm, -47.359 mm], [30.470 mm, -43.743 mm], [34.258 mm, -39.611 mm], [37.491 mm, -35.031 mm], [40.115 mm, -30.078 mm], [42.088 mm, -24.830 mm], [43.378 mm, -19.375 mm], [43.963 mm, -13.800 mm]]) }
-  stamm = extrude(q, 172 mm)
-  sketch nut0_plan on xy(-28 mm) { n = polygon([[-4.182 mm, -30.249 mm], [-1.940 mm, -72.189 mm], [8.346 mm, -71.640 mm], [6.104 mm, -29.699 mm]]) }
-  nut0 = cut(nut0_plan, depth: 162 mm)
+  stamm = extrude(q, 160.000 mm)
+  sketch nut0_plan on xy(-39.000 mm) { n = polygon([[-4.182 mm, -30.249 mm], [-1.940 mm, -72.189 mm], [8.346 mm, -71.640 mm], [6.104 mm, -29.699 mm]]) }
+  nut0 = cut(nut0_plan, depth: 151.000 mm)
   sketch f0 on xy(-187 mm) { c = circle(d: 3.400 mm, center: [1.521 mm, -40.459 mm]) }
   fl0 = cut(f0, depth: 20 mm)
   sketch fk0 on xy(-196 mm) { c = circle(d: 6.600 mm, center: [1.521 mm, -40.459 mm]) }
   fk0c = cut(fk0, depth: 8 mm)
-  sketch nut1_plan on xy(-28 mm) { n = polygon([[5.644 mm, -29.851 mm], [28.833 mm, -64.870 mm], [37.421 mm, -59.183 mm], [14.232 mm, -24.164 mm]]) }
-  nut1 = cut(nut1_plan, depth: 162 mm)
+  sketch nut1_plan on xy(-39.000 mm) { n = polygon([[5.644 mm, -29.851 mm], [28.833 mm, -64.870 mm], [37.421 mm, -59.183 mm], [14.232 mm, -24.164 mm]]) }
+  nut1 = cut(nut1_plan, depth: 151.000 mm)
   sketch f1 on xy(-187 mm) { c = circle(d: 3.400 mm, center: [15.735 mm, -35.762 mm]) }
   fl1 = cut(f1, depth: 20 mm)
   sketch fk1 on xy(-196 mm) { c = circle(d: 6.600 mm, center: [15.735 mm, -35.762 mm]) }
   fk1c = cut(fk1, depth: 8 mm)
-  // Zum Hänger: 4 x M3 x 12 von hinten
-  sketch h0 on xz(14 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -35.000 mm]) }
-  hl0 = cut(h0, depth: 20 mm, both: true)
+  // Zum Hänger: 3 x M3 x 12 von hinten
   sketch h1 on xz(14 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -60.000 mm]) }
   hl1 = cut(h1, depth: 20 mm, both: true)
   sketch h2 on xz(14 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -130.000 mm]) }

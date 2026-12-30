@@ -17,7 +17,8 @@ part "Konsole C5 Bahnhof mit Ablage" {
     ablage = polygon([[-13.500 mm, -220.000 mm], [-145.000 mm, -220.000 mm], [-145.000 mm, -210.000 mm], [-13.500 mm, -210.000 mm]])
     strebe_u = polygon([[-13.500 mm, -275.000 mm], [-26.000 mm, -275.000 mm], [-143.000 mm, -220.000 mm], [-125.000 mm, -220.000 mm], [-19.000 mm, -262.000 mm]])
     r3 = polygon([[-0.300 mm, -275.000 mm], [-10.800 mm, -275.000 mm], [-10.800 mm, -225.000 mm], [-0.300 mm, -225.000 mm]])
-    outline = steg + haken + zunge + ruecken + arm + strebe + r1 + r2 + ablage + strebe_u + r3
+    absatz = polygon([[-19.000 mm, -39.000 mm], [-47.000 mm, -39.000 mm], [-47.000 mm, -55.000 mm], [-19.000 mm, -74.000 mm]])
+    outline = absatz + steg + haken + zunge + ruecken + arm + strebe + r1 + r2 + ablage + strebe_u + r3
   }
   konsole = extrude(p, 28 mm)
   sketch w0 on xz(-0.1 mm) { c = circle(d: 4.5 mm, center: [0 mm, -82.000 mm]) }
@@ -36,6 +37,8 @@ part "Konsole C5 Bahnhof mit Ablage" {
   b2c = cut(b2, depth: 9 mm)
   sketch b3 on xy(-209 mm) { c = circle(d: 2.100 mm, center: [7.000 mm, -134.000 mm]) }
   b3c = cut(b3, depth: 9 mm)
+  sketch t10 on xy(-38.000 mm) { c = circle(d: 2.100 mm, center: [7.000 mm, -40.900 mm]) }
+  t10c = cut(t10, depth: 11 mm)
   frame print_bed = place(origin: [-14 mm, -40 mm, -40 mm], z: [-1, 0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
