@@ -4,7 +4,7 @@ part "Bahnhofsplatte 6 links" {
   color "#a39a86"
   made by print(walls: 3, infill: 15)
 
-  // Kleiner Abstellbahnhof unter Kehre 1, schließt an N5 an. Flach auf der Unterseite drucken
+  // Kleiner Abstellbahnhof links, untere Ebene, schließt an N5 an. Flach auf der Unterseite drucken
   sketch e1 on xy(-34.374 mm) { p = polygon([[-225.150 mm, -85.599 mm], [-236.000 mm, -88.100 mm], [-400.000 mm, -88.100 mm], [-400.000 mm, -13.900 mm], [-225.150 mm, -13.900 mm]]) }
   e1k = extrude(e1, 7.000 mm)
   // Geländer zur Raumseite und zur Wand
@@ -70,7 +70,7 @@ part "Bahnhofsplatte 6 links" {
   w31c = cut(w31, depth: 5.000 mm, both: true)
   sketch prell32 on xy(-28.374 mm) { p = polygon([[-397.000 mm, -13.900 mm], [-400.000 mm, -13.900 mm], [-400.000 mm, -88.100 mm], [-397.000 mm, -88.100 mm]]) }
   prell32k = extrude(prell32, 11.000 mm)
-  // Drei Gleise, Weichen W8 (8562, Antrieb zur Wand) und W9 (8563, Antrieb zum Raum)
+  // Drei Gleise, zwei Weichen: erste 8562 mit Antrieb zur Wand, zweite 8563 mit Antrieb zum Raum
   sketch gl33 on xy(-26.874 mm) {
     p0 = polygon([[-227.329 mm, -69.466 mm], [-238.343 mm, -71.617 mm], [-249.430 mm, -73.522 mm], [-260.558 mm, -75.175 mm], [-271.721 mm, -76.575 mm], [-282.913 mm, -77.722 mm], [-294.128 mm, -78.615 mm], [-305.360 mm, -79.252 mm], [-316.603 mm, -79.635 mm], [-327.843 mm, -79.763 mm], [-394.000 mm, -79.763 mm], [-394.000 mm, -68.063 mm], [-327.863 mm, -68.063 mm], [-316.869 mm, -67.938 mm], [-305.890 mm, -67.564 mm], [-294.923 mm, -66.942 mm], [-283.973 mm, -66.070 mm], [-273.046 mm, -64.951 mm], [-262.146 mm, -63.583 mm], [-251.281 mm, -61.969 mm], [-240.455 mm, -60.109 mm], [-229.646 mm, -57.998 mm], [-225.401 mm, -57.068 mm], [-222.899 mm, -68.497 mm]])
     outline = p0 }

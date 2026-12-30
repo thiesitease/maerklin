@@ -27,13 +27,17 @@ Links gespiegelt: Weiche W7 (8562) in T5, dann unter der Rampe (T5 bis T1) und a
 ### Abstellbahnhof links
 Hinter N5 folgen auf 400 mm drei Gleise (Platten M5 und M6) mit den Weichen W8 (8562) und W9 (8563), Gleisabstand rund 25 mm. C7 trägt den Stoß zwischen N5 und M5. C7, C8 und C9 hängen in der nach links verlängerten U-Schiene (im Modell bis 414 mm links vom Ende von N5). Die Haube P1 ist an der Stirnseite unten offen, damit die Schiene durchläuft.
 
+Darüber liegt eine zweite Rangierebene mit ebenfalls drei Gleisen (Platten M7 und M8, Weichen W11 (8562) und W12 (8563)). Dafür zweigt vor Kehre 1 vom wandseitigen Gleis die Weiche W10 (8562) ab: geradeaus geht es an der Wand entlang auf die obere Ebene, abzweigend in die Kehre. Die Gleise oben liegen 7,2 mm weiter von der Wand als unten, weil die Weichenantriebe an der U-Schiene vorbei müssen. C7, C8 und C9 tragen beide Ebenen; über dem unteren Gleis bleiben rund 35 mm frei.
+
+Kehre 1 ist dafür neu gerechnet: Radien 145 und 171 mm, rund 138 mm weiter links als vorher, 395 mm tief, Steigung 1,23 %. Sie hängt an zwei Stämmen, S1 (Äste A1, A2) und dem neuen S4 (Äste A3, A4) mit eigenem Hänger H1 und Keil W1. An ihren Stößen sitzen nur noch L6 und L7; die Nummern L1 bis L4 gibt es nicht mehr.
+
 ## Offen (Variante 3)
 - In T17 (hinterer Teil) bis T20 und in T5 (hinterer Teil) bis T2 entfallen die Rautenlöcher zum Andocken, weil dort die untere Strecke an der Rückwand sitzt; in T1 entfällt eines.
 - Lage der Antriebe von W2 und K: Neben W2 ist nach den angenommenen Maßen kein Platz für den seitlichen Antrieb. Beide sind im Modell ohne Antrieb gezeichnet; an echten Weichen nachmessen.
 - Mit dem Bahnhof reicht die Anlage an Wand 2 rechnerisch bis 3,16 m. Das Ausgleichsstück an Wand 2 muss also rund 6 cm einsparen, wenn die Wand 3,10 m lang ist.
 - Traglast der Konsolen und der Ablage ist nicht geprüft.
-- Längenausgleich: Mit durchweg 300 mm langen Tunneln ist die Anlage je Wand 16 mm länger. Die linke Kehre steht damit rechnerisch rund 7 mm über die angenommenen 4,0 m hinaus (Wand 2 siehe oben). Ausgleichsstück festlegen, sobald die U-Schienen angebohrt sind.
-- Maße der Weichenantriebe sind angenommen.
+- Längenausgleich: Mit durchweg 300 mm langen Tunneln ist die Anlage je Wand 16 mm länger. Die linke Tunnelmündung ist damit rechnerisch 7 mm weiter links als geplant; Kehre 1 reicht etwa 15 cm und der Abstellbahnhof links 40 cm über die angenommenen 4,0 m hinaus (Wand 2 siehe oben). Ausgleichsstück festlegen, sobald die U-Schienen angebohrt sind.
+- Maße der Weichenantriebe sind angenommen. Bei W10, W11 und W12 bleibt zur U-Schiene nur rund 1 mm Luft.
 - Die Spitze der Ecke ist 10 mm je Wand abgeschrägt (Zimmerecke ist nicht scharf). Vor dem Druck an der echten Ecke nachmessen.
 - Ein- und Aushängen der Eckhälften, Festigkeit von Verbindungen und Befestigung sind ungeprüft.
 - U-Profil: Wand 1 3894 mm, Wand 2 2994 mm, Wand 3 1005 mm ab 290 mm von der Ecke (vor Bestellung am Modell prüfen).

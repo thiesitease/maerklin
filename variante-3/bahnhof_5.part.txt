@@ -4,7 +4,7 @@ part "Bahnhofsplatte 5 links: Weichen W8 und W9" {
   color "#a39a86"
   made by print(walls: 3, infill: 15)
 
-  // Kleiner Abstellbahnhof unter Kehre 1, schließt an N5 an. Flach auf der Unterseite drucken
+  // Kleiner Abstellbahnhof links, untere Ebene, schließt an N5 an. Flach auf der Unterseite drucken
   sketch e1 on xy(-34.374 mm) { p = polygon([[-0.150 mm, -38.211 mm], [-50.000 mm, -42.000 mm], [-118.000 mm, -60.900 mm], [-224.850 mm, -85.530 mm], [-224.850 mm, -13.900 mm], [-92.000 mm, -13.900 mm], [-92.000 mm, -7.100 mm], [-14.800 mm, -7.100 mm], [-14.800 mm, -13.900 mm], [-0.150 mm, -13.900 mm]]) }
   e1k = extrude(e1, 7.000 mm)
   // Geländer zur Raumseite und zur Wand
@@ -74,7 +74,7 @@ part "Bahnhofsplatte 5 links: Weichen W8 und W9" {
   w33c = cut(w33, depth: 5.000 mm, both: true)
   sketch w34 on place(origin: [-216.150 mm, -82.924 mm, -27.374 mm], z: [0.224618, -0.974447, 0.000000], x: [-0.974447, -0.224618, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w34c = cut(w34, depth: 5.000 mm, both: true)
-  // Drei Gleise, Weichen W8 (8562, Antrieb zur Wand) und W9 (8563, Antrieb zum Raum)
+  // Drei Gleise, zwei Weichen: erste 8562 mit Antrieb zur Wand, zweite 8563 mit Antrieb zum Raum
   sketch gl35 on xy(-26.874 mm) {
     p0 = polygon([[-220.897 mm, -56.081 mm], [-220.970 mm, -55.763 mm], [-219.014 mm, -55.301 mm], [-222.382 mm, -55.340 mm], [-222.386 mm, -54.968 mm], [-225.850 mm, -54.968 mm], [-225.850 mm, -43.268 mm], [-222.519 mm, -43.268 mm], [-222.522 mm, -42.940 mm], [-209.476 mm, -42.793 mm], [-198.505 mm, -42.419 mm], [-187.546 mm, -41.797 mm], [-176.604 mm, -40.926 mm], [-165.684 mm, -39.807 mm], [-154.793 mm, -38.441 mm], [-143.935 mm, -36.828 mm], [-133.117 mm, -34.969 mm], [-122.344 mm, -32.865 mm], [-110.245 mm, -30.200 mm], [-112.226 mm, -30.200 mm], [-112.226 mm, -29.850 mm], [-225.850 mm, -29.850 mm], [-225.850 mm, -18.150 mm], [-112.226 mm, -18.150 mm], [-112.226 mm, -17.800 mm], [-86.000 mm, -17.800 mm], [-86.000 mm, -3.700 mm], [-18.500 mm, -3.700 mm], [-18.500 mm, -17.800 mm], [0.850 mm, -17.800 mm], [0.850 mm, -23.990 mm], [0.920 mm, -30.190 mm], [-10.976 mm, -30.325 mm], [-21.947 mm, -30.698 mm], [-32.906 mm, -31.320 mm], [-43.848 mm, -32.191 mm], [-54.768 mm, -33.310 mm], [-65.659 mm, -34.676 mm], [-76.517 mm, -36.289 mm], [-87.335 mm, -38.148 mm], [-98.108 mm, -40.252 mm], [-108.866 mm, -42.608 mm], [-126.857 mm, -46.761 mm], [-123.685 mm, -60.500 mm], [-189.455 mm, -75.684 mm], [-192.627 mm, -61.946 mm], [-218.181 mm, -67.845 mm], [-218.265 mm, -67.482 mm], [-224.599 mm, -68.869 mm], [-227.101 mm, -57.440 mm]])
     outline = p0 }
