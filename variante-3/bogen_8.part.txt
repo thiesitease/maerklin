@@ -177,15 +177,15 @@ part "Bogen zweigleisig Wand 2 Nr 4" {
   sketch w67 on place(origin: [14.400 mm, -223.314 mm, 21.576 mm], z: [-1.000000, -0.000000, 0.000000], x: [0.000000, -1.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.548 mm], [4.000 mm, 1.652 mm], [0.000 mm, 8.200 mm]]) }
   w67c = cut(w67, depth: 5.000 mm, both: true)
   // Senkschraube M2,5 x 10 in den Ast
-  sketch kopf68 on xy(49.764 mm) { p = circle(d: 5.200 mm, center: [79.382 mm, -89.842 mm]) }
+  sketch kopf68 on xy(49.277 mm) { p = circle(d: 5.200 mm, center: [109.898 mm, -64.596 mm]) }
   kopf68c = cut(kopf68, depth: 32.900 mm)
-  sketch durch69 on xy(49.764 mm) { p = circle(d: 2.800 mm, center: [79.382 mm, -89.842 mm]) }
+  sketch durch69 on xy(49.277 mm) { p = circle(d: 2.800 mm, center: [109.898 mm, -64.596 mm]) }
   durch69c = cut(durch69, depth: 60.000 mm)
   sketch lx70 on xy(21.611 mm) { p = circle(d: 3.100 mm, center: [170.843 mm, -41.790 mm]) }
   lx70c = cut(lx70, depth: 9.000 mm)
   sketch lx71 on xy(22.007 mm) { p = circle(d: 3.100 mm, center: [125.549 mm, -55.867 mm]) }
   lx71c = cut(lx71, depth: 9.000 mm)
-  sketch lx72 on xy(22.567 mm) { p = circle(d: 3.100 mm, center: [87.921 mm, -81.414 mm]) }
+  sketch lx72 on xy(22.591 mm) { p = circle(d: 3.100 mm, center: [86.475 mm, -82.754 mm]) }
   lx72c = cut(lx72, depth: 9.000 mm)
   sketch lx73 on xy(23.174 mm) { p = circle(d: 3.100 mm, center: [57.140 mm, -120.025 mm]) }
   lx73c = cut(lx73, depth: 9.000 mm)
@@ -193,13 +193,13 @@ part "Bogen zweigleisig Wand 2 Nr 4" {
   lx74c = cut(lx74, depth: 9.000 mm)
   sketch lx75 on xy(24.214 mm) { p = circle(d: 3.100 mm, center: [36.559 mm, -199.481 mm]) }
   lx75c = cut(lx75, depth: 9.000 mm)
-  sketch fa76 on place(origin: [104.722 mm, -68.026 mm, 19.353 mm], z: [-0.822622, -0.568588, 0], x: [0.568588, -0.822622, 0]) { p = polygon([[-1.500 mm, -2.400 mm], [14.500 mm, -2.400 mm], [14.500 mm, 1.500 mm], [-1.500 mm, 1.500 mm]]) }
+  sketch fa76 on place(origin: [139.868 mm, -49.768 mm, 18.884 mm], z: [-0.938180, -0.346147, 0], x: [0.346147, -0.938180, 0]) { p = polygon([[-1.500 mm, -2.400 mm], [14.500 mm, -2.400 mm], [14.500 mm, 1.500 mm], [-1.500 mm, 1.500 mm]]) }
   fa76c = cut(fa76, depth: 2.400 mm, both: true)
-  sketch fah77 on xy(17.153 mm) { p = circle(d: 3.000 mm, center: [104.722 mm, -68.026 mm]) }
+  sketch fah77 on xy(16.684 mm) { p = circle(d: 3.000 mm, center: [139.868 mm, -49.768 mm]) }
   fah77c = cut(fah77, depth: 2.200 mm)
-  sketch fa78 on place(origin: [59.200 mm, -116.501 mm, 20.174 mm], z: [-0.515813, -0.856701, 0], x: [0.856701, -0.515813, 0]) { p = polygon([[-14.500 mm, -2.400 mm], [1.500 mm, -2.400 mm], [1.500 mm, 1.500 mm], [-14.500 mm, 1.500 mm]]) }
+  sketch fa78 on place(origin: [83.721 mm, -85.400 mm, 19.687 mm], z: [-0.712661, -0.701508, 0], x: [0.701508, -0.712661, 0]) { p = polygon([[-14.500 mm, -2.400 mm], [1.500 mm, -2.400 mm], [1.500 mm, 1.500 mm], [-14.500 mm, 1.500 mm]]) }
   fa78c = cut(fa78, depth: 2.400 mm, both: true)
-  sketch fah79 on xy(17.974 mm) { p = circle(d: 3.000 mm, center: [59.200 mm, -116.501 mm]) }
+  sketch fah79 on xy(17.487 mm) { p = circle(d: 3.000 mm, center: [83.721 mm, -85.400 mm]) }
   fah79c = cut(fah79, depth: 2.200 mm)
   sketch la80 on place(origin: [36.559 mm, -235.470 mm, 16.586 mm], z: [0.000000, 0.013109, 0.999914], x: [0.000000, -0.999914, 0.013109]) { p = polygon([[-25.300 mm, -7.200 mm], [25.300 mm, -7.200 mm], [25.300 mm, 7.200 mm], [-25.300 mm, 7.200 mm]]) }
   la80c = cut(la80, depth: 3.300 mm, both: true)
@@ -209,9 +209,9 @@ part "Bogen zweigleisig Wand 2 Nr 4" {
   lh82c = cut(lh82, depth: 5.200 mm, both: true)
   sketch lw83 on place(origin: [36.559 mm, -235.439 mm, 18.936 mm], z: [0.000000, 0.013109, 0.999914], x: [0.000000, -0.999914, 0.013109]) { p = polygon([[-34.000 mm, -2.700 mm], [34.000 mm, -2.700 mm], [34.000 mm, 2.700 mm], [-34.000 mm, 2.700 mm]]) }
   lw83c = cut(lw83, depth: 1.600 mm, both: true)
-  frame print_bed = place(origin: [55.492 mm, -98.494 mm, 14.774 mm], z: [-0.018670, -0.000147, -0.999826], x: [-0.999826, 0.000000, 0.018670])
+  frame print_bed = place(origin: [84.607 mm, -67.036 mm, 14.225 mm], z: [-0.018670, -0.000147, -0.999826], x: [-0.999826, 0.000000, 0.018670])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [55.489 mm, -98.494 mm, 14.574 mm], z: [-0.018670, -0.000147, -0.999826], x: [-0.581871, -0.813207, 0.010984]) { t = text("B8", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
+  sketch nummer on place(origin: [84.604 mm, -67.036 mm, 14.025 mm], z: [-0.018670, -0.000147, -0.999826], x: [-0.765794, -0.642925, 0.014394]) { t = text("B8", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
   gravur = cut(nummer, depth: 0.70 mm)
 }

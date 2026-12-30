@@ -7,22 +7,22 @@ part "Ast 9" {
   // Flach gedruckter Ast: die Schichten liegen in der Biegeebene
   sketch profil on yz {
     fuss = rect(19 mm, 90 mm, center: [-28.500 mm, -145.000 mm], corner: 1.5 mm)
-    s1 = stroke([-33.000 mm, -160.000 mm], arc([-83.445 mm, -95.000 mm], through: [-48.141 mm, -135.000 mm]), width: 16 mm)
-    s2 = stroke([-83.445 mm, -95.000 mm], arc([-136.401 mm, -35.762 mm], through: [-112.330 mm, -67.881 mm]), width: 12 mm)
-    s3 = stroke([-136.401 mm, -35.762 mm], arc([-160.471 mm, 9.126 mm], through: [-152.448 mm, -8.112 mm]), width: 9 mm)
-    t1 = stroke([-36.000 mm, -108.000 mm], arc([-136.401 mm, -35.762 mm], through: [-88.259 mm, -58.587 mm]), width: 6 mm)
-    pad = polygon([[-173.471 mm, 9.023 mm], [-147.471 mm, 9.230 mm], [-147.471 mm, 14.180 mm], [-173.471 mm, 13.973 mm]])
-    hals = rect(9 mm, 14 mm, center: [-160.471 mm, 5.126 mm], corner: 1 mm)
+    s1 = stroke([-33.000 mm, -160.000 mm], arc([-102.409 mm, -95.000 mm], through: [-59.082 mm, -135.000 mm]), width: 16 mm)
+    s2 = stroke([-102.409 mm, -95.000 mm], arc([-167.400 mm, -35.934 mm], through: [-137.858 mm, -67.967 mm]), width: 12 mm)
+    s3 = stroke([-167.400 mm, -35.934 mm], arc([-196.941 mm, 8.553 mm], through: [-187.094 mm, -8.513 mm]), width: 9 mm)
+    t1 = stroke([-36.000 mm, -108.000 mm], arc([-167.400 mm, -35.934 mm], through: [-108.317 mm, -58.645 mm]), width: 6 mm)
+    pad = polygon([[-209.941 mm, 8.430 mm], [-183.941 mm, 8.675 mm], [-183.941 mm, 13.625 mm], [-209.941 mm, 13.380 mm]])
+    hals = rect(9 mm, 14 mm, center: [-196.941 mm, 4.553 mm], corner: 1 mm)
     outline = fuss + s1 + s2 + s3 + t1 + pad + hals
   }
   ast = extrude(profil, 10 mm, both: true)
-  sketch p on xy(15.126 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -160.471 mm]) }
+  sketch p on xy(14.553 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -196.941 mm]) }
   pilot = cut(p, depth: 13 mm)
   sketch p2 on xy(-177 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -28.500 mm]) }
   fusspilot = cut(p2, depth: 14 mm)
-  frame print_bed = place(ast.left, at: [-80.236 mm, -100.000 mm])
+  frame print_bed = place(ast.left, at: [-98.470 mm, -100.000 mm])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [0.000 mm, -169.371 mm, 8.755 mm], z: [0.000000, 0.000000, -1.000000], x: [0.000000, -1.000000, 0.000000]) { t = text("A9", height: 5.0 mm, font: bold, at: [0 mm, -2.50 mm], align: center) }
+  sketch nummer on place(origin: [0.000 mm, -205.841 mm, 8.169 mm], z: [0.000000, 0.000000, -1.000000], x: [0.000000, -1.000000, 0.000000]) { t = text("A9", height: 5.0 mm, font: bold, at: [0 mm, -2.50 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)
 }

@@ -6,9 +6,9 @@ part "Konsole C6 Ecke" {
 
   // Stützt die untere Strecke in der Zimmerecke, zwei Wandschrauben 4 mm. Flach auf der Seite drucken
   sketch p on yz(-14 mm) {
-    ruecken = polygon([[-0.300 mm, -112.000 mm], [-9.000 mm, -112.000 mm], [-9.000 mm, -37.847 mm], [-0.300 mm, -37.847 mm]])
-    arm = polygon([[-0.300 mm, -46.847 mm], [-46.000 mm, -46.847 mm], [-46.000 mm, -37.847 mm], [-0.300 mm, -37.847 mm]])
-    strebe = polygon([[-8.000 mm, -88.000 mm], [-8.000 mm, -72.000 mm], [-34.000 mm, -45.847 mm], [-46.000 mm, -45.847 mm]])
+    ruecken = polygon([[-0.300 mm, -112.000 mm], [-9.000 mm, -112.000 mm], [-9.000 mm, -37.853 mm], [-0.300 mm, -37.853 mm]])
+    arm = polygon([[-0.300 mm, -46.853 mm], [-46.000 mm, -46.853 mm], [-46.000 mm, -37.853 mm], [-0.300 mm, -37.853 mm]])
+    strebe = polygon([[-8.000 mm, -88.000 mm], [-8.000 mm, -72.000 mm], [-34.000 mm, -45.853 mm], [-46.000 mm, -45.853 mm]])
     outline = ruecken + arm + strebe
   }
   konsole = extrude(p, 28 mm)
@@ -18,7 +18,7 @@ part "Konsole C6 Ecke" {
   wl1 = cut(w1, depth: 40 mm, both: true)
   sketch wk1 on xz(9 mm) { c = circle(d: 9.5 mm, center: [0 mm, -58 mm]) }
   wk1c = cut(wk1, depth: 60 mm)
-  sketch b0 on xy(-36.847 mm) { c = circle(d: 2.100 mm, center: [1.348 mm, -42.058 mm]) }
+  sketch b0 on xy(-36.853 mm) { c = circle(d: 2.100 mm, center: [1.800 mm, -42.861 mm]) }
   b0c = cut(b0, depth: 11 mm)
   frame print_bed = place(origin: [-14 mm, -10 mm, -70 mm], z: [-1, 0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
