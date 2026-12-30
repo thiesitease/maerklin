@@ -79,14 +79,22 @@ part "Untere Strecke 2" {
   w35c = cut(w35, depth: 5.000 mm, both: true)
   sketch w36 on place(origin: [204.500 mm, -20.900 mm, -32.000 mm], z: [0.000000, 1.000000, 0.000000], x: [-1.000000, 0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w36c = cut(w36, depth: 5.000 mm, both: true)
-  sketch sk37 on xy(-12.000 mm) { p = circle(d: 5.400 mm, center: [7.000 mm, -40.900 mm]) }
+  sketch sk37 on xy(-12.000 mm) { p = circle(d: 5.400 mm, center: [8.000 mm, -40.900 mm]) }
   sk37c = cut(sk37, depth: 23.000 mm)
-  sketch sd38 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [7.000 mm, -40.900 mm]) }
+  sketch sd38 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [8.000 mm, -40.900 mm]) }
   sd38c = cut(sd38, depth: 40.000 mm)
-  sketch sk39 on xy(-12.000 mm) { p = circle(d: 5.400 mm, center: [214.580 mm, -40.900 mm]) }
+  sketch sk39 on xy(-12.000 mm) { p = circle(d: 5.400 mm, center: [22.000 mm, -40.900 mm]) }
   sk39c = cut(sk39, depth: 23.000 mm)
-  sketch sd40 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [214.580 mm, -40.900 mm]) }
+  sketch sd40 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [22.000 mm, -40.900 mm]) }
   sd40c = cut(sd40, depth: 40.000 mm)
+  sketch sk41 on xy(-12.000 mm) { p = circle(d: 5.400 mm, center: [145.215 mm, -40.900 mm]) }
+  sk41c = cut(sk41, depth: 23.000 mm)
+  sketch sd42 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [145.215 mm, -40.900 mm]) }
+  sd42c = cut(sd42, depth: 40.000 mm)
+  sketch sk43 on xy(-12.000 mm) { p = circle(d: 5.400 mm, center: [214.580 mm, -40.900 mm]) }
+  sk43c = cut(sk43, depth: 23.000 mm)
+  sketch sd44 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [214.580 mm, -40.900 mm]) }
+  sd44c = cut(sd44, depth: 40.000 mm)
   frame print_bed = place(origin: [110.790 mm, -31.000 mm, -39.000 mm], z: [0.000000, 0.000000, -1.000000], x: [-1.000000, 0.000000, 0.000000])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar

@@ -55,8 +55,8 @@ part "Untere Strecke 1: Kurve in der Ecke" {
   zug1 = loft([q0, q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21, q22, q23, q24, q25, q26, q27, q28, q29, q30, q31, q32, q33, q34, q35, q36, q37, q38, q39, q40, q41, q42, q43, q44, q45, q46])
   sketch eben1 on place(origin: [150.000 mm, -120.000 mm, -35.600 mm], z: [0.011206, 0.020342, 0.999730], x: [0.999937, 0.000000, -0.011208]) { p = polygon([[-330.000 mm, -330.000 mm], [330.000 mm, -330.000 mm], [330.000 mm, 330.000 mm], [-330.000 mm, 330.000 mm]]) }
   eben1c = cut(eben1, depth: 12.000 mm)
-  // Ebene Auflage auf Konsole C1
-  sketch auf2 on xy(-39.000 mm) { p = polygon([[289.785 mm, -10.000 mm], [306.785 mm, -10.000 mm], [306.785 mm, -55.000 mm], [289.785 mm, -55.000 mm]]) }
+  // Ebene Auflage auf Lasche L8
+  sketch auf2 on xy(-39.000 mm) { p = polygon([[273.785 mm, -10.000 mm], [306.785 mm, -10.000 mm], [306.785 mm, -55.000 mm], [273.785 mm, -55.000 mm]]) }
   auf2c = cut(auf2, depth: 6.000 mm)
   sketch w3 on place(origin: [37.614 mm, -226.448 mm, -25.042 mm], z: [0.999963, -0.008624, 0.000000], x: [0.008624, 0.999963, -0.000000]) { p = polygon([[-4.000 mm, 1.677 mm], [4.000 mm, 1.523 mm], [0.000 mm, 8.200 mm]]) }
   w3c = cut(w3, depth: 5.000 mm, both: true)
@@ -198,23 +198,27 @@ part "Untere Strecke 1: Kurve in der Ecke" {
   w71c = cut(w71, depth: 5.000 mm, both: true)
   sketch w72 on place(origin: [287.232 mm, -20.900 mm, -32.000 mm], z: [-0.000000, 1.000000, 0.000000], x: [-1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w72c = cut(w72, depth: 5.000 mm, both: true)
-  // Senkschrauben M2,5 x 12: Stamm 2, Eckkonsole C6, Konsole C1
+  // Senkschrauben M2,5 x 12: Stamm 2, Ast A9, Lasche L8
   sketch sk73 on xy(-5.290 mm) { p = circle(d: 5.400 mm, center: [34.224 mm, -213.889 mm]) }
   sk73c = cut(sk73, depth: 23.102 mm)
   sketch sd74 on xy(-5.290 mm) { p = circle(d: 2.800 mm, center: [34.224 mm, -213.889 mm]) }
   sd74c = cut(sd74, depth: 40.000 mm)
-  sketch sk75 on xy(-9.939 mm) { p = circle(d: 5.400 mm, center: [151.800 mm, -42.861 mm]) }
-  sk75c = cut(sk75, depth: 23.251 mm)
-  sketch sd76 on xy(-9.939 mm) { p = circle(d: 2.800 mm, center: [151.800 mm, -42.861 mm]) }
+  sketch sk75 on xy(-9.620 mm) { p = circle(d: 5.400 mm, center: [131.258 mm, -27.327 mm]) }
+  sk75c = cut(sk75, depth: 23.655 mm)
+  sketch sd76 on xy(-9.620 mm) { p = circle(d: 2.800 mm, center: [131.258 mm, -27.327 mm]) }
   sd76c = cut(sd76, depth: 40.000 mm)
-  sketch sk77 on xy(-12.000 mm) { p = circle(d: 5.400 mm, center: [297.785 mm, -40.900 mm]) }
-  sk77c = cut(sk77, depth: 22.866 mm)
-  sketch sd78 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [297.785 mm, -40.900 mm]) }
+  sketch sk77 on xy(-11.997 mm) { p = circle(d: 5.400 mm, center: [282.785 mm, -40.900 mm]) }
+  sk77c = cut(sk77, depth: 22.701 mm)
+  sketch sd78 on xy(-11.997 mm) { p = circle(d: 2.800 mm, center: [282.785 mm, -40.900 mm]) }
   sd78c = cut(sd78, depth: 40.000 mm)
-  sketch td79 on place(origin: [34.000 mm, -235.531 mm, -29.168 mm], z: [0, -1, 0], x: [1, 0, 0]) { p = circle(d: 2.150 mm, center: [0.000 mm, 0.000 mm]) }
-  td79c = cut(td79, depth: 10.500 mm)
-  sketch td80 on place(origin: [19.000 mm, -235.531 mm, -29.168 mm], z: [0, -1, 0], x: [1, 0, 0]) { p = circle(d: 2.150 mm, center: [0.000 mm, 0.000 mm]) }
-  td80c = cut(td80, depth: 10.500 mm)
+  sketch sk79 on xy(-12.000 mm) { p = circle(d: 5.400 mm, center: [296.785 mm, -40.900 mm]) }
+  sk79c = cut(sk79, depth: 22.855 mm)
+  sketch sd80 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [296.785 mm, -40.900 mm]) }
+  sd80c = cut(sd80, depth: 40.000 mm)
+  sketch td81 on place(origin: [34.000 mm, -235.531 mm, -29.168 mm], z: [0, -1, 0], x: [1, 0, 0]) { p = circle(d: 2.150 mm, center: [0.000 mm, 0.000 mm]) }
+  td81c = cut(td81, depth: 10.500 mm)
+  sketch td82 on place(origin: [19.000 mm, -235.531 mm, -29.168 mm], z: [0, -1, 0], x: [1, 0, 0]) { p = circle(d: 2.150 mm, center: [0.000 mm, 0.000 mm]) }
+  td82c = cut(td82, depth: 10.500 mm)
   frame print_bed = place(origin: [46.686 mm, -107.969 mm, -34.687 mm], z: [-0.011206, -0.020342, -0.999730], x: [-0.999937, 0.000000, 0.011208])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar

@@ -45,10 +45,10 @@ part "Konsole C3 Bahnhof mit Ablage" {
   b6c = cut(b6, depth: 9 mm)
   sketch b7 on xy(-209 mm) { c = circle(d: 2.100 mm, center: [7.150 mm, -134.000 mm]) }
   b7c = cut(b7, depth: 9 mm)
-  sketch t6 on xy(-38.000 mm) { c = circle(d: 2.100 mm, center: [-7.000 mm, -40.900 mm]) }
-  t6c = cut(t6, depth: 11 mm)
-  sketch t7 on xy(-38.000 mm) { c = circle(d: 2.100 mm, center: [7.000 mm, -40.900 mm]) }
-  t7c = cut(t7, depth: 11 mm)
+  sketch t9 on xy(-38.000 mm) { c = circle(d: 2.100 mm, center: [-7.000 mm, -40.900 mm]) }
+  t9c = cut(t9, depth: 11 mm)
+  sketch t10 on xy(-38.000 mm) { c = circle(d: 2.100 mm, center: [7.000 mm, -40.900 mm]) }
+  t10c = cut(t10, depth: 11 mm)
   frame print_bed = place(origin: [-14 mm, -40 mm, -40 mm], z: [-1, 0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar

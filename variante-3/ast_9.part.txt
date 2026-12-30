@@ -4,7 +4,7 @@ part "Ast 9" {
   color "#6b4a32"
   made by print(walls: 4, infill: 30)
 
-  // Flach gedruckter Ast: die Schichten liegen in der Biegeebene
+  // Trägt B8 und mit dem unteren Zweig N1. Flach gedruckter Ast: die Schichten liegen in der Biegeebene
   sketch profil on yz {
     fuss = rect(19 mm, 90 mm, center: [-28.500 mm, -145.000 mm], corner: 1.5 mm)
     s1 = stroke([-33.000 mm, -160.000 mm], arc([-102.409 mm, -95.000 mm], through: [-59.082 mm, -135.000 mm]), width: 16 mm)
@@ -13,11 +13,16 @@ part "Ast 9" {
     t1 = stroke([-36.000 mm, -108.000 mm], arc([-167.400 mm, -35.934 mm], through: [-108.317 mm, -58.645 mm]), width: 6 mm)
     pad = polygon([[-209.941 mm, 8.430 mm], [-183.941 mm, 8.675 mm], [-183.941 mm, 13.625 mm], [-209.941 mm, 13.380 mm]])
     hals = rect(9 mm, 14 mm, center: [-196.941 mm, 4.553 mm], corner: 1 mm)
-    outline = fuss + s1 + s2 + s3 + t1 + pad + hals
+    zweig = stroke([-137.858 mm, -67.967 mm], arc([-239.897 mm, -42.326 mm], through: [-192.878 mm, -64.500 mm]), width: 10 mm)
+    pad2 = polygon([[-250.897 mm, -42.581 mm], [-226.897 mm, -42.024 mm], [-226.897 mm, -37.024 mm], [-250.897 mm, -37.581 mm]])
+    hals2 = rect(9 mm, 14 mm, center: [-239.897 mm, -45.326 mm], corner: 1 mm)
+    outline = fuss + s1 + s2 + s3 + t1 + pad + hals + zweig + pad2 + hals2
   }
   ast = extrude(profil, 10 mm, both: true)
   sketch p on xy(14.553 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -196.941 mm]) }
   pilot = cut(p, depth: 13 mm)
+  sketch p3 on xy(-36.326 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -239.897 mm]) }
+  pilot3 = cut(p3, depth: 13 mm)
   sketch p2 on xy(-177 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -28.500 mm]) }
   fusspilot = cut(p2, depth: 14 mm)
   frame print_bed = place(ast.left, at: [-98.470 mm, -100.000 mm])
