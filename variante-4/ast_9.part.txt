@@ -7,27 +7,30 @@ part "Ast 9" {
   // Trägt B8 und mit dem unteren Zweig N1. Flach gedruckter Ast: die Schichten liegen in der Biegeebene
   sketch profil on yz {
     fuss = rect(19 mm, 90 mm, center: [-28.500 mm, -145.000 mm], corner: 1.5 mm)
-    s1 = stroke([-33.000 mm, -160.000 mm], arc([-102.409 mm, -95.000 mm], through: [-59.082 mm, -135.000 mm]), width: 16 mm)
-    s2 = stroke([-102.409 mm, -95.000 mm], arc([-167.400 mm, -35.934 mm], through: [-137.858 mm, -67.967 mm]), width: 12 mm)
-    s3 = stroke([-167.400 mm, -35.934 mm], arc([-196.941 mm, 8.553 mm], through: [-187.094 mm, -8.513 mm]), width: 9 mm)
-    t1 = stroke([-36.000 mm, -108.000 mm], arc([-167.400 mm, -35.934 mm], through: [-108.317 mm, -58.645 mm]), width: 6 mm)
-    pad = polygon([[-209.941 mm, 8.430 mm], [-183.941 mm, 8.675 mm], [-183.941 mm, 13.625 mm], [-209.941 mm, 13.380 mm]])
-    hals = rect(9 mm, 14 mm, center: [-196.941 mm, 4.553 mm], corner: 1 mm)
-    zweig = stroke([-137.858 mm, -67.967 mm], arc([-239.897 mm, -42.326 mm], through: [-192.878 mm, -64.500 mm]), width: 10 mm)
-    pad2 = polygon([[-250.897 mm, -42.581 mm], [-226.897 mm, -42.024 mm], [-226.897 mm, -37.024 mm], [-250.897 mm, -37.581 mm]])
-    hals2 = rect(9 mm, 14 mm, center: [-239.897 mm, -45.326 mm], corner: 1 mm)
+    s1 = stroke([-33.000 mm, -160.000 mm], arc([-148.044 mm, -95.000 mm], through: [-85.410 mm, -135.000 mm]), width: 16 mm)
+    s2 = stroke([-148.044 mm, -95.000 mm], arc([-241.994 mm, -36.093 mm], through: [-199.289 mm, -68.046 mm]), width: 12 mm)
+    s3 = stroke([-241.994 mm, -36.093 mm], arc([-284.699 mm, 8.024 mm], through: [-270.464 mm, -8.883 mm]), width: 9 mm)
+    t1 = stroke([-36.000 mm, -108.000 mm], arc([-241.994 mm, -36.093 mm], through: [-156.585 mm, -58.698 mm]), width: 6 mm)
+    pad = polygon([[-297.699 mm, 7.928 mm], [-271.699 mm, 8.121 mm], [-271.699 mm, 13.071 mm], [-297.699 mm, 12.878 mm]])
+    hals = rect(9 mm, 14 mm, center: [-284.699 mm, 4.024 mm], corner: 1 mm)
+    zweig = stroke([-199.289 mm, -68.046 mm], arc([-309.419 mm, -43.278 mm], through: [-258.354 mm, -64.500 mm]), width: 10 mm)
+    pad2 = polygon([[-320.419 mm, -43.507 mm], [-296.419 mm, -43.007 mm], [-296.419 mm, -38.007 mm], [-320.419 mm, -38.507 mm]])
+    hals2 = rect(9 mm, 14 mm, center: [-309.419 mm, -46.278 mm], corner: 1 mm)
     outline = fuss + s1 + s2 + s3 + t1 + pad + hals + zweig + pad2 + hals2
   }
   ast = extrude(profil, 10 mm, both: true)
-  sketch p on xy(14.553 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -196.941 mm]) }
+  sketch p on xy(14.024 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -284.699 mm]) }
   pilot = cut(p, depth: 13 mm)
-  sketch p3 on xy(-36.326 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -239.897 mm]) }
+  sketch p3 on xy(-37.278 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -309.419 mm]) }
   pilot3 = cut(p3, depth: 13 mm)
+  // Platz für lange Wagen auf der unteren Strecke
+  sketch frei on xy(2 mm) { r = polygon([[3.6 mm, -279 mm], [8 mm, -279 mm], [8 mm, -258 mm], [5.2 mm, -258 mm]]) }
+  freic = cut(frei, depth: 19 mm)
   sketch p2 on xy(-177 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -28.500 mm]) }
   fusspilot = cut(p2, depth: 14 mm)
-  frame print_bed = place(ast.left, at: [-98.470 mm, -100.000 mm])
+  frame print_bed = place(ast.left, at: [-142.350 mm, -100.000 mm])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [0.000 mm, -205.841 mm, 8.169 mm], z: [0.000000, 0.000000, -1.000000], x: [0.000000, -1.000000, 0.000000]) { t = text("A9", height: 5.0 mm, font: bold, at: [0 mm, -2.50 mm], align: center) }
+  sketch nummer on place(origin: [0.000 mm, -293.599 mm, 7.658 mm], z: [0.000000, 0.000000, -1.000000], x: [0.000000, -1.000000, 0.000000]) { t = text("A9", height: 5.0 mm, font: bold, at: [0 mm, -2.50 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)
 }

@@ -7,7 +7,7 @@
 | `variante-1` | Zwei Gleise nebeneinander, eine einseitige Schleife | https://claude.ai/artifact/L7GbaVU9bGW3rQUnnQSCaK |
 | `variante-2` | Zwei Ebenen übereinander, zwei Wände, zwei Schleifen | https://claude.ai/artifact/UcrdYUvAibv6dtKSXPtCzk |
 | `variante-3` | Wie Variante 2, aber zweigleisig (Archiv, wird nicht mehr geändert) | https://claude.ai/artifact/3ZLuavaMufjv8L2fy1rEdp |
-| `variante-4` | Umbau auf ein Gleis mit einem Überholgleis (in Arbeit, bisher eine Kopie von Variante 3) | https://claude.ai/artifact/BdtzxMx6Ugo22ZLcKvqgCC |
+| `variante-4` | Umbau auf ein Gleis mit einem Überholgleis ab der Ecke (aktueller Stand) | https://claude.ai/artifact/BdtzxMx6Ugo22ZLcKvqgCC |
 | `druck` | Probeplatte für den H2D (Tunnel 300, Front, zwei Kurven; Stand vor dem Umbau der Ecke) | |
 
 ## Dateien
@@ -15,7 +15,21 @@ Die `*.part.txt` und `main.asm.txt` sind der Quelltext der Modelle für den 3D-B
 Sie sind keine STL/STEP-Dateien und lassen sich nicht direkt slicen. Berechnete Netze (`*.mesh.txt`) sind nicht enthalten.
 
 ## Variante 4, einspurig
-Der erste Testdruck hat gezeigt, dass man das hintere Gleis in den zweigleisigen Tunneln kaum sieht. Variante 4 wird deshalb einspurig, mit einem Doppelgleis zum Überholen ab der Ecke von Wand 1 und 2, an Wand 2 rund 50 cm lang, und mit Standardbögen in der Ecke. Ausgangspunkt ist eine unveränderte Kopie von Variante 3; der Umbau folgt.
+Der erste Testdruck hat gezeigt, dass man das hintere Gleis in den zweigleisigen Tunneln kaum sieht. Variante 4 hat deshalb auf jeder Ebene nur ein Gleis. Die Strecke ist weiter ein geschlossener Kreis: obere Ebene, Kehre, untere Ebene, Kehre.
+
+- **Überholgleis:** nur oben. Es beginnt mit der Bogenweiche (8569, rechts) in der Ecke von Wand 1 und 2, läuft durch T13 und endet mit einer 8562 in T14, rund 50 cm an Wand 2. Rechnerisch passt ein Zug bis etwa 47 cm hinein.
+- **Tunnel:** 38,5 statt 63,6 mm tief, nur T13 und T14 sind so tief wie vorher. T6 bis T11, T15 und T16 sind baugleich; T12 hat wegen der Bogenweiche eine Aussparung in der Rückwand.
+- **Ecke und Kehren:** Standardradius 195 mm. Beide Kehren ragen rund 44 cm in den Raum, Steigung etwa 1 %. Die Laschen L5 und L7 entfallen.
+- **Bahnhof rechts:** Gleis 1 und die Gleise 2 bis 5 hängen an der Weiche W1 (8563) in der Kehre. Die Doppelkreuzungsweiche entfällt.
+- **Untere Strecken und Rangierebenen links:** wie in Variante 3, siehe unten.
+- **Platz für lange Wagen:** Gerechnet mit 120 × 12,8 mm (Drehzapfenabstand 86 mm) bleibt überall Luft, an der engsten Stelle 0,25 mm (unter Bogen B8 mit Radius 145 mm und am Anfang von B1), meist über 1 mm. Direkt an den Tunnelenden haben B1, B4, B5 und B8 deshalb auf der Tunnelseite kein Geländer.
+- **Teilenummern:** Übersicht in `variante-4/teilekarte.pdf`, 263 Druckteile. Neu ist F9 (Front der Eckhälfte an Wand 2), F6 gibt es nicht mehr.
+
+### Offen (Variante 4)
+- Die Bogenweiche ist nur als Platzhalter gezeichnet. Geometrie und Antrieb an einer echten 8569 nachmessen, bevor die Ecke E1 gedruckt wird.
+- Mit Radius 195 rückt die Kehre rechts weiter hinaus: Wand 2 ist rechnerisch 12 bis 13 cm zu lang (Variante 3: 6 cm). Das gehört ins Ausgleichsstück oder in einen kürzeren Tunnel.
+- Einige Taschen an den Stößen der Bögen haben kurze Überhänge (bis etwa 230 mm² bei B7). Stützen sind dafür nicht eingeplant, gedruckt ist noch nichts davon.
+- Traglast und Festigkeit sind nicht geprüft. Die übrigen offenen Punkte von Variante 3 gelten weiter, außer denen zu W2, K und Kehre 1.
 
 ## Teilenummern (Variante 3)
 Jedes Druckteil trägt eine eingeprägte Nummer: Buchstabe für den Typ, dann laufende Nummer entlang der Wände. Sie steht auf der Unterseite, bei Fronten auf der Rückseite. Jeder Tunnel hat eine eigene Nummer (T1 bis T21), weil später einzelne angepasst werden; bei allen anderen Typen haben gleiche Teile dieselbe Nummer. T7 bis T14 und T16 sind bisher baugleich, 300 mm lang. Wo was hinkommt, zeigt `variante-3/teilekarte.pdf`. Die Gleisdübel G1 (Ø 2 mm, 19,6 mm lang, wahlweise an den Stößen) sind zu klein für eine Prägung.

@@ -12,7 +12,7 @@ part "Konsole C7 Abstellbahnhof links" {
     ruecken = polygon([[-13.500 mm, -150.000 mm], [-20.000 mm, -150.000 mm], [-20.000 mm, -34.394 mm], [-13.500 mm, -34.394 mm]])
     arm = polygon([[-13.500 mm, -44.394 mm], [-46.000 mm, -44.394 mm], [-46.000 mm, -34.394 mm], [-13.500 mm, -34.394 mm]])
     strebe = polygon([[-19.000 mm, -88.000 mm], [-19.000 mm, -74.000 mm], [-31.000 mm, -43.394 mm], [-44.000 mm, -43.394 mm]])
-    oben = polygon([[-13.500 mm, 8.077 mm], [-85.000 mm, 8.077 mm], [-85.000 mm, 14.077 mm], [-13.500 mm, 14.077 mm]])
+    oben = polygon([[-13.500 mm, 8.075 mm], [-85.000 mm, 8.075 mm], [-85.000 mm, 14.075 mm], [-13.500 mm, 14.075 mm]])
     r1 = polygon([[-0.300 mm, -16.000 mm], [-10.800 mm, -16.000 mm], [-10.800 mm, -6.000 mm], [-0.300 mm, -6.000 mm]])
     r2 = polygon([[-0.300 mm, -150.000 mm], [-10.800 mm, -150.000 mm], [-10.800 mm, -130.000 mm], [-0.300 mm, -130.000 mm]])
     outline = steg + haken + zunge + ruecken + arm + strebe + r1 + r2 + oben
@@ -26,11 +26,11 @@ part "Konsole C7 Abstellbahnhof links" {
   b0c = cut(b0, depth: 11 mm)
   sketch b7 on xy(-33.394 mm) { c = circle(d: 2.100 mm, center: [7.164 mm, -33.900 mm]) }
   b7c = cut(b7, depth: 11 mm)
-  sketch u0 on xy(15.077 mm) { c = circle(d: 2.100 mm, center: [-7.000 mm, -18.700 mm]) }
+  sketch u0 on xy(15.075 mm) { c = circle(d: 2.100 mm, center: [-7.000 mm, -18.700 mm]) }
   u0c = cut(u0, depth: 8 mm)
-  sketch u7 on xy(15.077 mm) { c = circle(d: 2.100 mm, center: [7.000 mm, -18.700 mm]) }
+  sketch u7 on xy(15.075 mm) { c = circle(d: 2.100 mm, center: [7.000 mm, -18.700 mm]) }
   u7c = cut(u7, depth: 8 mm)
-  sketch u8 on xy(15.077 mm) { c = circle(d: 2.100 mm, center: [7.000 mm, -78.800 mm]) }
+  sketch u8 on xy(15.075 mm) { c = circle(d: 2.100 mm, center: [7.000 mm, -51.600 mm]) }
   u8c = cut(u8, depth: 8 mm)
   frame print_bed = place(origin: [-14 mm, -40 mm, -50 mm], z: [-1, 0, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])

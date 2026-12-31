@@ -5,27 +5,30 @@ part "Konsole C1 Querträger" {
   made by print(walls: 5, infill: 40)
 
   // Verbindet B8 und M1 von unten, liegt auf Ast A10. Flach drucken
-  sketch e1 on xy(2.611 mm) { p = polygon([[-14.000 mm, -14.000 mm], [14.000 mm, -14.000 mm], [14.000 mm, -90.000 mm], [-14.000 mm, -90.000 mm]]) }
+  sketch e1 on xy(1.871 mm) { p = polygon([[-14.000 mm, -14.000 mm], [14.000 mm, -14.000 mm], [14.000 mm, -84.000 mm], [-14.000 mm, -84.000 mm]]) }
   e1k = extrude(e1, 8.000 mm)
-  sketch pl2 on xy(11.611 mm) { p = circle(d: 2.100 mm, center: [-7.000 mm, -17.000 mm]) }
+  sketch pl2 on xy(10.871 mm) { p = circle(d: 2.100 mm, center: [-7.000 mm, -22.200 mm]) }
   pl2c = cut(pl2, depth: 10.000 mm)
-  sketch pl3 on xy(11.611 mm) { p = circle(d: 2.100 mm, center: [-7.000 mm, -75.000 mm]) }
+  sketch pl3 on xy(10.871 mm) { p = circle(d: 2.100 mm, center: [-7.000 mm, -50.000 mm]) }
   pl3c = cut(pl3, depth: 10.000 mm)
-  sketch pl4 on xy(11.611 mm) { p = circle(d: 2.100 mm, center: [7.000 mm, -17.000 mm]) }
+  sketch pl4 on xy(10.871 mm) { p = circle(d: 2.100 mm, center: [7.000 mm, -22.200 mm]) }
   pl4c = cut(pl4, depth: 10.000 mm)
-  sketch pl5 on xy(11.611 mm) { p = circle(d: 2.100 mm, center: [7.000 mm, -75.000 mm]) }
+  sketch pl5 on xy(10.871 mm) { p = circle(d: 2.100 mm, center: [7.000 mm, -53.200 mm]) }
   pl5c = cut(pl5, depth: 10.000 mm)
-  sketch sk6 on xy(11.611 mm) { p = circle(d: 5.400 mm, center: [10.085 mm, -55.608 mm]) }
+  sketch sk6 on xy(10.871 mm) { p = circle(d: 5.400 mm, center: [7.223 mm, -62.631 mm]) }
   sk6c = cut(sk6, depth: 5.000 mm)
-  sketch sd7 on xy(11.611 mm) { p = circle(d: 2.800 mm, center: [10.085 mm, -55.608 mm]) }
+  sketch sd7 on xy(10.871 mm) { p = circle(d: 2.800 mm, center: [7.223 mm, -62.631 mm]) }
   sd7c = cut(sd7, depth: 10.000 mm)
-  sketch sk8 on xy(11.611 mm) { p = circle(d: 5.400 mm, center: [-10.085 mm, -64.392 mm]) }
+  sketch sk8 on xy(10.871 mm) { p = circle(d: 5.400 mm, center: [-7.223 mm, -73.369 mm]) }
   sk8c = cut(sk8, depth: 5.000 mm)
-  sketch sd9 on xy(11.611 mm) { p = circle(d: 2.800 mm, center: [-10.085 mm, -64.392 mm]) }
+  sketch sd9 on xy(10.871 mm) { p = circle(d: 2.800 mm, center: [-7.223 mm, -73.369 mm]) }
   sd9c = cut(sd9, depth: 10.000 mm)
-  frame print_bed = place(origin: [0.000 mm, -38.000 mm, 2.611 mm], z: [0, 0, -1])
+  // Bogen 8 liegt leicht geneigt auf, die Unterseite bleibt so ohne Stufe
+  sketch schraeg on place(origin: [-7.050 mm, -49.000 mm, 9.469 mm], z: [-0.018145, -0.000724, -0.999835], x: [0, -1, 0]) { p = rect(80 mm, 14.3 mm) }
+  schraegc = cut(schraeg, depth: 4 mm)
+  frame print_bed = place(origin: [0.000 mm, -30.000 mm, 1.871 mm], z: [0, 0, -1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [0.000 mm, -38.000 mm, 2.311 mm], z: [0, 0, -1], x: [1, 0, 0]) { t = text("C1", height: 8.000 mm, font: bold, at: [0 mm, -4.000 mm], align: center) }
+  sketch nummer on place(origin: [0.000 mm, -30.000 mm, 1.571 mm], z: [0, 0, -1], x: [1, 0, 0]) { t = text("C1", height: 8.000 mm, font: bold, at: [0 mm, -4.000 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)
 }

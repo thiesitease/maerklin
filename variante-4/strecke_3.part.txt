@@ -6,7 +6,7 @@ part "Untere Strecke 3" {
 
   // Gerade unter Gleis 1, liegt auf den Absätzen der Konsolen. Flach auf der Unterseite drucken
   sketch q on place(origin: [0.150 mm, -31.000 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[-14.200 mm, -39.000 mm], [10.700 mm, -39.000 mm], [10.700 mm, -22.000 mm], [9.500 mm, -22.000 mm], [9.500 mm, -32.000 mm], [5.850 mm, -32.000 mm], [5.850 mm, -32.400 mm], [6.200 mm, -32.400 mm], [6.200 mm, -33.400 mm], [-6.200 mm, -33.400 mm], [-6.200 mm, -32.400 mm], [-5.850 mm, -32.400 mm], [-5.850 mm, -32.000 mm], [-13.000 mm, -32.000 mm], [-13.000 mm, -22.000 mm], [-14.200 mm, -22.000 mm]]) }
-  zug = extrude(q, 255.911 mm)
+  zug = extrude(q, 248.935 mm)
   sketch w1 on place(origin: [9.000 mm, -44.600 mm, -32.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w1c = cut(w1, depth: 5.000 mm, both: true)
   sketch w2 on place(origin: [9.000 mm, -20.900 mm, -32.000 mm], z: [0.000000, 1.000000, 0.000000], x: [-1.000000, 0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
@@ -95,13 +95,13 @@ part "Untere Strecke 3" {
   sk43c = cut(sk43, depth: 23.000 mm)
   sketch sd44 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [7.000 mm, -40.900 mm]) }
   sd44c = cut(sd44, depth: 40.000 mm)
-  sketch sk45 on xy(-12.000 mm) { p = circle(d: 5.400 mm, center: [249.211 mm, -40.900 mm]) }
+  sketch sk45 on xy(-12.000 mm) { p = circle(d: 5.400 mm, center: [242.235 mm, -40.900 mm]) }
   sk45c = cut(sk45, depth: 23.000 mm)
-  sketch sd46 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [249.211 mm, -40.900 mm]) }
+  sketch sd46 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [242.235 mm, -40.900 mm]) }
   sd46c = cut(sd46, depth: 40.000 mm)
-  frame print_bed = place(origin: [128.106 mm, -31.000 mm, -39.000 mm], z: [0.000000, 0.000000, -1.000000], x: [-1.000000, 0.000000, 0.000000])
+  frame print_bed = place(origin: [124.618 mm, -31.000 mm, -39.000 mm], z: [0.000000, 0.000000, -1.000000], x: [-1.000000, 0.000000, 0.000000])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [128.106 mm, -31.000 mm, -39.300 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, -0.000000]) { t = text("N3", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
+  sketch nummer on place(origin: [124.618 mm, -31.000 mm, -39.300 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, -0.000000]) { t = text("N3", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)
 }

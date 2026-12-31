@@ -34,6 +34,9 @@ part "Front Rampe 1.2" {
   fen10 = cut(fe10, depth: 5 mm, both: true)
   sketch fe11 on xz(37.617 mm) { t = polygon([[217.848 mm, 46.000 mm], [251.848 mm, 46.000 mm], [277.848 mm, 72.000 mm], [243.848 mm, 72.000 mm]]) }
   fen11 = cut(fe11, depth: 5 mm, both: true)
+  // Platz für lange Wagen am Beginn der Kehre
+  sketch luft on xz(39.617 mm) { p = polygon([[-5 mm, 10 mm], [25 mm, 10 mm], [25 mm, 43.2 mm], [-5 mm, 43.2 mm]]) }
+  luftc = cut(luft, depth: 2.2 mm, both: true)
   frame print_bed = place(origin: [147.848 mm, -36.017 mm, 60.000 mm], z: [0, 1, 0])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Auf der Rückseite

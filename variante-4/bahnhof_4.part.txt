@@ -5,113 +5,113 @@ part "Bahnhofsplatte 4" {
   made by print(walls: 3, infill: 15)
 
   // Eben, 8 mm dick, Gleisbetten wie in der Kehre. Flach auf der Unterseite drucken
-  sketch e1 on xy(10.611 mm) { p = polygon([[1295.000 mm, -14.500 mm], [1038.939 mm, -14.500 mm], [1038.939 mm, -143.000 mm], [1295.000 mm, -143.000 mm]]) }
+  sketch e1 on xy(9.871 mm) { p = polygon([[1295.000 mm, -14.500 mm], [1045.915 mm, -14.500 mm], [1045.915 mm, -149.600 mm], [1295.000 mm, -149.600 mm]]) }
   e1k = extrude(e1, 8.000 mm)
-  sketch e2 on xy(17.611 mm) { p = polygon([[1038.939 mm, -143.000 mm], [1295.000 mm, -143.000 mm], [1295.000 mm, -141.800 mm], [1038.939 mm, -141.800 mm]]) }
+  sketch e2 on xy(16.871 mm) { p = polygon([[1045.915 mm, -149.600 mm], [1295.000 mm, -149.600 mm], [1295.000 mm, -148.400 mm], [1045.915 mm, -148.400 mm]]) }
   e2k = extrude(e2, 11.000 mm)
-  sketch prell3 on xy(17.611 mm) { p = polygon([[1292.000 mm, -14.500 mm], [1295.000 mm, -14.500 mm], [1295.000 mm, -143.000 mm], [1292.000 mm, -143.000 mm]]) }
+  sketch prell3 on xy(16.871 mm) { p = polygon([[1292.000 mm, -14.500 mm], [1295.000 mm, -14.500 mm], [1295.000 mm, -149.600 mm], [1292.000 mm, -149.600 mm]]) }
   prell3k = extrude(prell3, 11.000 mm)
-  sketch w4 on place(origin: [1047.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w4 on place(origin: [1054.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w4c = cut(w4, depth: 5.000 mm, both: true)
-  sketch w5 on place(origin: [1059.439 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w5 on place(origin: [1066.415 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w5c = cut(w5, depth: 5.000 mm, both: true)
-  sketch w6 on place(origin: [1070.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w6 on place(origin: [1077.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w6c = cut(w6, depth: 5.000 mm, both: true)
-  sketch w7 on place(origin: [1082.439 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w7 on place(origin: [1089.415 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w7c = cut(w7, depth: 5.000 mm, both: true)
-  sketch w8 on place(origin: [1093.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w8 on place(origin: [1100.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w8c = cut(w8, depth: 5.000 mm, both: true)
-  sketch w9 on place(origin: [1105.439 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w9 on place(origin: [1112.415 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w9c = cut(w9, depth: 5.000 mm, both: true)
-  sketch w10 on place(origin: [1116.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w10 on place(origin: [1123.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w10c = cut(w10, depth: 5.000 mm, both: true)
-  sketch w11 on place(origin: [1128.439 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w11 on place(origin: [1135.415 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w11c = cut(w11, depth: 5.000 mm, both: true)
-  sketch w12 on place(origin: [1139.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w12 on place(origin: [1146.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w12c = cut(w12, depth: 5.000 mm, both: true)
-  sketch w13 on place(origin: [1151.439 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w13 on place(origin: [1158.415 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w13c = cut(w13, depth: 5.000 mm, both: true)
-  sketch w14 on place(origin: [1162.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w14 on place(origin: [1169.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w14c = cut(w14, depth: 5.000 mm, both: true)
-  sketch w15 on place(origin: [1174.439 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w15 on place(origin: [1181.415 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w15c = cut(w15, depth: 5.000 mm, both: true)
-  sketch w16 on place(origin: [1185.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w16 on place(origin: [1192.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w16c = cut(w16, depth: 5.000 mm, both: true)
-  sketch w17 on place(origin: [1197.439 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w17 on place(origin: [1204.415 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w17c = cut(w17, depth: 5.000 mm, both: true)
-  sketch w18 on place(origin: [1208.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w18 on place(origin: [1215.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w18c = cut(w18, depth: 5.000 mm, both: true)
-  sketch w19 on place(origin: [1220.439 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w19 on place(origin: [1227.415 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w19c = cut(w19, depth: 5.000 mm, both: true)
-  sketch w20 on place(origin: [1231.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w20 on place(origin: [1238.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w20c = cut(w20, depth: 5.000 mm, both: true)
-  sketch w21 on place(origin: [1243.439 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w21 on place(origin: [1250.415 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w21c = cut(w21, depth: 5.000 mm, both: true)
-  sketch w22 on place(origin: [1254.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w22 on place(origin: [1261.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w22c = cut(w22, depth: 5.000 mm, both: true)
-  sketch w23 on place(origin: [1266.439 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w23 on place(origin: [1273.415 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w23c = cut(w23, depth: 5.000 mm, both: true)
-  sketch w24 on place(origin: [1277.939 mm, -142.400 mm, 18.611 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w24 on place(origin: [1284.915 mm, -149.000 mm, 17.871 mm], z: [0.000000, 1.000000, 0.000000], x: [1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w24c = cut(w24, depth: 5.000 mm, both: true)
-  sketch sk25 on xy(38.611 mm) { p = circle(d: 5.400 mm, center: [1045.939 mm, -39.600 mm]) }
+  sketch sk25 on xy(37.871 mm) { p = circle(d: 5.400 mm, center: [1052.915 mm, -46.300 mm]) }
   sk25c = cut(sk25, depth: 24.000 mm)
-  sketch sd26 on xy(38.611 mm) { p = circle(d: 2.800 mm, center: [1045.939 mm, -39.600 mm]) }
+  sketch sd26 on xy(37.871 mm) { p = circle(d: 2.800 mm, center: [1052.915 mm, -46.300 mm]) }
   sd26c = cut(sd26, depth: 40.000 mm)
-  sketch sk27 on xy(38.611 mm) { p = circle(d: 5.400 mm, center: [1045.939 mm, -114.600 mm]) }
+  sketch sk27 on xy(37.871 mm) { p = circle(d: 5.400 mm, center: [1052.915 mm, -121.600 mm]) }
   sk27c = cut(sk27, depth: 24.000 mm)
-  sketch sd28 on xy(38.611 mm) { p = circle(d: 2.800 mm, center: [1045.939 mm, -114.600 mm]) }
+  sketch sd28 on xy(37.871 mm) { p = circle(d: 2.800 mm, center: [1052.915 mm, -121.600 mm]) }
   sd28c = cut(sd28, depth: 40.000 mm)
-  sketch sk29 on xy(38.611 mm) { p = circle(d: 5.400 mm, center: [1288.000 mm, -39.600 mm]) }
+  sketch sk29 on xy(37.871 mm) { p = circle(d: 5.400 mm, center: [1288.000 mm, -46.300 mm]) }
   sk29c = cut(sk29, depth: 24.000 mm)
-  sketch sd30 on xy(38.611 mm) { p = circle(d: 2.800 mm, center: [1288.000 mm, -39.600 mm]) }
+  sketch sd30 on xy(37.871 mm) { p = circle(d: 2.800 mm, center: [1288.000 mm, -46.300 mm]) }
   sd30c = cut(sd30, depth: 40.000 mm)
-  sketch sk31 on xy(38.611 mm) { p = circle(d: 5.400 mm, center: [1288.000 mm, -114.600 mm]) }
+  sketch sk31 on xy(37.871 mm) { p = circle(d: 5.400 mm, center: [1288.000 mm, -121.600 mm]) }
   sk31c = cut(sk31, depth: 24.000 mm)
-  sketch sd32 on xy(38.611 mm) { p = circle(d: 2.800 mm, center: [1288.000 mm, -114.600 mm]) }
+  sketch sd32 on xy(37.871 mm) { p = circle(d: 2.800 mm, center: [1288.000 mm, -121.600 mm]) }
   sd32c = cut(sd32, depth: 40.000 mm)
-  sketch gl33 on xy(19.111 mm) {
-    p0 = polygon([[1037.939 mm, -58.096 mm], [1037.939 mm, -46.396 mm], [1292.000 mm, -46.396 mm], [1292.000 mm, -58.096 mm]])
+  sketch gl33 on xy(18.371 mm) {
+    p0 = polygon([[1044.915 mm, -64.767 mm], [1044.915 mm, -53.067 mm], [1292.000 mm, -53.067 mm], [1292.000 mm, -64.767 mm]])
     outline = p0 }
   gl33c = cut(gl33, depth: 1.800 mm, both: true)
-  sketch gl34 on xy(19.111 mm) {
-    p0 = polygon([[1037.939 mm, -32.850 mm], [1037.939 mm, -21.150 mm], [1292.000 mm, -21.150 mm], [1292.000 mm, -32.850 mm]])
+  sketch gl34 on xy(18.371 mm) {
+    p0 = polygon([[1044.915 mm, -39.650 mm], [1044.915 mm, -27.950 mm], [1292.000 mm, -27.950 mm], [1292.000 mm, -39.650 mm]])
     outline = p0 }
   gl34c = cut(gl34, depth: 1.800 mm, both: true)
-  sketch gl35 on xy(19.111 mm) {
-    p0 = polygon([[1292.000 mm, -132.804 mm], [1037.939 mm, -132.804 mm], [1037.939 mm, -121.104 mm], [1292.000 mm, -121.104 mm]])
+  sketch gl35 on xy(18.371 mm) {
+    p0 = polygon([[1292.000 mm, -139.154 mm], [1044.915 mm, -139.154 mm], [1044.915 mm, -127.454 mm], [1292.000 mm, -127.454 mm]])
     outline = p0 }
   gl35c = cut(gl35, depth: 1.800 mm, both: true)
-  sketch gl36 on xy(19.111 mm) {
-    p0 = polygon([[1292.000 mm, -108.009 mm], [1037.939 mm, -108.009 mm], [1037.939 mm, -96.309 mm], [1292.000 mm, -96.309 mm]])
+  sketch gl36 on xy(18.371 mm) {
+    p0 = polygon([[1292.000 mm, -114.358 mm], [1044.915 mm, -114.358 mm], [1044.915 mm, -102.658 mm], [1292.000 mm, -102.658 mm]])
     outline = p0 }
   gl36c = cut(gl36, depth: 1.800 mm, both: true)
-  sketch gl37 on xy(19.111 mm) {
-    p0 = polygon([[1292.000 mm, -83.213 mm], [1037.939 mm, -83.213 mm], [1037.939 mm, -71.513 mm], [1292.000 mm, -71.513 mm]])
+  sketch gl37 on xy(18.371 mm) {
+    p0 = polygon([[1292.000 mm, -89.563 mm], [1044.915 mm, -89.563 mm], [1044.915 mm, -77.863 mm], [1292.000 mm, -77.863 mm]])
     outline = p0 }
   gl37c = cut(gl37, depth: 1.800 mm, both: true)
-  sketch gl38 on xy(17.711 mm) {
-    p0 = polygon([[1037.899 mm, -58.486 mm], [1037.899 mm, -46.006 mm], [1292.040 mm, -46.006 mm], [1292.040 mm, -58.486 mm]])
+  sketch gl38 on xy(16.971 mm) {
+    p0 = polygon([[1044.875 mm, -65.157 mm], [1044.875 mm, -52.677 mm], [1292.040 mm, -52.677 mm], [1292.040 mm, -65.157 mm]])
     outline = p0 }
   gl38c = cut(gl38, depth: 1.000 mm, both: true)
-  sketch gl39 on xy(17.711 mm) {
-    p0 = polygon([[1037.899 mm, -33.240 mm], [1037.899 mm, -20.760 mm], [1292.040 mm, -20.760 mm], [1292.040 mm, -33.240 mm]])
+  sketch gl39 on xy(16.971 mm) {
+    p0 = polygon([[1044.875 mm, -40.040 mm], [1044.875 mm, -27.560 mm], [1292.040 mm, -27.560 mm], [1292.040 mm, -40.040 mm]])
     outline = p0 }
   gl39c = cut(gl39, depth: 1.000 mm, both: true)
-  sketch gl40 on xy(17.711 mm) {
-    p0 = polygon([[1292.040 mm, -133.194 mm], [1037.899 mm, -133.194 mm], [1037.899 mm, -120.714 mm], [1292.040 mm, -120.714 mm]])
+  sketch gl40 on xy(16.971 mm) {
+    p0 = polygon([[1292.040 mm, -139.544 mm], [1044.875 mm, -139.544 mm], [1044.875 mm, -127.064 mm], [1292.040 mm, -127.064 mm]])
     outline = p0 }
   gl40c = cut(gl40, depth: 1.000 mm, both: true)
-  sketch gl41 on xy(17.711 mm) {
-    p0 = polygon([[1292.040 mm, -108.399 mm], [1037.899 mm, -108.399 mm], [1037.899 mm, -95.919 mm], [1292.040 mm, -95.919 mm]])
+  sketch gl41 on xy(16.971 mm) {
+    p0 = polygon([[1292.040 mm, -114.748 mm], [1044.875 mm, -114.748 mm], [1044.875 mm, -102.268 mm], [1292.040 mm, -102.268 mm]])
     outline = p0 }
   gl41c = cut(gl41, depth: 1.000 mm, both: true)
-  sketch gl42 on xy(17.711 mm) {
-    p0 = polygon([[1292.040 mm, -83.603 mm], [1037.899 mm, -83.603 mm], [1037.899 mm, -71.123 mm], [1292.040 mm, -71.123 mm]])
+  sketch gl42 on xy(16.971 mm) {
+    p0 = polygon([[1292.040 mm, -89.953 mm], [1044.875 mm, -89.953 mm], [1044.875 mm, -77.473 mm], [1292.040 mm, -77.473 mm]])
     outline = p0 }
   gl42c = cut(gl42, depth: 1.000 mm, both: true)
-  frame print_bed = place(origin: [1166.969 mm, -45.000 mm, 10.611 mm], z: [0, 0, -1])
+  frame print_bed = place(origin: [1170.457 mm, -45.000 mm, 9.871 mm], z: [0, 0, -1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [1166.969 mm, -45.000 mm, 10.311 mm], z: [0, 0, -1], x: [1, 0, 0]) { t = text("M4", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
+  sketch nummer on place(origin: [1170.457 mm, -45.000 mm, 9.571 mm], z: [0, 0, -1], x: [1, 0, 0]) { t = text("M4", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)
 }

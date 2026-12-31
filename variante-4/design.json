@@ -1,22 +1,25 @@
 {
-"v": 1,
-"createdOnFiles": {"v":1,"at":"2026-12-31T13:00:47.541Z"},
-"title": "Gleisbaum Spur Z – Variante 4, einspurig",
-"units": "metric",
-"couldInjure": true,
-"risks": [],
-"suggest": [
-{
-"title": "Try it",
-"about": "Zug wechselt das Gleis und wendet"
-},
-{
-"title": "Build it",
-"about": "Module drucken, Weichen einsetzen"
-},
-{
-"title": "Stresstest",
-"about": "Halten U-Schiene und Bäume die Last?"
-}
-]
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-31T13:00:47.541Z"
+ },
+ "title": "Gleisbaum Spur Z – Variante 4, einspurig",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Zug überholt in der Ecke und wendet"
+  },
+  {
+   "title": "Build it",
+   "about": "Module drucken, Weichen einsetzen"
+  },
+  {
+   "title": "Stresstest",
+   "about": "Halten U-Schiene und Bäume die Last?"
+  }
+ ]
 }
