@@ -29,6 +29,7 @@ Der erste Testdruck hat gezeigt, dass man das hintere Gleis in den zweigleisigen
 - Die Bogenweiche ist nur als Platzhalter gezeichnet. Geometrie und Antrieb an einer echten 8569 nachmessen, bevor die Ecke E1 gedruckt wird.
 - Mit Radius 195 rückt die Kehre rechts weiter hinaus: Wand 2 ist rechnerisch 12 bis 13 cm zu lang (Variante 3: 6 cm). Das gehört ins Ausgleichsstück oder in einen kürzeren Tunnel.
 - Einige Taschen an den Stößen der Bögen haben kurze Überhänge (bis etwa 230 mm² bei B7). Stützen sind dafür nicht eingeplant, gedruckt ist noch nichts davon.
+- Die Weichenantriebe sind als angenommene Kästen gezeichnet, 8,5 mm hoch. Lange Wagen schwenken in der Rechnung bis 4,5 mm über diese Kästen. Mit einer echten Weiche prüfen, ob das passt.
 - Traglast und Festigkeit sind nicht geprüft. Die übrigen offenen Punkte von Variante 3 gelten weiter, außer denen zu W2, K und Kehre 1.
 
 ## Teilenummern (Variante 3)
