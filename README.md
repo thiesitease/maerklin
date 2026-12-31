@@ -1,17 +1,21 @@
 # Märklin Spur Z – Wandanlage
 
-3D-gedruckte Gleisanlage für den Bambu Lab H2D. **Nichts davon ist gedruckt oder belastet worden.**
+3D-gedruckte Gleisanlage für den Bambu Lab H2D. Ein erster Testdruck der zweigleisigen Tunnel liegt vor (Ergebnis siehe Variante 4). **Der Rest ist nicht gedruckt, belastet wurde noch nichts.**
 
 | Ordner | Inhalt | Online |
 |---|---|---|
 | `variante-1` | Zwei Gleise nebeneinander, eine einseitige Schleife | https://claude.ai/artifact/L7GbaVU9bGW3rQUnnQSCaK |
 | `variante-2` | Zwei Ebenen übereinander, zwei Wände, zwei Schleifen | https://claude.ai/artifact/UcrdYUvAibv6dtKSXPtCzk |
-| `variante-3` | Wie Variante 2, aber zweigleisig (aktueller Stand) | https://claude.ai/artifact/3ZLuavaMufjv8L2fy1rEdp |
+| `variante-3` | Wie Variante 2, aber zweigleisig (Archiv, wird nicht mehr geändert) | https://claude.ai/artifact/3ZLuavaMufjv8L2fy1rEdp |
+| `variante-4` | Umbau auf ein Gleis mit einem Überholgleis (in Arbeit, bisher eine Kopie von Variante 3) | https://claude.ai/artifact/BdtzxMx6Ugo22ZLcKvqgCC |
 | `druck` | Probeplatte für den H2D (Tunnel 300, Front, zwei Kurven; Stand vor dem Umbau der Ecke) | |
 
 ## Dateien
 Die `*.part.txt` und `main.asm.txt` sind der Quelltext der Modelle für den 3D-Builds-Editor in Claude.
 Sie sind keine STL/STEP-Dateien und lassen sich nicht direkt slicen. Berechnete Netze (`*.mesh.txt`) sind nicht enthalten.
+
+## Variante 4, einspurig
+Der erste Testdruck hat gezeigt, dass man das hintere Gleis in den zweigleisigen Tunneln kaum sieht. Variante 4 wird deshalb einspurig, mit einem Doppelgleis zum Überholen ab der Ecke von Wand 1 und 2, an Wand 2 rund 50 cm lang, und mit Standardbögen in der Ecke. Ausgangspunkt ist eine unveränderte Kopie von Variante 3; der Umbau folgt.
 
 ## Teilenummern (Variante 3)
 Jedes Druckteil trägt eine eingeprägte Nummer: Buchstabe für den Typ, dann laufende Nummer entlang der Wände. Sie steht auf der Unterseite, bei Fronten auf der Rückseite. Jeder Tunnel hat eine eigene Nummer (T1 bis T21), weil später einzelne angepasst werden; bei allen anderen Typen haben gleiche Teile dieselbe Nummer. T7 bis T14 und T16 sind bisher baugleich, 300 mm lang. Wo was hinkommt, zeigt `variante-3/teilekarte.pdf`. Die Gleisdübel G1 (Ø 2 mm, 19,6 mm lang, wahlweise an den Stößen) sind zu klein für eine Prägung.

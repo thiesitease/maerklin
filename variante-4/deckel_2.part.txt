@@ -1,0 +1,17 @@
+partdown 3
+part "LED-Kanal-Deckel 2" {
+  material "PETG"
+  color "#d9822b"
+  made by print(walls: 3, infill: 100)
+
+  // In den Falz unter dem Bogen drücken (Punkt Kleber). Flach drucken
+  sketch s on xy(0 mm) { p = polygon([[101.551 mm, 127.432 mm], [98.040 mm, 121.353 mm], [94.530 mm, 115.274 mm], [91.020 mm, 109.195 mm], [87.510 mm, 103.116 mm], [83.999 mm, 97.038 mm], [80.489 mm, 90.959 mm], [76.979 mm, 84.880 mm], [73.469 mm, 78.801 mm], [69.959 mm, 72.722 mm], [66.448 mm, 66.643 mm], [62.938 mm, 60.564 mm], [59.395 mm, 54.457 mm], [55.600 mm, 48.392 mm], [51.538 mm, 42.502 mm], [47.220 mm, 36.798 mm], [42.652 mm, 31.291 mm], [37.844 mm, 25.993 mm], [32.806 mm, 20.913 mm], [27.547 mm, 16.062 mm], [22.078 mm, 11.450 mm], [16.409 mm, 7.084 mm], [10.552 mm, 2.975 mm], [4.519 mm, -0.870 mm], [-1.680 mm, -4.443 mm], [-8.031 mm, -7.738 mm], [-14.522 mm, -10.747 mm], [-21.140 mm, -13.465 mm], [-27.872 mm, -15.886 mm], [-29.808 mm, -10.102 mm], [-23.331 mm, -7.772 mm], [-16.964 mm, -5.157 mm], [-10.718 mm, -2.262 mm], [-4.608 mm, 0.908 mm], [1.355 mm, 4.346 mm], [7.161 mm, 8.045 mm], [12.796 mm, 11.999 mm], [18.249 mm, 16.199 mm], [23.511 mm, 20.637 mm], [28.571 mm, 25.304 mm], [33.419 mm, 30.191 mm], [38.044 mm, 35.289 mm], [42.439 mm, 40.587 mm], [46.594 mm, 46.075 mm], [50.502 mm, 51.742 mm], [54.154 mm, 57.577 mm], [57.655 mm, 63.614 mm], [61.166 mm, 69.693 mm], [64.676 mm, 75.772 mm], [68.186 mm, 81.851 mm], [71.696 mm, 87.930 mm], [75.206 mm, 94.009 mm], [78.717 mm, 100.088 mm], [82.227 mm, 106.167 mm], [85.737 mm, 112.245 mm], [89.247 mm, 118.324 mm], [92.758 mm, 124.403 mm], [96.268 mm, 130.482 mm]]) }
+  deckel = extrude(s, 0.75 mm)
+  sketch m0 on xy(2 mm) { c = circle(d: 3.000 mm, center: [0.000 mm, 0.000 mm]) }
+  m0c = cut(m0, depth: 3 mm)
+  frame print_bed = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [49.066 mm, 44.289 mm, -0.300 mm], z: [0, 0, -1], x: [-0.590894, -0.806749, 0]) { t = text("D2", height: 4.0 mm, font: bold, at: [0 mm, -2.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.60 mm)
+}

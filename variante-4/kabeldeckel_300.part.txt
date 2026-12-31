@@ -1,0 +1,21 @@
+partdown 3
+part "Kabelraum-Deckel 300" {
+  material "PETG"
+  color "#a8a49a"
+  made by print(walls: 3, infill: 15)
+
+  // Lose eingelegt, bündig mit dem Dach; an der Griffmulde abheben. Umgedreht drucken
+  sketch q on yz {
+    platte = polygon([[13.700 mm, 80.000 mm], [23.600 mm, 80.000 mm], [23.600 mm, 82.600 mm], [13.700 mm, 82.600 mm]])
+    bein = polygon([[22.000 mm, 54.050 mm], [23.600 mm, 54.050 mm], [23.600 mm, 80.200 mm], [22.000 mm, 80.200 mm]])
+    outline = platte + bein
+  }
+  deckel = extrude(q, 299.400 mm)
+  sketch g on xy(81 mm) { c = circle(d: 14 mm, center: [150.000 mm, 13.000 mm]) }
+  griff = cut(g, depth: 6 mm, both: true)
+  frame print_bed = place(origin: [150.000 mm, 18.000 mm, 82.600 mm], z: [0, 0, 1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [137.000 mm, 18.100 mm, 79.700 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000000]) { t = text("K2", height: 5.5 mm, font: bold, at: [0 mm, -2.75 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
+}

@@ -1,0 +1,36 @@
+partdown 3
+part "Ablage 2 für die Schaltzentrale" {
+  material "PETG"
+  color "#8d8a82"
+  made by print(walls: 4, infill: 30)
+
+  // Ablage für Trafos und Schaltpulte, vorn 3 mm Kante. Flach drucken
+  sketch e1 on xy(0.000 mm) { p = polygon([[0.000 mm, -20.500 mm], [255.911 mm, -20.500 mm], [255.911 mm, -148.000 mm], [0.000 mm, -148.000 mm]]) }
+  e1k = extrude(e1, 5.000 mm)
+  sketch e2 on xy(4.000 mm) { p = polygon([[0.000 mm, -145.500 mm], [255.911 mm, -145.500 mm], [255.911 mm, -148.000 mm], [0.000 mm, -148.000 mm]]) }
+  e2k = extrude(e2, 4.000 mm)
+  // Kabeldurchlass hinten
+  sketch kab3 on xy(6.000 mm) { p = circle(d: 16.000 mm, center: [127.956 mm, -34.000 mm]) }
+  kab3c = cut(kab3, depth: 8.000 mm)
+  sketch sk4 on xy(6.000 mm) { p = circle(d: 5.400 mm, center: [7.000 mm, -26.000 mm]) }
+  sk4c = cut(sk4, depth: 4.000 mm)
+  sketch sd5 on xy(6.000 mm) { p = circle(d: 2.800 mm, center: [7.000 mm, -26.000 mm]) }
+  sd5c = cut(sd5, depth: 8.000 mm)
+  sketch sk6 on xy(6.000 mm) { p = circle(d: 5.400 mm, center: [7.000 mm, -134.000 mm]) }
+  sk6c = cut(sk6, depth: 4.000 mm)
+  sketch sd7 on xy(6.000 mm) { p = circle(d: 2.800 mm, center: [7.000 mm, -134.000 mm]) }
+  sd7c = cut(sd7, depth: 8.000 mm)
+  sketch sk8 on xy(6.000 mm) { p = circle(d: 5.400 mm, center: [248.911 mm, -26.000 mm]) }
+  sk8c = cut(sk8, depth: 4.000 mm)
+  sketch sd9 on xy(6.000 mm) { p = circle(d: 2.800 mm, center: [248.911 mm, -26.000 mm]) }
+  sd9c = cut(sd9, depth: 8.000 mm)
+  sketch sk10 on xy(6.000 mm) { p = circle(d: 5.400 mm, center: [248.911 mm, -134.000 mm]) }
+  sk10c = cut(sk10, depth: 4.000 mm)
+  sketch sd11 on xy(6.000 mm) { p = circle(d: 2.800 mm, center: [248.911 mm, -134.000 mm]) }
+  sd11c = cut(sd11, depth: 8.000 mm)
+  frame print_bed = place(origin: [127.956 mm, -80 mm, 0 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [127.956 mm, -80 mm, -0.3 mm], z: [0, 0, -1], x: [1, 0, 0]) { t = text("R2", height: 10.0 mm, font: bold, at: [0 mm, -5 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Gleisdübel" {
+  material "PETG"
+  color "#d9822b"
+  made by print(walls: 3, infill: 100)
+
+  // Wahlweise in die Stöße stecken; liegend drucken, Flachseite unten
+  sketch rund on place(origin: [0 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { c = circle(d: 2 mm) }
+  stift = extrude(rund, 19.600 mm, both: true)
+  spitze = chamfer(edges(stift.start, stift.sides) + edges(stift.end, stift.sides), 0.4 mm)
+  sketch flach on xy(-0.850 mm) { p = polygon([[-11 mm, -2 mm], [11 mm, -2 mm], [11 mm, 2 mm], [-11 mm, 2 mm]]) }
+  flachc = cut(flach, depth: 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(origin: [0 mm, 0 mm, -0.850 mm], z: [0, 0, -1])
+}

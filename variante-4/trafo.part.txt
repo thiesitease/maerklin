@@ -1,0 +1,10 @@
+partdown 3
+part "Fahrgerät 67011 (Platzhalter)" {
+  material "ABS"
+  color "#33507a"
+  made bought
+
+  sketch g on xy(0 mm) { r = rect(85 mm, 125 mm, corner: 3 mm) }
+  koerper = extrude(g, 75 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

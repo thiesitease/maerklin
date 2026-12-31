@@ -1,0 +1,43 @@
+partdown 3
+part "Stamm 2" {
+  material "PETG"
+  color "#59402c"
+  made by print(walls: 4, infill: 20)
+
+  // Steht an der Wand; die Äste werden von oben in die Nuten geschoben
+  sketch q on xy(-200 mm) { h = polygon([[-43.963 mm, -13.800 mm], [-43.378 mm, -19.375 mm], [-42.088 mm, -24.830 mm], [-40.115 mm, -30.078 mm], [-37.491 mm, -35.031 mm], [-34.258 mm, -39.611 mm], [-30.470 mm, -43.743 mm], [-26.186 mm, -47.359 mm], [-21.478 mm, -50.402 mm], [-16.421 mm, -52.821 mm], [-11.098 mm, -54.577 mm], [-5.594 mm, -55.643 mm], [0.000 mm, -56.000 mm], [5.594 mm, -55.643 mm], [11.098 mm, -54.577 mm], [16.421 mm, -52.821 mm], [21.478 mm, -50.402 mm], [26.186 mm, -47.359 mm], [30.470 mm, -43.743 mm], [34.258 mm, -39.611 mm], [37.491 mm, -35.031 mm], [40.115 mm, -30.078 mm], [42.088 mm, -24.830 mm], [43.378 mm, -19.375 mm], [43.963 mm, -13.800 mm]]) }
+  stamm = extrude(q, 167.060 mm)
+  sketch nut0_plan on xy(-31.940 mm) { n = polygon([[-18.398 mm, -15.469 mm], [-55.938 mm, -34.305 mm], [-51.318 mm, -43.511 mm], [-13.779 mm, -24.675 mm]]) }
+  nut0 = cut(nut0_plan, depth: 158.060 mm)
+  sketch f0 on xy(-187 mm) { c = circle(d: 3.400 mm, center: [-25.473 mm, -24.781 mm]) }
+  fl0 = cut(f0, depth: 20 mm)
+  sketch fk0 on xy(-196 mm) { c = circle(d: 6.600 mm, center: [-25.473 mm, -24.781 mm]) }
+  fk0c = cut(fk0, depth: 8 mm)
+  sketch nut1_plan on xy(-31.940 mm) { n = polygon([[-13.718 mm, -24.742 mm], [-35.441 mm, -60.687 mm], [-26.626 mm, -66.015 mm], [-4.902 mm, -30.069 mm]]) }
+  nut1 = cut(nut1_plan, depth: 158.060 mm)
+  sketch f1 on xy(-187 mm) { c = circle(d: 3.400 mm, center: [-14.741 mm, -36.392 mm]) }
+  fl1 = cut(f1, depth: 20 mm)
+  sketch fk1 on xy(-196 mm) { c = circle(d: 6.600 mm, center: [-14.741 mm, -36.392 mm]) }
+  fk1c = cut(fk1, depth: 8 mm)
+  sketch nut2_plan on xy(-31.940 mm) { n = polygon([[13.058 mm, -25.416 mm], [49.502 mm, -46.294 mm], [54.622 mm, -37.357 mm], [18.179 mm, -16.479 mm]]) }
+  nut2 = cut(nut2_plan, depth: 158.060 mm)
+  sketch f2 on xy(-187 mm) { c = circle(d: 3.400 mm, center: [24.729 mm, -26.167 mm]) }
+  fl2 = cut(f2, depth: 20 mm)
+  sketch fk2 on xy(-196 mm) { c = circle(d: 6.600 mm, center: [24.729 mm, -26.167 mm]) }
+  fk2c = cut(fk2, depth: 8 mm)
+  // Zum Hänger: 3 x M3 x 12 von hinten
+  sketch h1 on xz(14 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -60.000 mm]) }
+  hl1 = cut(h1, depth: 20 mm, both: true)
+  sketch h2 on xz(14 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -130.000 mm]) }
+  hl2 = cut(h2, depth: 20 mm, both: true)
+  sketch h3 on xz(14 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -165.000 mm]) }
+  hl3 = cut(h3, depth: 20 mm, both: true)
+  // Pilot für die untere Strecke
+  sketch ts on xy(-31.940 mm) { c = circle(d: 2.100 mm, center: [21.592 mm, -34.224 mm]) }
+  tsc = cut(ts, depth: 12 mm)
+  frame print_bed = place(stamm.start, at: [0 mm, -30 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [-1.963 mm, -28.800 mm, -200.300 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000000]) { t = text("S2", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
+}
