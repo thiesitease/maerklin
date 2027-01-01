@@ -21,10 +21,11 @@ Der erste Testdruck hat gezeigt, dass man das hintere Gleis in den zweigleisigen
 - **Tunnel:** 38,5 statt 63,6 mm tief, nur T13 und T14 sind so tief wie vorher. T6 bis T11, T15 und T16 sind baugleich; T12 hat wegen der Bogenweiche eine Aussparung in der Rückwand.
 - **Ecke und Kehren:** Standardradius 195 mm. Beide Kehren ragen rund 45 cm in den Raum, Steigung etwa 1 %. Die Laschen L5 und L7 entfallen.
 - **Bahnhof rechts:** Gleis 1 und die Gleise 2 bis 5 hängen an der Weiche W1 (8563) in der Kehre. Die Doppelkreuzungsweiche entfällt.
-- **Untere Strecken und Rangierebenen links:** wie in Variante 3, siehe unten.
+- **Untere Strecke rechts und obere Rangierebene links:** wie in Variante 3, siehe unten.
+- **Unterer Rangierbahnhof links:** beginnt 46 cm früher als in Variante 3. Die Weichen W8 und W9 liegen schon in T1, dessen untere Fahrbahn dafür nach vorn breiter wird. Die drei Gleise laufen über N5 (jetzt dreigleisig) und M5 bis zum Wandende; hinter den Weichen sind sie rund 62 bis 64 cm lang statt 18 cm. Die Weichen liegen im Gefälle von 1,9 %, eben sind die letzten rund 40 cm. Ast A1 läuft unter den Gleisen hindurch und stützt T1 mit, die neue Lasche L9 verbindet T1 und N5.
 - **Platz für lange Wagen:** Gerechnet mit 120 × 12,8 mm (Drehzapfenabstand 86 mm) bleibt überall Luft, an der engsten Stelle 0,35 mm (Anfang von B4), meist über 1 mm. Direkt an den Tunnelenden haben B1, B4, B5 und B8 deshalb auf der Tunnelseite kein Geländer.
 - **Nach dem Gleisbett-Test (1.1.2027):** Das Gleis wird nicht geklebt, sondern mit Blumendraht an den Schwellen befestigt: je Bauteil und Gleis zwei Rautenlöcher (3 mm) in der Gleismitte, 10 mm auseinander, in der Mitte des Teils oder daneben, wenn dort eine Weiche liegt. Nur das kurze Gleis 2 in M1 hinter W3 hat keine. Die Einspeiserille läuft in jedem Tunnel ganz unter dem Gleis durch (in T13 und T14 oben unter beiden Gleisen) und ist an den Gleisrändern breiter, damit man von beiden Seiten anlöten kann. In den Kehren ist zum Geländer 2 mm mehr Platz, auch in N1. Zwischenboden und Dach der Tunnel und der Ecke sind 1 mm dicker, nach unten: 35 mm lichte Höhe bleiben, nur an den Kanten des LED-Kanals sind es 34 mm.
-- **Teilenummern:** Übersicht in `variante-4/teilekarte.pdf`, 263 Druckteile. Neu ist F9 (Front der Eckhälfte an Wand 2), F6 gibt es nicht mehr.
+- **Teilenummern:** Übersicht in `variante-4/teilekarte.pdf`, 264 Druckteile. Neu ist F9 (Front der Eckhälfte an Wand 2), F6 gibt es nicht mehr.
 
 ### Offen (Variante 4)
 - Die Bogenweiche ist nur als Platzhalter gezeichnet. Geometrie und Antrieb an einer echten 8569 nachmessen, bevor die Ecke E1 gedruckt wird.

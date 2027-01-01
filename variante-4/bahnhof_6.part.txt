@@ -5,10 +5,10 @@ part "Bahnhofsplatte 6 links" {
   made by print(walls: 3, infill: 15)
 
   // Kleiner Abstellbahnhof links, untere Ebene, schließt an N5 an. Flach auf der Unterseite drucken
-  sketch e1 on xy(-34.374 mm) { p = polygon([[-225.150 mm, -85.599 mm], [-236.000 mm, -88.100 mm], [-400.000 mm, -88.100 mm], [-400.000 mm, -13.900 mm], [-225.150 mm, -13.900 mm]]) }
+  sketch e1 on xy(-34.374 mm) { p = polygon([[-225.150 mm, -88.100 mm], [-236.000 mm, -88.100 mm], [-400.000 mm, -88.100 mm], [-400.000 mm, -13.900 mm], [-225.150 mm, -13.900 mm]]) }
   e1k = extrude(e1, 7.000 mm)
   // Geländer zur Raumseite und zur Wand
-  sketch e2 on xy(-28.374 mm) { p = polygon([[-225.150 mm, -85.599 mm], [-236.000 mm, -88.100 mm], [-400.000 mm, -88.100 mm], [-400.000 mm, -86.900 mm], [-236.000 mm, -86.900 mm], [-225.150 mm, -84.399 mm]]) }
+  sketch e2 on xy(-28.374 mm) { p = polygon([[-225.150 mm, -88.100 mm], [-236.000 mm, -88.100 mm], [-400.000 mm, -88.100 mm], [-400.000 mm, -86.900 mm], [-236.000 mm, -86.900 mm], [-225.150 mm, -86.900 mm]]) }
   e2k = extrude(e2, 11.000 mm)
   sketch e3 on xy(-28.374 mm) { p = polygon([[-225.150 mm, -13.900 mm], [-400.000 mm, -13.900 mm], [-400.000 mm, -14.900 mm], [-225.150 mm, -14.900 mm]]) }
   e3k = extrude(e3, 11.000 mm)
@@ -40,7 +40,7 @@ part "Bahnhofsplatte 6 links" {
   w16c = cut(w16, depth: 3.000 mm, both: true)
   sketch w17 on xz(14.400 mm) { p = polygon([[-387.650 mm, -25.774 mm], [-379.650 mm, -25.774 mm], [-383.650 mm, -19.174 mm]]) }
   w17c = cut(w17, depth: 3.000 mm, both: true)
-  sketch w18 on place(origin: [-234.150 mm, -87.074 mm, -27.374 mm], z: [0.224618, -0.974447, 0.000000], x: [-0.974447, -0.224618, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
+  sketch w18 on place(origin: [-234.150 mm, -87.500 mm, -27.374 mm], z: [0.000000, -1.000000, 0.000000], x: [-1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w18c = cut(w18, depth: 5.000 mm, both: true)
   sketch w19 on place(origin: [-245.650 mm, -87.500 mm, -27.374 mm], z: [0.000000, -1.000000, 0.000000], x: [-1.000000, -0.000000, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w19c = cut(w19, depth: 5.000 mm, both: true)
@@ -82,16 +82,16 @@ part "Bahnhofsplatte 6 links" {
   sketch dr36 on xy(-26.374 mm) { p = polygon([[-317.575 mm, -49.117 mm], [-316.075 mm, -50.617 mm], [-314.575 mm, -49.117 mm], [-316.075 mm, -47.617 mm]]) }
   dr36c = cut(dr36, depth: 14.000 mm)
   // Zwei Rautenlöcher für Blumendraht
-  sketch dr37 on xy(-26.374 mm) { p = polygon([[-307.196 mm, -73.462 mm], [-305.646 mm, -74.910 mm], [-304.198 mm, -73.360 mm], [-305.748 mm, -71.912 mm]]) }
+  sketch dr37 on xy(-26.374 mm) { p = polygon([[-307.575 mm, -73.913 mm], [-306.075 mm, -75.413 mm], [-304.575 mm, -73.913 mm], [-306.075 mm, -72.413 mm]]) }
   dr37c = cut(dr37, depth: 14.000 mm)
-  sketch dr38 on xy(-26.374 mm) { p = polygon([[-317.190 mm, -73.802 mm], [-315.640 mm, -75.250 mm], [-314.192 mm, -73.700 mm], [-315.742 mm, -72.252 mm]]) }
+  sketch dr38 on xy(-26.374 mm) { p = polygon([[-317.575 mm, -73.913 mm], [-316.075 mm, -75.413 mm], [-314.575 mm, -73.913 mm], [-316.075 mm, -72.413 mm]]) }
   dr38c = cut(dr38, depth: 14.000 mm)
   sketch gl39 on xy(-26.874 mm) {
-    p0 = polygon([[-227.329 mm, -69.466 mm], [-238.343 mm, -71.617 mm], [-249.430 mm, -73.522 mm], [-260.558 mm, -75.175 mm], [-271.721 mm, -76.575 mm], [-282.913 mm, -77.722 mm], [-294.128 mm, -78.615 mm], [-305.360 mm, -79.252 mm], [-316.603 mm, -79.635 mm], [-327.843 mm, -79.763 mm], [-394.000 mm, -79.763 mm], [-394.000 mm, -68.063 mm], [-327.863 mm, -68.063 mm], [-316.869 mm, -67.938 mm], [-305.890 mm, -67.564 mm], [-294.923 mm, -66.942 mm], [-283.973 mm, -66.070 mm], [-273.046 mm, -64.951 mm], [-262.146 mm, -63.583 mm], [-251.281 mm, -61.969 mm], [-240.455 mm, -60.109 mm], [-229.646 mm, -57.998 mm], [-225.401 mm, -57.068 mm], [-222.899 mm, -68.497 mm]])
+    p0 = polygon([[-394.000 mm, -79.763 mm], [-394.000 mm, -68.063 mm], [-224.150 mm, -68.063 mm], [-224.150 mm, -79.763 mm]])
     outline = p0 }
   gl39c = cut(gl39, depth: 1.800 mm, both: true)
   sketch gl40 on xy(-26.874 mm) {
-    p0 = polygon([[-394.000 mm, -43.267 mm], [-224.150 mm, -43.268 mm], [-224.150 mm, -54.968 mm], [-394.000 mm, -54.967 mm]])
+    p0 = polygon([[-394.000 mm, -43.267 mm], [-224.150 mm, -43.267 mm], [-224.150 mm, -54.967 mm], [-394.000 mm, -54.967 mm]])
     outline = p0 }
   gl40c = cut(gl40, depth: 1.800 mm, both: true)
   sketch gl41 on xy(-26.874 mm) {
@@ -99,11 +99,11 @@ part "Bahnhofsplatte 6 links" {
     outline = p0 }
   gl41c = cut(gl41, depth: 1.800 mm, both: true)
   sketch gl42 on xy(-28.274 mm) {
-    p0 = polygon([[-227.251 mm, -69.848 mm], [-238.272 mm, -72.000 mm], [-249.369 mm, -73.907 mm], [-260.505 mm, -75.562 mm], [-271.677 mm, -76.963 mm], [-282.877 mm, -78.110 mm], [-294.101 mm, -79.004 mm], [-305.342 mm, -79.642 mm], [-316.595 mm, -80.025 mm], [-327.843 mm, -80.153 mm], [-394.040 mm, -80.153 mm], [-394.040 mm, -67.673 mm], [-327.863 mm, -67.673 mm], [-316.878 mm, -67.548 mm], [-305.908 mm, -67.175 mm], [-294.950 mm, -66.553 mm], [-284.009 mm, -65.682 mm], [-273.090 mm, -64.563 mm], [-262.199 mm, -63.197 mm], [-251.342 mm, -61.584 mm], [-240.525 mm, -59.725 mm], [-229.723 mm, -57.616 mm], [-225.446 mm, -56.678 mm], [-222.776 mm, -68.869 mm]])
+    p0 = polygon([[-394.040 mm, -80.153 mm], [-394.040 mm, -67.673 mm], [-224.110 mm, -67.673 mm], [-224.110 mm, -80.153 mm]])
     outline = p0 }
   gl42c = cut(gl42, depth: 1.000 mm, both: true)
   sketch gl43 on xy(-28.274 mm) {
-    p0 = polygon([[-394.040 mm, -42.877 mm], [-224.110 mm, -42.878 mm], [-224.110 mm, -55.358 mm], [-394.040 mm, -55.357 mm]])
+    p0 = polygon([[-394.040 mm, -42.877 mm], [-224.110 mm, -42.877 mm], [-224.110 mm, -55.357 mm], [-394.040 mm, -55.357 mm]])
     outline = p0 }
   gl43c = cut(gl43, depth: 1.000 mm, both: true)
   sketch gl44 on xy(-28.274 mm) {
@@ -114,9 +114,9 @@ part "Bahnhofsplatte 6 links" {
   sk45c = cut(sk45, depth: 23.000 mm)
   sketch sd46 on xy(-7.374 mm) { p = circle(d: 2.800 mm, center: [-232.000 mm, -36.500 mm]) }
   sd46c = cut(sd46, depth: 40.000 mm)
-  sketch sk47 on xy(-7.374 mm) { p = circle(d: 5.400 mm, center: [-232.000 mm, -78.000 mm]) }
+  sketch sk47 on xy(-7.374 mm) { p = circle(d: 5.400 mm, center: [-232.000 mm, -61.500 mm]) }
   sk47c = cut(sk47, depth: 23.000 mm)
-  sketch sd48 on xy(-7.374 mm) { p = circle(d: 2.800 mm, center: [-232.000 mm, -78.000 mm]) }
+  sketch sd48 on xy(-7.374 mm) { p = circle(d: 2.800 mm, center: [-232.000 mm, -61.500 mm]) }
   sd48c = cut(sd48, depth: 40.000 mm)
   sketch sk49 on xy(-7.374 mm) { p = circle(d: 5.400 mm, center: [-386.000 mm, -36.500 mm]) }
   sk49c = cut(sk49, depth: 23.000 mm)

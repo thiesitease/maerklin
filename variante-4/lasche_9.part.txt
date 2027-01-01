@@ -1,0 +1,23 @@
+partdown 3
+part "Lasche 9 Abstellbahnhof links" {
+  material "PETG"
+  color "#59402c"
+  made by print(walls: 5, infill: 40)
+
+  // Verbindet T1 und N5 von unten vor dem Stamm S1. Flach drucken
+  sketch e1 on xy(-7.000 mm) { p = polygon([[-22.000 mm, -57.300 mm], [22.000 mm, -57.300 mm], [22.000 mm, -87.800 mm], [-22.000 mm, -87.800 mm]]) }
+  e1k = extrude(e1, 7.000 mm)
+  sketch pl2 on xy(1.000 mm) { p = circle(d: 2.350 mm, center: [-12.000 mm, -60.800 mm]) }
+  pl2c = cut(pl2, depth: 12.000 mm)
+  sketch pl3 on xy(1.000 mm) { p = circle(d: 2.350 mm, center: [-12.000 mm, -83.000 mm]) }
+  pl3c = cut(pl3, depth: 12.000 mm)
+  sketch pl4 on xy(1.000 mm) { p = circle(d: 2.350 mm, center: [12.000 mm, -60.800 mm]) }
+  pl4c = cut(pl4, depth: 12.000 mm)
+  sketch pl5 on xy(1.000 mm) { p = circle(d: 2.350 mm, center: [12.000 mm, -83.000 mm]) }
+  pl5c = cut(pl5, depth: 12.000 mm)
+  frame print_bed = place(origin: [0 mm, -72 mm, -7 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [0 mm, -72 mm, -7.300 mm], z: [0, 0, -1], x: [1, 0, 0]) { t = text("L9", height: 6 mm, font: bold, at: [0 mm, -3 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
+}

@@ -163,10 +163,10 @@ part "Rampentunnel Wand 1 Nr 2" {
   sketch eohb01 on xz(-7.200 mm) { p = polygon([[278.095 mm, 28.184 mm], [275.195 mm, 28.184 mm], [271.395 mm, 31.984 mm], [281.895 mm, 31.984 mm]]) }
   eohb01c = cut(eohb01, depth: 4.400 mm, both: true)
   // Zwei Rautenlöcher je Gleis für Blumendraht um die Schwellen
-  sketch dro0 on xy(11.092 mm) { p = polygon([[144.350 mm, 0.000 mm], [142.850 mm, 1.500 mm], [141.350 mm, 0.000 mm], [142.850 mm, -1.500 mm]]) }
-  dro0c = cut(dro0, depth: 46.184 mm, both: true)
-  sketch dro1 on xy(11.092 mm) { p = polygon([[154.350 mm, 0.000 mm], [152.850 mm, 1.500 mm], [151.350 mm, 0.000 mm], [152.850 mm, -1.500 mm]]) }
-  dro1c = cut(dro1, depth: 46.184 mm, both: true)
+  sketch dro0 on xy(-2.908 mm) { p = polygon([[144.350 mm, 0.000 mm], [142.850 mm, 1.500 mm], [141.350 mm, 0.000 mm], [142.850 mm, -1.500 mm]]) }
+  dro0c = cut(dro0, depth: 74.184 mm, both: true)
+  sketch dro1 on xy(-2.908 mm) { p = polygon([[154.350 mm, 0.000 mm], [152.850 mm, 1.500 mm], [151.350 mm, 0.000 mm], [152.850 mm, -1.500 mm]]) }
+  dro1c = cut(dro1, depth: 74.184 mm, both: true)
   sketch drv0 on xy(3.260 mm) { p = polygon([[152.490 mm, -25.118 mm], [150.990 mm, -23.618 mm], [149.490 mm, -25.118 mm], [150.990 mm, -26.618 mm]]) }
   drv0c = cut(drv0, depth: 13.977 mm, both: true)
   sketch drv1 on xy(3.260 mm) { p = polygon([[162.490 mm, -25.118 mm], [160.990 mm, -23.618 mm], [159.490 mm, -25.118 mm], [160.990 mm, -26.618 mm]]) }

@@ -22,10 +22,10 @@ part "Konsole C9 Abstellbahnhof links" {
   wl0 = cut(w0, depth: 60 mm, both: true)
   sketch wk0 on xz(14 mm) { c = circle(d: 9 mm, center: [0 mm, -140.000 mm]) }
   wk0c = cut(wk0, depth: 60 mm)
-  sketch b5 on xy(-33.394 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -36.500 mm]) }
-  b5c = cut(b5, depth: 11 mm)
-  sketch b6 on xy(-33.394 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -61.500 mm]) }
+  sketch b6 on xy(-33.394 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -36.500 mm]) }
   b6c = cut(b6, depth: 11 mm)
+  sketch b7 on xy(-33.394 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -61.500 mm]) }
+  b7c = cut(b7, depth: 11 mm)
   sketch u5 on xy(15.075 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -43.700 mm]) }
   u5c = cut(u5, depth: 8 mm)
   sketch u6 on xy(15.075 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -68.700 mm]) }
