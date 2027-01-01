@@ -84,7 +84,7 @@ part "Rampentunnel Wand 1 Nr 1" {
   }
   boden5 = loft([a5, b5])
   sketch quer on yz {
-    dach = polygon([[-14.500 mm, 80.000 mm], [-9.509 mm, 80.000 mm], [-9.509 mm, 79.000 mm], [-8.509 mm, 79.000 mm], [-8.509 mm, 81.500 mm], [-0.009 mm, 81.500 mm], [-0.009 mm, 79.000 mm], [0.991 mm, 79.000 mm], [0.991 mm, 80.000 mm], [13.500 mm, 80.000 mm], [13.500 mm, 82.600 mm], [-14.500 mm, 82.600 mm]])
+    dach = polygon([[-14.500 mm, 79.000 mm], [-9.509 mm, 79.000 mm], [-9.509 mm, 78.000 mm], [-8.509 mm, 78.000 mm], [-8.509 mm, 80.500 mm], [-0.009 mm, 80.500 mm], [-0.009 mm, 78.000 mm], [0.991 mm, 78.000 mm], [0.991 mm, 79.000 mm], [13.500 mm, 79.000 mm], [13.500 mm, 82.600 mm], [-14.500 mm, 82.600 mm]])
     blende = polygon([[-14.500 mm, 74.000 mm], [-13.300 mm, 74.000 mm], [-13.300 mm, 80.200 mm], [-14.500 mm, 80.200 mm]])
     leiste = polygon([[13.300 mm, 76.000 mm], [15.500 mm, 78.000 mm], [15.500 mm, 80.000 mm], [13.300 mm, 80.000 mm]])
     hinten = polygon([[10.500 mm, -24.000 mm], [13.500 mm, -24.000 mm], [13.500 mm, 82.000 mm], [10.500 mm, 82.000 mm]])
@@ -114,6 +114,18 @@ part "Rampentunnel Wand 1 Nr 1" {
   // Vorderkante zurückgenommen: Platz für lange Wagen am Beginn der Kehre
   sketch luft on xz(14.5 mm) { p = polygon([[235 mm, 11.5 mm], [300 mm, 11.5 mm], [300 mm, 33 mm], [235 mm, 33 mm]]) }
   luftc = cut(luft, depth: 2.4 mm, both: true)
+  // Einspeisung ganz unter dem Gleis durch, an beiden Rändern breiter zum Anlöten
+  sketch eohq on xz(4.650 mm) { p = polygon([[279.695 mm, 23.960 mm], [277.295 mm, 23.960 mm], [273.495 mm, 27.760 mm], [279.695 mm, 27.760 mm]]) }
+  eohqc = cut(eohq, depth: 9.500 mm, both: true)
+  sketch eohb00 on xz(7.200 mm) { p = polygon([[278.095 mm, 23.960 mm], [275.195 mm, 23.960 mm], [271.395 mm, 27.760 mm], [281.895 mm, 27.760 mm]]) }
+  eohb00c = cut(eohb00, depth: 4.400 mm, both: true)
+  sketch eohb01 on xz(-7.200 mm) { p = polygon([[278.095 mm, 23.960 mm], [275.195 mm, 23.960 mm], [271.395 mm, 27.760 mm], [281.895 mm, 27.760 mm]]) }
+  eohb01c = cut(eohb01, depth: 4.400 mm, both: true)
+  // Zwei Rautenlöcher je Gleis für Blumendraht um die Schwellen
+  sketch dro0 on xy(8.980 mm) { p = polygon([[144.350 mm, 0.000 mm], [142.850 mm, 1.500 mm], [141.350 mm, 0.000 mm], [142.850 mm, -1.500 mm]]) }
+  dro0c = cut(dro0, depth: 41.960 mm, both: true)
+  sketch dro1 on xy(8.980 mm) { p = polygon([[154.350 mm, 0.000 mm], [152.850 mm, 1.500 mm], [151.350 mm, 0.000 mm], [152.850 mm, -1.500 mm]]) }
+  dro1c = cut(dro1, depth: 41.960 mm, both: true)
   frame print_bed = place(origin: [295.695 mm, 0.000 mm, 30.000 mm], z: [1, 0, 0])
   sketch aus_led on xy(17.650 mm) { p = polygon([[32.000 mm, 7.300 mm], [40.000 mm, 7.300 mm], [40.000 mm, 10.300 mm], [32.000 mm, 10.300 mm]]) }
   aus_ledc = cut(aus_led, depth: 4.800 mm, both: true)

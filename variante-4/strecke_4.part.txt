@@ -99,9 +99,14 @@ part "Untere Strecke 4, Ende" {
   sk45c = cut(sk45, depth: 23.000 mm)
   sketch sd46 on xy(-12.000 mm) { p = circle(d: 2.800 mm, center: [242.235 mm, -40.900 mm]) }
   sd46c = cut(sd46, depth: 40.000 mm)
-  frame print_bed = place(origin: [124.618 mm, -31.000 mm, -39.000 mm], z: [0.000000, 0.000000, -1.000000], x: [-1.000000, 0.000000, 0.000000])
+  // Zwei Rautenlöcher für Blumendraht
+  sketch dr47 on xy(-31.000 mm) { p = polygon([[121.118 mm, -31.000 mm], [119.618 mm, -29.500 mm], [118.118 mm, -31.000 mm], [119.618 mm, -32.500 mm]]) }
+  dr47c = cut(dr47, depth: 14.000 mm)
+  sketch dr48 on xy(-31.000 mm) { p = polygon([[131.118 mm, -31.000 mm], [129.618 mm, -29.500 mm], [128.118 mm, -31.000 mm], [129.618 mm, -32.500 mm]]) }
+  dr48c = cut(dr48, depth: 14.000 mm)
+  frame print_bed = place(origin: [159.618 mm, -31.000 mm, -39.000 mm], z: [0.000000, 0.000000, -1.000000], x: [-1.000000, 0.000000, 0.000000])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [124.618 mm, -31.000 mm, -39.300 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, -0.000000]) { t = text("N4", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
+  sketch nummer on place(origin: [159.618 mm, -31.000 mm, -39.300 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, -0.000000]) { t = text("N4", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)
 }

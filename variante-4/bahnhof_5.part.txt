@@ -75,26 +75,31 @@ part "Bahnhofsplatte 5 links: Weichen W8 und W9" {
   sketch w34 on place(origin: [-216.150 mm, -82.924 mm, -27.374 mm], z: [0.224618, -0.974447, 0.000000], x: [-0.974447, -0.224618, 0.000000]) { p = polygon([[-4.000 mm, 1.600 mm], [4.000 mm, 1.600 mm], [0.000 mm, 8.200 mm]]) }
   w34c = cut(w34, depth: 5.000 mm, both: true)
   // Drei Gleise, zwei Weichen: erste 8562 mit Antrieb zur Wand, zweite 8563 mit Antrieb zum Raum
-  sketch gl35 on xy(-26.874 mm) {
+  // Zwei Rautenlöcher für Blumendraht
+  sketch dr35 on xy(-26.374 mm) { p = polygon([[-164.038 mm, -24.000 mm], [-162.538 mm, -25.500 mm], [-161.038 mm, -24.000 mm], [-162.538 mm, -22.500 mm]]) }
+  dr35c = cut(dr35, depth: 14.000 mm)
+  sketch dr36 on xy(-26.374 mm) { p = polygon([[-174.038 mm, -24.000 mm], [-172.538 mm, -25.500 mm], [-171.038 mm, -24.000 mm], [-172.538 mm, -22.500 mm]]) }
+  dr36c = cut(dr36, depth: 14.000 mm)
+  sketch gl37 on xy(-26.874 mm) {
     p0 = polygon([[-220.897 mm, -56.081 mm], [-220.970 mm, -55.763 mm], [-219.014 mm, -55.301 mm], [-222.382 mm, -55.340 mm], [-222.386 mm, -54.968 mm], [-225.850 mm, -54.968 mm], [-225.850 mm, -43.268 mm], [-222.519 mm, -43.268 mm], [-222.522 mm, -42.940 mm], [-209.476 mm, -42.793 mm], [-198.505 mm, -42.419 mm], [-187.546 mm, -41.797 mm], [-176.604 mm, -40.926 mm], [-165.684 mm, -39.807 mm], [-154.793 mm, -38.441 mm], [-143.935 mm, -36.828 mm], [-133.117 mm, -34.969 mm], [-122.344 mm, -32.865 mm], [-110.245 mm, -30.200 mm], [-112.226 mm, -30.200 mm], [-112.226 mm, -29.850 mm], [-225.850 mm, -29.850 mm], [-225.850 mm, -18.150 mm], [-112.226 mm, -18.150 mm], [-112.226 mm, -17.800 mm], [-86.000 mm, -17.800 mm], [-86.000 mm, -3.700 mm], [-18.500 mm, -3.700 mm], [-18.500 mm, -17.800 mm], [0.850 mm, -17.800 mm], [0.850 mm, -23.990 mm], [0.920 mm, -30.190 mm], [-10.976 mm, -30.325 mm], [-21.947 mm, -30.698 mm], [-32.906 mm, -31.320 mm], [-43.848 mm, -32.191 mm], [-54.768 mm, -33.310 mm], [-65.659 mm, -34.676 mm], [-76.517 mm, -36.289 mm], [-87.335 mm, -38.148 mm], [-98.108 mm, -40.252 mm], [-108.866 mm, -42.608 mm], [-126.857 mm, -46.761 mm], [-123.685 mm, -60.500 mm], [-189.455 mm, -75.684 mm], [-192.627 mm, -61.946 mm], [-218.181 mm, -67.845 mm], [-218.265 mm, -67.482 mm], [-224.599 mm, -68.869 mm], [-227.101 mm, -57.440 mm]])
     outline = p0 }
-  gl35c = cut(gl35, depth: 1.800 mm, both: true)
-  sketch gl36 on xy(-28.274 mm) {
+  gl37c = cut(gl37, depth: 1.800 mm, both: true)
+  sketch gl38 on xy(-28.274 mm) {
     p0 = polygon([[-222.421 mm, -55.358 mm], [-225.890 mm, -55.358 mm], [-225.890 mm, -42.878 mm], [-220.587 mm, -42.878 mm], [-209.477 mm, -42.753 mm], [-198.507 mm, -42.379 mm], [-187.549 mm, -41.757 mm], [-176.608 mm, -40.886 mm], [-165.689 mm, -39.768 mm], [-154.798 mm, -38.402 mm], [-143.941 mm, -36.789 mm], [-133.124 mm, -34.930 mm], [-122.335 mm, -32.822 mm], [-110.596 mm, -30.240 mm], [-225.890 mm, -30.240 mm], [-225.890 mm, -17.760 mm], [-86.040 mm, -17.760 mm], [-86.040 mm, -3.660 mm], [-18.460 mm, -3.660 mm], [-18.460 mm, -17.760 mm], [0.890 mm, -17.760 mm], [0.890 mm, -23.990 mm], [0.961 mm, -30.230 mm], [-10.975 mm, -30.365 mm], [-21.945 mm, -30.738 mm], [-32.903 mm, -31.360 mm], [-43.844 mm, -32.231 mm], [-54.763 mm, -33.350 mm], [-65.654 mm, -34.716 mm], [-76.511 mm, -36.329 mm], [-87.328 mm, -38.187 mm], [-98.100 mm, -40.291 mm], [-108.857 mm, -42.647 mm], [-126.809 mm, -46.791 mm], [-123.637 mm, -60.530 mm], [-189.485 mm, -75.732 mm], [-192.657 mm, -61.994 mm], [-218.211 mm, -67.893 mm], [-218.216 mm, -67.871 mm], [-224.554 mm, -69.259 mm], [-227.224 mm, -57.068 mm], [-219.358 mm, -55.345 mm], [-222.421 mm, -55.380 mm]])
     outline = p0 }
-  gl36c = cut(gl36, depth: 1.000 mm, both: true)
-  sketch sk37 on xy(-7.374 mm) { p = circle(d: 5.400 mm, center: [-7.000 mm, -33.900 mm]) }
-  sk37c = cut(sk37, depth: 23.000 mm)
-  sketch sd38 on xy(-7.374 mm) { p = circle(d: 2.800 mm, center: [-7.000 mm, -33.900 mm]) }
-  sd38c = cut(sd38, depth: 40.000 mm)
-  sketch sk39 on xy(-7.374 mm) { p = circle(d: 5.400 mm, center: [-218.000 mm, -36.500 mm]) }
+  gl38c = cut(gl38, depth: 1.000 mm, both: true)
+  sketch sk39 on xy(-7.374 mm) { p = circle(d: 5.400 mm, center: [-7.000 mm, -33.900 mm]) }
   sk39c = cut(sk39, depth: 23.000 mm)
-  sketch sd40 on xy(-7.374 mm) { p = circle(d: 2.800 mm, center: [-218.000 mm, -36.500 mm]) }
+  sketch sd40 on xy(-7.374 mm) { p = circle(d: 2.800 mm, center: [-7.000 mm, -33.900 mm]) }
   sd40c = cut(sd40, depth: 40.000 mm)
-  sketch sk41 on xy(-7.374 mm) { p = circle(d: 5.400 mm, center: [-218.000 mm, -78.000 mm]) }
+  sketch sk41 on xy(-7.374 mm) { p = circle(d: 5.400 mm, center: [-218.000 mm, -36.500 mm]) }
   sk41c = cut(sk41, depth: 23.000 mm)
-  sketch sd42 on xy(-7.374 mm) { p = circle(d: 2.800 mm, center: [-218.000 mm, -78.000 mm]) }
+  sketch sd42 on xy(-7.374 mm) { p = circle(d: 2.800 mm, center: [-218.000 mm, -36.500 mm]) }
   sd42c = cut(sd42, depth: 40.000 mm)
+  sketch sk43 on xy(-7.374 mm) { p = circle(d: 5.400 mm, center: [-218.000 mm, -78.000 mm]) }
+  sk43c = cut(sk43, depth: 23.000 mm)
+  sketch sd44 on xy(-7.374 mm) { p = circle(d: 2.800 mm, center: [-218.000 mm, -78.000 mm]) }
+  sd44c = cut(sd44, depth: 40.000 mm)
   frame print_bed = place(origin: [-150.000 mm, -36.500 mm, -34.374 mm], z: [0, 0, -1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar

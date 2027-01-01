@@ -69,46 +69,71 @@ part "Bahnhofsplatte 4" {
   sk31c = cut(sk31, depth: 24.000 mm)
   sketch sd32 on xy(37.871 mm) { p = circle(d: 2.800 mm, center: [1288.000 mm, -121.600 mm]) }
   sd32c = cut(sd32, depth: 40.000 mm)
-  sketch gl33 on xy(18.371 mm) {
+  // Zwei Rautenlöcher für Blumendraht
+  sketch dr33 on xy(18.871 mm) { p = polygon([[1165.457 mm, -33.800 mm], [1163.957 mm, -32.300 mm], [1162.457 mm, -33.800 mm], [1163.957 mm, -35.300 mm]]) }
+  dr33c = cut(dr33, depth: 14.000 mm)
+  sketch dr34 on xy(18.871 mm) { p = polygon([[1175.457 mm, -33.800 mm], [1173.957 mm, -32.300 mm], [1172.457 mm, -33.800 mm], [1173.957 mm, -35.300 mm]]) }
+  dr34c = cut(dr34, depth: 14.000 mm)
+  // Zwei Rautenlöcher für Blumendraht
+  sketch dr35 on xy(18.871 mm) { p = polygon([[1165.457 mm, -58.917 mm], [1163.957 mm, -57.417 mm], [1162.457 mm, -58.917 mm], [1163.957 mm, -60.417 mm]]) }
+  dr35c = cut(dr35, depth: 14.000 mm)
+  sketch dr36 on xy(18.871 mm) { p = polygon([[1175.457 mm, -58.917 mm], [1173.957 mm, -57.417 mm], [1172.457 mm, -58.917 mm], [1173.957 mm, -60.417 mm]]) }
+  dr36c = cut(dr36, depth: 14.000 mm)
+  // Zwei Rautenlöcher für Blumendraht
+  sketch dr37 on xy(18.871 mm) { p = polygon([[1165.457 mm, -83.713 mm], [1163.957 mm, -82.213 mm], [1162.457 mm, -83.713 mm], [1163.957 mm, -85.213 mm]]) }
+  dr37c = cut(dr37, depth: 14.000 mm)
+  sketch dr38 on xy(18.871 mm) { p = polygon([[1175.457 mm, -83.713 mm], [1173.957 mm, -82.213 mm], [1172.457 mm, -83.713 mm], [1173.957 mm, -85.213 mm]]) }
+  dr38c = cut(dr38, depth: 14.000 mm)
+  // Zwei Rautenlöcher für Blumendraht
+  sketch dr39 on xy(18.871 mm) { p = polygon([[1165.457 mm, -108.508 mm], [1163.957 mm, -107.008 mm], [1162.457 mm, -108.508 mm], [1163.957 mm, -110.008 mm]]) }
+  dr39c = cut(dr39, depth: 14.000 mm)
+  sketch dr40 on xy(18.871 mm) { p = polygon([[1175.457 mm, -108.508 mm], [1173.957 mm, -107.008 mm], [1172.457 mm, -108.508 mm], [1173.957 mm, -110.008 mm]]) }
+  dr40c = cut(dr40, depth: 14.000 mm)
+  // Zwei Rautenlöcher für Blumendraht
+  sketch dr41 on xy(18.871 mm) { p = polygon([[1165.457 mm, -133.304 mm], [1163.957 mm, -131.804 mm], [1162.457 mm, -133.304 mm], [1163.957 mm, -134.804 mm]]) }
+  dr41c = cut(dr41, depth: 14.000 mm)
+  sketch dr42 on xy(18.871 mm) { p = polygon([[1175.457 mm, -133.304 mm], [1173.957 mm, -131.804 mm], [1172.457 mm, -133.304 mm], [1173.957 mm, -134.804 mm]]) }
+  dr42c = cut(dr42, depth: 14.000 mm)
+  sketch gl43 on xy(18.371 mm) {
     p0 = polygon([[1044.915 mm, -64.767 mm], [1044.915 mm, -53.067 mm], [1292.000 mm, -53.067 mm], [1292.000 mm, -64.767 mm]])
     outline = p0 }
-  gl33c = cut(gl33, depth: 1.800 mm, both: true)
-  sketch gl34 on xy(18.371 mm) {
+  gl43c = cut(gl43, depth: 1.800 mm, both: true)
+  sketch gl44 on xy(18.371 mm) {
     p0 = polygon([[1044.915 mm, -39.650 mm], [1044.915 mm, -27.950 mm], [1292.000 mm, -27.950 mm], [1292.000 mm, -39.650 mm]])
     outline = p0 }
-  gl34c = cut(gl34, depth: 1.800 mm, both: true)
-  sketch gl35 on xy(18.371 mm) {
+  gl44c = cut(gl44, depth: 1.800 mm, both: true)
+  sketch gl45 on xy(18.371 mm) {
     p0 = polygon([[1292.000 mm, -139.154 mm], [1044.915 mm, -139.154 mm], [1044.915 mm, -127.454 mm], [1292.000 mm, -127.454 mm]])
     outline = p0 }
-  gl35c = cut(gl35, depth: 1.800 mm, both: true)
-  sketch gl36 on xy(18.371 mm) {
+  gl45c = cut(gl45, depth: 1.800 mm, both: true)
+  sketch gl46 on xy(18.371 mm) {
     p0 = polygon([[1292.000 mm, -114.358 mm], [1044.915 mm, -114.358 mm], [1044.915 mm, -102.658 mm], [1292.000 mm, -102.658 mm]])
     outline = p0 }
-  gl36c = cut(gl36, depth: 1.800 mm, both: true)
-  sketch gl37 on xy(18.371 mm) {
+  gl46c = cut(gl46, depth: 1.800 mm, both: true)
+  sketch gl47 on xy(18.371 mm) {
     p0 = polygon([[1292.000 mm, -89.563 mm], [1044.915 mm, -89.563 mm], [1044.915 mm, -77.863 mm], [1292.000 mm, -77.863 mm]])
     outline = p0 }
-  gl37c = cut(gl37, depth: 1.800 mm, both: true)
-  sketch gl38 on xy(16.971 mm) {
+  gl47c = cut(gl47, depth: 1.800 mm, both: true)
+  sketch gl48 on xy(16.971 mm) {
     p0 = polygon([[1044.875 mm, -65.157 mm], [1044.875 mm, -52.677 mm], [1292.040 mm, -52.677 mm], [1292.040 mm, -65.157 mm]])
     outline = p0 }
-  gl38c = cut(gl38, depth: 1.000 mm, both: true)
-  sketch gl39 on xy(16.971 mm) {
+  gl48c = cut(gl48, depth: 1.000 mm, both: true)
+  sketch gl49 on xy(16.971 mm) {
     p0 = polygon([[1044.875 mm, -40.040 mm], [1044.875 mm, -27.560 mm], [1292.040 mm, -27.560 mm], [1292.040 mm, -40.040 mm]])
     outline = p0 }
-  gl39c = cut(gl39, depth: 1.000 mm, both: true)
-  sketch gl40 on xy(16.971 mm) {
+  gl49c = cut(gl49, depth: 1.000 mm, both: true)
+  sketch gl50 on xy(16.971 mm) {
     p0 = polygon([[1292.040 mm, -139.544 mm], [1044.875 mm, -139.544 mm], [1044.875 mm, -127.064 mm], [1292.040 mm, -127.064 mm]])
     outline = p0 }
-  gl40c = cut(gl40, depth: 1.000 mm, both: true)
-  sketch gl41 on xy(16.971 mm) {
+  gl50c = cut(gl50, depth: 1.000 mm, both: true)
+  sketch gl51 on xy(16.971 mm) {
     p0 = polygon([[1292.040 mm, -114.748 mm], [1044.875 mm, -114.748 mm], [1044.875 mm, -102.268 mm], [1292.040 mm, -102.268 mm]])
     outline = p0 }
-  gl41c = cut(gl41, depth: 1.000 mm, both: true)
-  sketch gl42 on xy(16.971 mm) {
+  gl51c = cut(gl51, depth: 1.000 mm, both: true)
+  sketch gl52 on xy(16.971 mm) {
     p0 = polygon([[1292.040 mm, -89.953 mm], [1044.875 mm, -89.953 mm], [1044.875 mm, -77.473 mm], [1292.040 mm, -77.473 mm]])
     outline = p0 }
-  gl42c = cut(gl42, depth: 1.000 mm, both: true)
+  gl52c = cut(gl52, depth: 1.000 mm, both: true)
   frame print_bed = place(origin: [1170.457 mm, -45.000 mm, 9.871 mm], z: [0, 0, -1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar

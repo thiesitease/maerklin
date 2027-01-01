@@ -9,8 +9,8 @@ part "Tunnel T15" {
     boden = polygon([[-10.700 mm, -8.000 mm], [13.500 mm, -8.000 mm], [13.500 mm, 0.000 mm], [5.850 mm, 0.000 mm], [5.850 mm, -0.400 mm], [6.200 mm, -0.400 mm], [6.200 mm, -1.400 mm], [-6.200 mm, -1.400 mm], [-6.200 mm, -0.400 mm], [-5.850 mm, -0.400 mm], [-5.850 mm, 0.000 mm], [-10.700 mm, 0.000 mm]])
     rinne = polygon([[-14.500 mm, -8.000 mm], [-10.500 mm, -8.000 mm], [-10.500 mm, -2.000 mm], [-14.500 mm, -2.000 mm]])
     nase = polygon([[-14.500 mm, -2.200 mm], [-13.300 mm, -2.200 mm], [-13.300 mm, 1.000 mm], [-14.500 mm, 1.000 mm]])
-    mitte = polygon([[-10.500 mm, 36.000 mm], [-6.909 mm, 36.000 mm], [-6.909 mm, 35.000 mm], [-5.909 mm, 35.000 mm], [-5.909 mm, 37.500 mm], [2.591 mm, 37.500 mm], [2.591 mm, 35.000 mm], [3.591 mm, 35.000 mm], [3.591 mm, 36.000 mm], [13.500 mm, 36.000 mm], [13.500 mm, 40.000 mm], [5.850 mm, 40.000 mm], [5.850 mm, 39.600 mm], [6.200 mm, 39.600 mm], [6.200 mm, 38.600 mm], [-6.200 mm, 38.600 mm], [-6.200 mm, 39.600 mm], [-5.850 mm, 39.600 mm], [-5.850 mm, 40.000 mm], [-10.500 mm, 40.000 mm]])
-    dach = polygon([[-14.500 mm, 80.000 mm], [-9.509 mm, 80.000 mm], [-9.509 mm, 79.000 mm], [-8.509 mm, 79.000 mm], [-8.509 mm, 81.500 mm], [-0.009 mm, 81.500 mm], [-0.009 mm, 79.000 mm], [0.991 mm, 79.000 mm], [0.991 mm, 80.000 mm], [13.500 mm, 80.000 mm], [13.500 mm, 82.600 mm], [-14.500 mm, 82.600 mm]])
+    mitte = polygon([[-10.500 mm, 35.000 mm], [-6.909 mm, 35.000 mm], [-6.909 mm, 34.000 mm], [-5.909 mm, 34.000 mm], [-5.909 mm, 36.500 mm], [2.591 mm, 36.500 mm], [2.591 mm, 34.000 mm], [3.591 mm, 34.000 mm], [3.591 mm, 35.000 mm], [13.500 mm, 35.000 mm], [13.500 mm, 40.000 mm], [5.850 mm, 40.000 mm], [5.850 mm, 39.600 mm], [6.200 mm, 39.600 mm], [6.200 mm, 38.600 mm], [-6.200 mm, 38.600 mm], [-6.200 mm, 39.600 mm], [-5.850 mm, 39.600 mm], [-5.850 mm, 40.000 mm], [-10.500 mm, 40.000 mm]])
+    dach = polygon([[-14.500 mm, 79.000 mm], [-9.509 mm, 79.000 mm], [-9.509 mm, 78.000 mm], [-8.509 mm, 78.000 mm], [-8.509 mm, 80.500 mm], [-0.009 mm, 80.500 mm], [-0.009 mm, 78.000 mm], [0.991 mm, 78.000 mm], [0.991 mm, 79.000 mm], [13.500 mm, 79.000 mm], [13.500 mm, 82.600 mm], [-14.500 mm, 82.600 mm]])
     blende = polygon([[-14.500 mm, 74.000 mm], [-13.300 mm, 74.000 mm], [-13.300 mm, 80.200 mm], [-14.500 mm, 80.200 mm]])
     leiste = polygon([[13.300 mm, 76.000 mm], [15.500 mm, 78.000 mm], [15.500 mm, 80.000 mm], [13.300 mm, 80.000 mm]])
     hinten = polygon([[10.500 mm, -24.000 mm], [13.500 mm, -24.000 mm], [13.500 mm, 82.000 mm], [10.500 mm, 82.000 mm]])
@@ -26,7 +26,7 @@ part "Tunnel T15" {
   rohr = extrude(quer, 300.000 mm)
   sketch kabel_o on xz(-12 mm) { p = polygon([[146.000 mm, 66.000 mm], [154.000 mm, 66.000 mm], [154.000 mm, 71.000 mm], [146.000 mm, 71.000 mm]]) }
   kabel_oc = cut(kabel_o, depth: 3.6 mm, both: true)
-  sketch kabel_u on xz(-12 mm) { p = polygon([[145.000 mm, 35.200 mm], [155.000 mm, 35.200 mm], [155.000 mm, 38.000 mm], [145.000 mm, 38.000 mm]]) }
+  sketch kabel_u on xz(-12 mm) { p = polygon([[145.000 mm, 34.200 mm], [155.000 mm, 34.200 mm], [155.000 mm, 38.000 mm], [145.000 mm, 38.000 mm]]) }
   kabel_uc = cut(kabel_u, depth: 3.6 mm, both: true)
   // Einspeisungen: Rille vom Gleis durch die Rückwand, Steigschlitz in den Kabelraum
   sketch ep0v on xz(-6.850 mm) { p = polygon([[-0.600 mm, -2.000 mm], [2.400 mm, -2.000 mm], [6.200 mm, 1.800 mm], [-0.600 mm, 1.800 mm]]) }
@@ -41,6 +41,24 @@ part "Tunnel T15" {
   ep1hc = cut(ep1h, depth: 13.700 mm, both: true)
   sketch ledk on xy(53.000 mm) { p = polygon([[146.000 mm, 13.300 mm], [154.000 mm, 13.300 mm], [154.000 mm, 18.000 mm], [146.000 mm, 18.000 mm]]) }
   ledkc = cut(ledk, depth: 6.000 mm, both: true)
+  // Einspeisung ganz unter dem Gleis durch, an beiden Rändern breiter zum Anlöten
+  sketch ep0hq on xz(4.650 mm) { p = polygon([[16.000 mm, -2.000 mm], [18.400 mm, -2.000 mm], [22.200 mm, 1.800 mm], [16.000 mm, 1.800 mm]]) }
+  ep0hqc = cut(ep0hq, depth: 9.500 mm, both: true)
+  sketch ep0hb00 on xz(7.200 mm) { p = polygon([[17.600 mm, -2.000 mm], [20.500 mm, -2.000 mm], [24.300 mm, 1.800 mm], [13.800 mm, 1.800 mm]]) }
+  ep0hb00c = cut(ep0hb00, depth: 4.400 mm, both: true)
+  sketch ep0hb01 on xz(-7.200 mm) { p = polygon([[17.600 mm, -2.000 mm], [20.500 mm, -2.000 mm], [24.300 mm, 1.800 mm], [13.800 mm, 1.800 mm]]) }
+  ep0hb01c = cut(ep0hb01, depth: 4.400 mm, both: true)
+  sketch ep1hq on xz(4.650 mm) { p = polygon([[16.000 mm, 38.000 mm], [18.400 mm, 38.000 mm], [22.200 mm, 41.800 mm], [16.000 mm, 41.800 mm]]) }
+  ep1hqc = cut(ep1hq, depth: 9.500 mm, both: true)
+  sketch ep1hb00 on xz(7.200 mm) { p = polygon([[17.600 mm, 38.000 mm], [20.500 mm, 38.000 mm], [24.300 mm, 41.800 mm], [13.800 mm, 41.800 mm]]) }
+  ep1hb00c = cut(ep1hb00, depth: 4.400 mm, both: true)
+  sketch ep1hb01 on xz(-7.200 mm) { p = polygon([[17.600 mm, 38.000 mm], [20.500 mm, 38.000 mm], [24.300 mm, 41.800 mm], [13.800 mm, 41.800 mm]]) }
+  ep1hb01c = cut(ep1hb01, depth: 4.400 mm, both: true)
+  // Zwei Rautenlöcher je Gleis für Blumendraht um die Schwellen
+  sketch dro0 on xy(15.000 mm) { p = polygon([[146.500 mm, 0.000 mm], [145.000 mm, 1.500 mm], [143.500 mm, 0.000 mm], [145.000 mm, -1.500 mm]]) }
+  dro0c = cut(dro0, depth: 54.000 mm, both: true)
+  sketch dro1 on xy(15.000 mm) { p = polygon([[156.500 mm, 0.000 mm], [155.000 mm, 1.500 mm], [153.500 mm, 0.000 mm], [155.000 mm, -1.500 mm]]) }
+  dro1c = cut(dro1, depth: 54.000 mm, both: true)
   frame print_bed = place(origin: [0 mm, 0 mm, 30 mm], z: [-1, 0, 0])
   sketch dk23 on xy(81.9 mm) { p = polygon([[-12.150 mm, 0.050 mm], [0.000 mm, 2.550 mm], [12.150 mm, 0.050 mm], [12.150 mm, 10.350 mm], [0.000 mm, 7.850 mm], [-12.150 mm, 10.350 mm]]) }
   dk23c = cut(dk23, depth: 1.6 mm, both: true)
@@ -101,7 +119,7 @@ part "Tunnel T15" {
   kh_h7c = cut(kh_h7, depth: 2.700 mm, both: true)
   sketch sp0 on xz(-12 mm) { p = polygon([[153.900 mm, 66.000 mm], [154.000 mm, 66.000 mm], [156.500 mm, 68.500 mm], [154.000 mm, 71.000 mm], [153.900 mm, 71.000 mm]]) }
   sp0c = cut(sp0, depth: 3.600 mm, both: true)
-  sketch sp1 on xz(-12 mm) { p = polygon([[154.900 mm, 35.200 mm], [155.000 mm, 35.200 mm], [156.400 mm, 36.600 mm], [155.000 mm, 38.000 mm], [154.900 mm, 38.000 mm]]) }
+  sketch sp1 on xz(-12 mm) { p = polygon([[154.900 mm, 34.200 mm], [155.000 mm, 34.200 mm], [156.400 mm, 36.600 mm], [155.000 mm, 38.000 mm], [154.900 mm, 38.000 mm]]) }
   sp1c = cut(sp1, depth: 3.600 mm, both: true)
   sketch sp2 on xy(53.000 mm) { p = polygon([[153.900 mm, 13.300 mm], [154.000 mm, 13.300 mm], [156.350 mm, 15.650 mm], [154.000 mm, 18.000 mm], [153.900 mm, 18.000 mm]]) }
   sp2c = cut(sp2, depth: 6.000 mm, both: true)
