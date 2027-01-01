@@ -51,7 +51,7 @@ part "Rampentunnel Wand 2 Nr 4" {
     leiste = polygon([[13.300 mm, 76.000 mm], [15.500 mm, 78.000 mm], [15.500 mm, 80.000 mm], [13.300 mm, 80.000 mm]])
     hinten = polygon([[10.500 mm, -38.000 mm], [13.500 mm, -38.000 mm], [13.500 mm, 82.000 mm], [10.500 mm, 82.000 mm]])
     schuerze = polygon([[13.300 mm, -38.000 mm], [16.500 mm, -38.000 mm], [16.500 mm, -36.500 mm], [14.000 mm, -36.500 mm], [14.000 mm, -25.500 mm], [16.500 mm, -25.500 mm], [16.500 mm, -8.000 mm], [13.300 mm, -8.000 mm]])
-    abschluss = polygon([[13.300 mm, 52.000 mm], [21.200 mm, 52.000 mm], [21.200 mm, 54.000 mm], [13.300 mm, 54.000 mm]])
+    abschluss = polygon([[13.300 mm, 52.000 mm], [23.600 mm, 52.000 mm], [23.600 mm, 54.000 mm], [13.300 mm, 54.000 mm]])
     boden_unten = polygon([[13.300 mm, -16.000 mm], [23.600 mm, -16.000 mm], [23.600 mm, -14.000 mm], [13.300 mm, -14.000 mm]])
     steg = polygon([[13.300 mm, 27.000 mm], [14.000 mm, 27.000 mm], [14.000 mm, 35.000 mm], [13.300 mm, 35.000 mm]])
     haken = polygon([[13.300 mm, 32.200 mm], [21.500 mm, 32.200 mm], [21.500 mm, 35.000 mm], [13.300 mm, 35.000 mm]])

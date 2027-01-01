@@ -4,9 +4,10 @@ part "Kabelraum-Deckel Ecke" {
   color "#a8a49a"
   made by print(walls: 3, infill: 15)
 
+  // Dachkante reicht 5 mm weiter nach hinten und liegt auf dem Absatz der Wand
   // Lose eingelegt, bündig mit dem Dach beider Eckhälften; an der Griffmulde abheben. Umgedreht drucken, ohne Stützen
   // Wandseitige Spitze 10 mm je Wand abgeschrägt, weil die Zimmerecke nicht scharf ist
-  sketch s on xy(80 mm) { p = polygon([[3755.841 mm, -0.400 mm], [3990.400 mm, -0.400 mm], [3999.600 mm, -9.600 mm], [3999.600 mm, -244.159 mm], [3990.200 mm, -244.159 mm], [3990.200 mm, -99.559 mm], [3900.441 mm, -9.800 mm], [3755.841 mm, -9.800 mm]]) }
+  sketch s on xy(80 mm) { p = polygon([[3755.841 mm, 4.600 mm], [3992.471 mm, 4.600 mm], [4004.600 mm, -7.529 mm], [4004.600 mm, -244.159 mm], [3990.200 mm, -244.159 mm], [3990.200 mm, -99.559 mm], [3900.441 mm, -9.800 mm], [3755.841 mm, -9.800 mm]]) }
   platte = extrude(s, 2.6 mm)
   sketch b0 on xy(54.05 mm) { c = circle(d: 6 mm, center: [3992.000 mm, -8.000 mm]) }
   bein0 = extrude(b0, 26.05 mm)
@@ -20,9 +21,6 @@ part "Kabelraum-Deckel Ecke" {
   griff = cut(gr, depth: 6 mm, both: true)
   frame print_bed = place(origin: [3940.000 mm, -60.000 mm, 82.600 mm], z: [0, 0, 1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
-  // Luft für den Überstand der Kabelraum-Deckel
-  sketch kdl on xy(81.5 mm) { p = polygon([[3996.900 mm, -241.500 mm], [3996.900 mm, -245.000 mm], [4001.000 mm, -245.000 mm], [4001.000 mm, -241.500 mm]]) }
-  kdlc = cut(kdl, depth: 4.000 mm, both: true)
   // Teilenummer laut Übersichtskarte. Von unten lesbar
   sketch nummer on place(origin: [3943.341 mm, -42.900 mm, 79.700 mm], z: [0.000000, 0.000000, -1.000000], x: [1.000000, 0.000000, 0.000000]) { t = text("K3", height: 5.5 mm, font: bold, at: [0 mm, -2.75 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)

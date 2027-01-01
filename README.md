@@ -29,7 +29,7 @@ Der erste Testdruck hat gezeigt, dass man das hintere Gleis in den zweigleisigen
 - **Teilenummern:** Übersicht in `variante-4/teilekarte.pdf`, 264 Druckteile. Neu ist F9 (Front der Eckhälfte an Wand 2), F6 gibt es nicht mehr. Bei den Rampentunneln T1 bis T5 und T17 bis T21 steht die Nummer 14 mm hoch außen auf der untersten Platte, damit man sie auch am fertigen Aufbau von unten lesen kann.
 - **LED-Streifen hinten:** Die Rückwand aller Tunnel und der Ecke (T1 bis T21, E1, E2) reicht 14 mm tiefer. Hinten, zur Wand hin, läuft eine Nut (11 × 2,5 mm) für einen LED-Streifen bis 10 mm Breite durch, zusammen rund 6,5 m. Der Abstand zur Wand beträgt dort 7,5 mm; Leitungen passen verdeckt hinter die Rückwand.
 - **Docklöcher:** T1 und T21 haben keine Rautenlöcher zum Andocken mehr, weil direkt davor die untere Strecke läuft.
-- **Kabelraum-Deckel K1/K2:** Die Rückseite steht oben und unten 5 mm über, an den Stößen überlappen sich die Deckel schräg um 2 mm. Liegend auf der Rückseite drucken. K3 (Ecke) hat keinen Überstand.
+- **Dachkante auf dem Wandabsatz:** Die Kabelraum-Deckel K1 bis K3 und die Hauben P1 und P2 reichen oben 5 mm weiter nach hinten (4,6 mm über die Wandfläche hinaus) und liegen auf dem Absatz der Wand. Die Unterseite liegt 48 mm über der Oberkante der U-Schiene, der Absatz darf also nicht höher sein.
 
 ### Offen (Variante 4)
 - Die Bogenweiche ist nur als Platzhalter gezeichnet. Geometrie und Antrieb an einer echten 8569 nachmessen, bevor die Ecke E1 gedruckt wird.
