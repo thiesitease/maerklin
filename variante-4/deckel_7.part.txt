@@ -1,0 +1,15 @@
+partdown 3
+part "LED-Kanal-Deckel 7" {
+  material "PETG"
+  color "#d9822b"
+  made by print(walls: 3, infill: 100)
+
+  // In den Falz unter dem Bogen drücken (Punkt Kleber). Flach drucken
+  sketch s on xy(0 mm) { p = polygon([[24.826 mm, -129.973 mm], [25.641 mm, -123.206 mm], [26.216 mm, -116.415 mm], [26.551 mm, -109.608 mm], [26.644 mm, -102.793 mm], [26.496 mm, -95.979 mm], [26.106 mm, -89.175 mm], [25.476 mm, -82.388 mm], [24.606 mm, -75.629 mm], [23.497 mm, -68.904 mm], [22.151 mm, -62.223 mm], [20.568 mm, -55.594 mm], [18.752 mm, -49.025 mm], [16.705 mm, -42.524 mm], [14.428 mm, -36.100 mm], [11.926 mm, -29.761 mm], [9.200 mm, -23.514 mm], [6.255 mm, -17.368 mm], [3.094 mm, -11.330 mm], [-0.278 mm, -5.408 mm], [-3.858 mm, 0.392 mm], [-7.642 mm, 6.060 mm], [-11.624 mm, 11.591 mm], [-15.799 mm, 16.978 mm], [-20.162 mm, 22.213 mm], [-24.708 mm, 27.291 mm], [-29.431 mm, 32.204 mm], [-25.109 mm, 36.509 mm], [-20.237 mm, 31.440 mm], [-15.546 mm, 26.202 mm], [-11.045 mm, 20.800 mm], [-6.737 mm, 15.243 mm], [-2.629 mm, 9.536 mm], [1.274 mm, 3.688 mm], [4.968 mm, -2.295 mm], [8.448 mm, -8.405 mm], [11.709 mm, -14.635 mm], [14.747 mm, -20.976 mm], [17.559 mm, -27.420 mm], [20.141 mm, -33.961 mm], [22.490 mm, -40.588 mm], [24.602 mm, -47.295 mm], [26.476 mm, -54.072 mm], [28.108 mm, -60.912 mm], [29.497 mm, -67.805 mm], [30.641 mm, -74.743 mm], [31.539 mm, -81.717 mm], [32.189 mm, -88.718 mm], [32.591 mm, -95.738 mm], [32.744 mm, -102.768 mm], [32.648 mm, -109.799 mm], [32.303 mm, -116.822 mm], [31.709 mm, -123.829 mm], [30.868 mm, -130.810 mm]]) }
+  deckel = extrude(s, 0.75 mm)
+  frame print_bed = place(origin: [0 mm, 0 mm, 0 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [19.597 mm, -41.556 mm, -0.300 mm], z: [0, 0, -1], x: [-0.322118, 0.946700, 0]) { t = text("D7", height: 4.0 mm, font: bold, at: [0 mm, -2.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.60 mm)
+}

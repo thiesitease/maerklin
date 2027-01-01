@@ -1,0 +1,29 @@
+partdown 3
+part "Ast 10" {
+  material "PETG"
+  color "#6b4a32"
+  made by print(walls: 4, infill: 30)
+
+  // Flach gedruckter Ast: die Schichten liegen in der Biegeebene. Trägt den Querträger C1
+  sketch profil on yz {
+    fuss = rect(19 mm, 90 mm, center: [-28.500 mm, -145.000 mm], corner: 1.5 mm)
+    s1 = stroke([-33.000 mm, -160.000 mm], arc([-56.320 mm, -104.000 mm], through: [-43.022 mm, -136.000 mm]), width: 16 mm)
+    s2 = stroke([-56.320 mm, -104.000 mm], arc([-81.351 mm, -60.000 mm], through: [-71.182 mm, -84.000 mm]), width: 13 mm)
+    s3 = stroke([-81.351 mm, -60.000 mm], arc([-93.866 mm, -3.129 mm], through: [-89.955 mm, -33.000 mm]), width: 10 mm)
+    t1 = stroke([-36.000 mm, -108.000 mm], arc([-81.351 mm, -60.000 mm], through: [-53.191 mm, -74.000 mm]), width: 6 mm)
+    pad = polygon([[-110.866 mm, -6.129 mm], [-76.866 mm, -6.129 mm], [-76.866 mm, 1.821 mm], [-110.866 mm, 1.821 mm]])
+    outline = fuss + s1 + s2 + s3 + t1 + pad
+  }
+  ast = extrude(profil, 10 mm, both: true)
+  sketch p0 on xy(2.871 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -84.866 mm]) }
+  p0c = cut(p0, depth: 11 mm)
+  sketch p1 on xy(2.871 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -102.866 mm]) }
+  p1c = cut(p1, depth: 11 mm)
+  sketch p2 on xy(-177 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -28.500 mm]) }
+  fusspilot = cut(p2, depth: 14 mm)
+  frame print_bed = place(ast.left, at: [-46.933 mm, -100.000 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [0.000 mm, -104.066 mm, -6.429 mm], z: [0, 0, -1], x: [0, -1, 0]) { t = text("A10", height: 4.5 mm, font: bold, at: [0 mm, -2.25 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
+}

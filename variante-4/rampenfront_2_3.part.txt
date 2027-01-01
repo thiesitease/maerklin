@@ -1,0 +1,30 @@
+partdown 3
+part "Front Rampe 2.3" {
+  material "PETG"
+  color "#c9b38c"
+  made by print(walls: 2, infill: 15)
+
+  // Abnehmbar: anheben, unten herausschwenken. Flach drucken
+  sketch pl on xz(37.117 mm) { r = polygon([[0.400 mm, 32.503 mm], [295.295 mm, 28.290 mm], [295.295 mm, 76.500 mm], [0.400 mm, 76.500 mm]]) }
+  platte = extrude(pl, 2.2 mm, both: true)
+  // Vorderseite bündig mit Dachblende und Bodennase
+  sketch au on xz(38.867 mm) { r = polygon([[0.400 mm, 35.803 mm], [295.295 mm, 31.590 mm], [295.295 mm, 69.500 mm], [0.400 mm, 69.500 mm]]) }
+  aufdickung = extrude(au, 1.5 mm, both: true)
+  sketch fe0 on xz(37.617 mm) { t = polygon([[17.848 mm, 38.154 mm], [51.848 mm, 37.668 mm], [77.848 mm, 72.000 mm], [43.848 mm, 72.000 mm]]) }
+  fen0 = cut(fe0, depth: 5 mm, both: true)
+  sketch fe1 on xz(37.617 mm) { t = polygon([[57.848 mm, 37.582 mm], [91.848 mm, 37.097 mm], [117.848 mm, 72.000 mm], [83.848 mm, 72.000 mm]]) }
+  fen1 = cut(fe1, depth: 5 mm, both: true)
+  sketch fe2 on xz(37.617 mm) { t = polygon([[97.848 mm, 37.011 mm], [131.848 mm, 36.525 mm], [157.848 mm, 72.000 mm], [123.848 mm, 72.000 mm]]) }
+  fen2 = cut(fe2, depth: 5 mm, both: true)
+  sketch fe3 on xz(37.617 mm) { t = polygon([[137.848 mm, 36.439 mm], [171.848 mm, 35.954 mm], [197.848 mm, 72.000 mm], [163.848 mm, 72.000 mm]]) }
+  fen3 = cut(fe3, depth: 5 mm, both: true)
+  sketch fe4 on xz(37.617 mm) { t = polygon([[177.848 mm, 35.868 mm], [211.848 mm, 35.382 mm], [237.848 mm, 72.000 mm], [203.848 mm, 72.000 mm]]) }
+  fen4 = cut(fe4, depth: 5 mm, both: true)
+  sketch fe5 on xz(37.617 mm) { t = polygon([[217.848 mm, 35.297 mm], [251.848 mm, 34.811 mm], [277.848 mm, 72.000 mm], [243.848 mm, 72.000 mm]]) }
+  fen5 = cut(fe5, depth: 5 mm, both: true)
+  frame print_bed = place(origin: [147.848 mm, -36.017 mm, 60.000 mm], z: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Auf der Rückseite
+  sketch nummer on place(origin: [11.795 mm, -35.717 mm, 50.790 mm], z: [0.000000, 1.000000, 0.000000], x: [-1.000000, 0.000000, 0.000000]) { t = text("F12", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.70 mm)
+}

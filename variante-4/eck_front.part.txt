@@ -1,0 +1,31 @@
+partdown 3
+part "Ecke Front" {
+  material "PETG"
+  color "#c9b38c"
+  made by print(walls: 3, infill: 12)
+
+  sketch q on place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    p = polygon([[-38.217 mm, -1.900 mm], [-36.017 mm, -1.900 mm], [-36.017 mm, 76.500 mm], [-38.217 mm, 76.500 mm]])
+    v = polygon([[-38.117 mm, 1.200 mm], [-39.617 mm, 2.700 mm], [-39.617 mm, 69.500 mm], [-38.117 mm, 69.500 mm]])
+    outline = p + v
+  }
+  zug = sweep(q, along: helix(pitch: 0.001 mm, turns: 0.125, about: place(origin: [0.000 mm, -220.559 mm, 0.000 mm], z: [0, 0, 1]), hand: left))
+  sketch fe0 on place(origin: [51.073 mm, -45.099 mm, 0.000 mm], z: [-0.279482, -0.960151, 0.000000], x: [0.960151, -0.279482, 0.000000]) { t = polygon([[-30.000 mm, 4.000 mm], [2.000 mm, 4.000 mm], [30.000 mm, 32.000 mm], [-2.000 mm, 32.000 mm]]) }
+  fen0 = cut(fe0, depth: 10 mm, both: true)
+  sketch fe1 on place(origin: [51.073 mm, -45.099 mm, 0.000 mm], z: [-0.279482, -0.960151, 0.000000], x: [0.960151, -0.279482, 0.000000]) { t = polygon([[-30.000 mm, 44.000 mm], [2.000 mm, 44.000 mm], [30.000 mm, 72.000 mm], [-2.000 mm, 72.000 mm]]) }
+  fen1 = cut(fe1, depth: 10 mm, both: true)
+  sketch fe2 on place(origin: [87.954 mm, -60.376 mm, 0.000 mm], z: [-0.481305, -0.876553, 0.000000], x: [0.876553, -0.481305, 0.000000]) { t = polygon([[-30.000 mm, 4.000 mm], [2.000 mm, 4.000 mm], [30.000 mm, 32.000 mm], [-2.000 mm, 32.000 mm]]) }
+  fen2 = cut(fe2, depth: 10 mm, both: true)
+  sketch fe3 on place(origin: [87.954 mm, -60.376 mm, 0.000 mm], z: [-0.481305, -0.876553, 0.000000], x: [0.876553, -0.481305, 0.000000]) { t = polygon([[-30.000 mm, 44.000 mm], [2.000 mm, 44.000 mm], [30.000 mm, 72.000 mm], [-2.000 mm, 72.000 mm]]) }
+  fen3 = cut(fe3, depth: 10 mm, both: true)
+  // Platz für lange Wagen auf dem Überholgleis
+  sketch mu on xy(53.7 mm) { p = polygon([[0.000 mm, -37.217 mm], [7.198 mm, -37.358 mm], [14.385 mm, -37.782 mm], [21.550 mm, -38.488 mm], [28.681 mm, -39.474 mm], [35.768 mm, -40.740 mm], [42.800 mm, -42.283 mm], [49.766 mm, -44.101 mm], [56.656 mm, -46.190 mm], [63.458 mm, -48.549 mm], [70.162 mm, -51.173 mm], [76.758 mm, -54.058 mm], [83.236 mm, -57.200 mm], [89.585 mm, -60.594 mm], [95.796 mm, -64.234 mm], [101.859 mm, -68.116 mm], [107.766 mm, -72.232 mm], [113.506 mm, -76.577 mm], [119.071 mm, -81.145 mm], [124.453 mm, -85.927 mm], [129.642 mm, -90.917 mm], [130.856 mm, -89.703 mm], [125.618 mm, -84.666 mm], [120.186 mm, -79.839 mm], [114.569 mm, -75.229 mm], [108.775 mm, -70.843 mm], [102.813 mm, -66.688 mm], [96.693 mm, -62.770 mm], [90.424 mm, -59.096 mm], [84.015 mm, -55.670 mm], [77.477 mm, -52.499 mm], [70.819 mm, -49.587 mm], [64.052 mm, -46.938 mm], [57.186 mm, -44.557 mm], [50.232 mm, -42.448 mm], [43.201 mm, -40.613 mm], [36.103 mm, -39.056 mm], [28.950 mm, -37.778 mm], [21.751 mm, -36.783 mm], [14.520 mm, -36.070 mm], [7.265 mm, -35.643 mm], [0.000 mm, -35.500 mm]]) }
+  mulde = cut(mu, depth: 24.6 mm, both: true)
+  sketch muu on xy(13.7 mm) { p = polygon([[0.000 mm, -37.217 mm], [7.198 mm, -37.358 mm], [14.385 mm, -37.782 mm], [21.550 mm, -38.488 mm], [28.681 mm, -39.474 mm], [35.768 mm, -40.740 mm], [42.800 mm, -42.283 mm], [49.766 mm, -44.101 mm], [56.656 mm, -46.190 mm], [63.458 mm, -48.549 mm], [70.162 mm, -51.173 mm], [76.758 mm, -54.058 mm], [83.236 mm, -57.200 mm], [89.585 mm, -60.594 mm], [95.796 mm, -64.234 mm], [101.859 mm, -68.116 mm], [107.766 mm, -72.232 mm], [113.506 mm, -76.577 mm], [119.071 mm, -81.145 mm], [124.453 mm, -85.927 mm], [129.642 mm, -90.917 mm], [130.856 mm, -89.703 mm], [125.618 mm, -84.666 mm], [120.186 mm, -79.839 mm], [114.569 mm, -75.229 mm], [108.775 mm, -70.843 mm], [102.813 mm, -66.688 mm], [96.693 mm, -62.770 mm], [90.424 mm, -59.096 mm], [84.015 mm, -55.670 mm], [77.477 mm, -52.499 mm], [70.819 mm, -49.587 mm], [64.052 mm, -46.938 mm], [57.186 mm, -44.557 mm], [50.232 mm, -42.448 mm], [43.201 mm, -40.613 mm], [36.103 mm, -39.056 mm], [28.950 mm, -37.778 mm], [21.751 mm, -36.783 mm], [14.520 mm, -36.070 mm], [7.265 mm, -35.643 mm], [0.000 mm, -35.500 mm]]) }
+  muldeu = cut(muu, depth: 24.6 mm, both: true)
+  frame print_bed = place(origin: [0 mm, 0 mm, -1.9 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Auf der Rückseite
+  sketch nummer on place(origin: [66.987 mm, -48.384 mm, 37.601 mm], z: [0.362023, 0.932169, -0.000977], x: [-0.932169, 0.362023, -0.000171]) { t = text("F8", height: 8.0 mm, font: bold, at: [0 mm, -4.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.80 mm)
+}

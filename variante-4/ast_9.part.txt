@@ -1,0 +1,33 @@
+partdown 3
+part "Ast 9" {
+  material "PETG"
+  color "#6b4a32"
+  made by print(walls: 4, infill: 30)
+
+  // Trägt B8 und mit dem unteren Zweig N1. Flach gedruckter Ast: die Schichten liegen in der Biegeebene
+  sketch profil on yz {
+    fuss = rect(19 mm, 90 mm, center: [-28.500 mm, -145.000 mm], corner: 1.5 mm)
+    s1 = stroke([-33.000 mm, -160.000 mm], arc([-138.629 mm, -95.000 mm], through: [-79.978 mm, -135.000 mm]), width: 16 mm)
+    s2 = stroke([-138.629 mm, -95.000 mm], arc([-226.605 mm, -36.170 mm], through: [-186.616 mm, -68.085 mm]), width: 12 mm)
+    s3 = stroke([-226.605 mm, -36.170 mm], arc([-266.594 mm, 7.766 mm], through: [-253.264 mm, -9.064 mm]), width: 9 mm)
+    t1 = stroke([-36.000 mm, -108.000 mm], arc([-226.605 mm, -36.170 mm], through: [-146.627 mm, -58.723 mm]), width: 6 mm)
+    pad = polygon([[-279.594 mm, 7.650 mm], [-253.594 mm, 7.882 mm], [-253.594 mm, 12.832 mm], [-279.594 mm, 12.600 mm]])
+    hals = rect(9 mm, 14 mm, center: [-266.594 mm, 3.766 mm], corner: 1 mm)
+    zweig = stroke([-186.616 mm, -68.085 mm], arc([-290.810 mm, -42.773 mm], through: [-242.713 mm, -64.500 mm]), width: 10 mm)
+    pad2 = polygon([[-301.810 mm, -42.998 mm], [-277.810 mm, -42.507 mm], [-277.810 mm, -37.507 mm], [-301.810 mm, -37.998 mm]])
+    hals2 = rect(9 mm, 14 mm, center: [-290.810 mm, -45.773 mm], corner: 1 mm)
+    outline = fuss + s1 + s2 + s3 + t1 + pad + hals + zweig + pad2 + hals2
+  }
+  ast = extrude(profil, 10 mm, both: true)
+  sketch p on xy(13.766 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -266.594 mm]) }
+  pilot = cut(p, depth: 13 mm)
+  sketch p3 on xy(-36.773 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -290.810 mm]) }
+  pilot3 = cut(p3, depth: 13 mm)
+  sketch p2 on xy(-177 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -28.500 mm]) }
+  fusspilot = cut(p2, depth: 14 mm)
+  frame print_bed = place(ast.left, at: [-133.297 mm, -100.000 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [0.000 mm, -275.494 mm, 7.387 mm], z: [0.000000, 0.000000, -1.000000], x: [0.000000, -1.000000, 0.000000]) { t = text("A9", height: 5.0 mm, font: bold, at: [0 mm, -2.50 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
+}

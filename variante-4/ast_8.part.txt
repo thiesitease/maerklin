@@ -1,0 +1,28 @@
+partdown 3
+part "Ast 8" {
+  material "PETG"
+  color "#6b4a32"
+  made by print(walls: 4, infill: 30)
+
+  // Flach gedruckter Ast: die Schichten liegen in der Biegeebene
+  sketch profil on yz {
+    fuss = rect(19 mm, 90 mm, center: [-28.500 mm, -145.000 mm], corner: 1.5 mm)
+    s1 = stroke([-33.000 mm, -160.000 mm], arc([-66.754 mm, -95.000 mm], through: [-38.512 mm, -135.000 mm]), width: 16 mm)
+    s2 = stroke([-66.754 mm, -95.000 mm], arc([-109.118 mm, -36.624 mm], through: [-89.862 mm, -68.312 mm]), width: 12 mm)
+    s3 = stroke([-109.118 mm, -36.624 mm], arc([-128.374 mm, 6.255 mm], through: [-121.955 mm, -10.122 mm]), width: 9 mm)
+    t1 = stroke([-36.000 mm, -108.000 mm], arc([-109.118 mm, -36.624 mm], through: [-70.606 mm, -58.875 mm]), width: 6 mm)
+    pad = polygon([[-141.374 mm, 6.139 mm], [-115.374 mm, 6.370 mm], [-115.374 mm, 11.320 mm], [-141.374 mm, 11.089 mm]])
+    hals = rect(9 mm, 14 mm, center: [-128.374 mm, 2.255 mm], corner: 1 mm)
+    outline = fuss + s1 + s2 + s3 + t1 + pad + hals
+  }
+  ast = extrude(profil, 10 mm, both: true)
+  sketch p on xy(12.255 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -128.374 mm]) }
+  pilot = cut(p, depth: 13 mm)
+  sketch p2 on xy(-177 mm) { c = circle(d: 2.5 mm, center: [0.000 mm, -28.500 mm]) }
+  fusspilot = cut(p2, depth: 14 mm)
+  frame print_bed = place(ast.left, at: [-64.187 mm, -100.000 mm])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [0.000 mm, -137.274 mm, 5.876 mm], z: [0.000000, 0.000000, -1.000000], x: [0.000000, -1.000000, 0.000000]) { t = text("A8", height: 5.0 mm, font: bold, at: [0 mm, -2.50 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
+}

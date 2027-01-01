@@ -1,0 +1,13 @@
+partdown 3
+part "U-Profil Wand 1 links" {
+  material "Aluminium"
+  color "#c9ccd1"
+  made bought
+
+  sketch u on yz {
+    o = polygon([[-10.000 mm, 12.000 mm], [0.000 mm, 12.000 mm], [0.000 mm, 32.000 mm], [-2.000 mm, 32.000 mm], [-2.000 mm, 14.000 mm], [-8.000 mm, 14.000 mm], [-8.000 mm, 32.000 mm], [-10.000 mm, 32.000 mm]])
+    outline = o
+  }
+  profil = extrude(u, 510.000 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,232 @@
+partdown 3
+part "Rampentunnel Wand 2 Nr 1" {
+  material "PETG"
+  color "#8d8a82"
+  made by print(walls: 3, infill: 12)
+
+  // Boden steigt, Dach bleibt waagerecht; aufrecht auf der Stirnseite drucken
+  sketch a0 on place(origin: [0.000 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 17.960 mm], [13.500 mm, 17.960 mm], [13.500 mm, 25.960 mm], [5.850 mm, 25.960 mm], [5.850 mm, 25.560 mm], [6.200 mm, 25.560 mm], [6.200 mm, 24.560 mm], [-6.200 mm, 24.560 mm], [-6.200 mm, 25.560 mm], [-5.850 mm, 25.560 mm], [-5.850 mm, 25.960 mm], [-10.700 mm, 25.960 mm]])
+    rinne = polygon([[-14.500 mm, 17.960 mm], [-10.500 mm, 17.960 mm], [-10.500 mm, 23.960 mm], [-14.500 mm, 23.960 mm]])
+    nase = polygon([[-14.500 mm, 23.760 mm], [-13.300 mm, 23.760 mm], [-13.300 mm, 26.960 mm], [-14.500 mm, 26.960 mm]])
+    outline = boden + rinne + nase
+  }
+  sketch b0 on place(origin: [200.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 15.093 mm], [13.500 mm, 15.093 mm], [13.500 mm, 23.093 mm], [5.850 mm, 23.093 mm], [5.850 mm, 22.693 mm], [6.200 mm, 22.693 mm], [6.200 mm, 21.693 mm], [-6.200 mm, 21.693 mm], [-6.200 mm, 22.693 mm], [-5.850 mm, 22.693 mm], [-5.850 mm, 23.093 mm], [-10.700 mm, 23.093 mm]])
+    rinne = polygon([[-14.500 mm, 15.093 mm], [-10.500 mm, 15.093 mm], [-10.500 mm, 21.093 mm], [-14.500 mm, 21.093 mm]])
+    nase = polygon([[-14.500 mm, 20.893 mm], [-13.300 mm, 20.893 mm], [-13.300 mm, 24.093 mm], [-14.500 mm, 24.093 mm]])
+    outline = boden + rinne + nase
+  }
+  boden0 = loft([a0, b0])
+  sketch a1 on place(origin: [200.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 15.093 mm], [13.500 mm, 15.093 mm], [13.500 mm, 23.093 mm], [5.850 mm, 23.093 mm], [5.850 mm, 22.693 mm], [6.200 mm, 22.693 mm], [6.200 mm, 21.693 mm], [-6.200 mm, 21.693 mm], [-6.200 mm, 22.693 mm], [-5.850 mm, 22.693 mm], [-5.850 mm, 23.093 mm], [-10.700 mm, 23.093 mm]])
+    rinne = polygon([[-14.500 mm, 15.093 mm], [-10.500 mm, 15.093 mm], [-10.500 mm, 21.093 mm], [-14.500 mm, 21.093 mm]])
+    nase = polygon([[-14.500 mm, 20.893 mm], [-13.300 mm, 20.893 mm], [-13.300 mm, 24.093 mm], [-14.500 mm, 24.093 mm]])
+    outline = boden + rinne + nase
+  }
+  sketch b1 on place(origin: [215.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 15.191 mm], [13.500 mm, 15.191 mm], [13.500 mm, 22.879 mm], [5.850 mm, 22.879 mm], [5.850 mm, 22.479 mm], [6.200 mm, 22.479 mm], [6.200 mm, 21.479 mm], [-6.200 mm, 21.479 mm], [-6.200 mm, 22.479 mm], [-5.850 mm, 22.479 mm], [-5.850 mm, 22.879 mm], [-10.700 mm, 22.879 mm]])
+    rinne = polygon([[-14.500 mm, 15.191 mm], [-10.500 mm, 15.191 mm], [-10.500 mm, 20.879 mm], [-14.500 mm, 20.879 mm]])
+    nase = polygon([[-14.500 mm, 20.679 mm], [-13.300 mm, 20.679 mm], [-13.300 mm, 23.879 mm], [-14.500 mm, 23.879 mm]])
+    outline = boden + rinne + nase
+  }
+  boden1 = loft([a1, b1])
+  sketch a2 on place(origin: [215.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 15.191 mm], [13.500 mm, 15.191 mm], [13.500 mm, 22.879 mm], [5.850 mm, 22.879 mm], [5.850 mm, 22.479 mm], [6.200 mm, 22.479 mm], [6.200 mm, 21.479 mm], [-6.200 mm, 21.479 mm], [-6.200 mm, 22.479 mm], [-5.850 mm, 22.479 mm], [-5.850 mm, 22.879 mm], [-10.700 mm, 22.879 mm]])
+    rinne = polygon([[-14.500 mm, 15.191 mm], [-10.500 mm, 15.191 mm], [-10.500 mm, 20.879 mm], [-14.500 mm, 20.879 mm]])
+    nase = polygon([[-14.500 mm, 20.679 mm], [-13.300 mm, 20.679 mm], [-13.300 mm, 23.879 mm], [-14.500 mm, 23.879 mm]])
+    outline = boden + rinne + nase
+  }
+  sketch b2 on place(origin: [230.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 15.665 mm], [13.500 mm, 15.665 mm], [13.500 mm, 22.665 mm], [5.850 mm, 22.665 mm], [5.850 mm, 22.265 mm], [6.200 mm, 22.265 mm], [6.200 mm, 21.265 mm], [-6.200 mm, 21.265 mm], [-6.200 mm, 22.265 mm], [-5.850 mm, 22.265 mm], [-5.850 mm, 22.665 mm], [-10.700 mm, 22.665 mm]])
+    rinne = polygon([[-14.500 mm, 15.665 mm], [-10.500 mm, 15.665 mm], [-10.500 mm, 20.665 mm], [-14.500 mm, 20.665 mm]])
+    nase = polygon([[-14.500 mm, 20.465 mm], [-13.300 mm, 20.465 mm], [-13.300 mm, 23.665 mm], [-14.500 mm, 23.665 mm]])
+    outline = boden + rinne + nase
+  }
+  boden2 = loft([a2, b2])
+  sketch a3 on place(origin: [230.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 15.665 mm], [13.500 mm, 15.665 mm], [13.500 mm, 22.665 mm], [5.850 mm, 22.665 mm], [5.850 mm, 22.265 mm], [6.200 mm, 22.265 mm], [6.200 mm, 21.265 mm], [-6.200 mm, 21.265 mm], [-6.200 mm, 22.265 mm], [-5.850 mm, 22.265 mm], [-5.850 mm, 22.665 mm], [-10.700 mm, 22.665 mm]])
+    rinne = polygon([[-14.500 mm, 15.665 mm], [-10.500 mm, 15.665 mm], [-10.500 mm, 20.665 mm], [-14.500 mm, 20.665 mm]])
+    nase = polygon([[-14.500 mm, 20.465 mm], [-13.300 mm, 20.465 mm], [-13.300 mm, 23.665 mm], [-14.500 mm, 23.665 mm]])
+    outline = boden + rinne + nase
+  }
+  sketch b3 on place(origin: [245.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 16.138 mm], [13.500 mm, 16.138 mm], [13.500 mm, 22.450 mm], [5.850 mm, 22.450 mm], [5.850 mm, 22.050 mm], [6.200 mm, 22.050 mm], [6.200 mm, 21.050 mm], [-6.200 mm, 21.050 mm], [-6.200 mm, 22.050 mm], [-5.850 mm, 22.050 mm], [-5.850 mm, 22.450 mm], [-10.700 mm, 22.450 mm]])
+    rinne = polygon([[-14.500 mm, 16.138 mm], [-10.500 mm, 16.138 mm], [-10.500 mm, 20.450 mm], [-14.500 mm, 20.450 mm]])
+    nase = polygon([[-14.500 mm, 20.250 mm], [-13.300 mm, 20.250 mm], [-13.300 mm, 23.450 mm], [-14.500 mm, 23.450 mm]])
+    outline = boden + rinne + nase
+  }
+  boden3 = loft([a3, b3])
+  sketch a4 on place(origin: [245.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 16.138 mm], [13.500 mm, 16.138 mm], [13.500 mm, 22.450 mm], [5.850 mm, 22.450 mm], [5.850 mm, 22.050 mm], [6.200 mm, 22.050 mm], [6.200 mm, 21.050 mm], [-6.200 mm, 21.050 mm], [-6.200 mm, 22.050 mm], [-5.850 mm, 22.050 mm], [-5.850 mm, 22.450 mm], [-10.700 mm, 22.450 mm]])
+    rinne = polygon([[-14.500 mm, 16.138 mm], [-10.500 mm, 16.138 mm], [-10.500 mm, 20.450 mm], [-14.500 mm, 20.450 mm]])
+    nase = polygon([[-14.500 mm, 20.250 mm], [-13.300 mm, 20.250 mm], [-13.300 mm, 23.450 mm], [-14.500 mm, 23.450 mm]])
+    outline = boden + rinne + nase
+  }
+  sketch b4 on place(origin: [260.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 16.236 mm], [13.500 mm, 16.236 mm], [13.500 mm, 22.236 mm], [5.850 mm, 22.236 mm], [5.850 mm, 21.836 mm], [6.200 mm, 21.836 mm], [6.200 mm, 20.836 mm], [-6.200 mm, 20.836 mm], [-6.200 mm, 21.836 mm], [-5.850 mm, 21.836 mm], [-5.850 mm, 22.236 mm], [-10.700 mm, 22.236 mm]])
+    rinne = polygon([[-14.500 mm, 16.236 mm], [-10.500 mm, 16.236 mm], [-10.500 mm, 20.236 mm], [-14.500 mm, 20.236 mm]])
+    nase = polygon([[-14.500 mm, 20.036 mm], [-13.300 mm, 20.036 mm], [-13.300 mm, 23.236 mm], [-14.500 mm, 23.236 mm]])
+    outline = boden + rinne + nase
+  }
+  boden4 = loft([a4, b4])
+  sketch a5 on place(origin: [260.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 16.236 mm], [13.500 mm, 16.236 mm], [13.500 mm, 22.236 mm], [5.850 mm, 22.236 mm], [5.850 mm, 21.836 mm], [6.200 mm, 21.836 mm], [6.200 mm, 20.836 mm], [-6.200 mm, 20.836 mm], [-6.200 mm, 21.836 mm], [-5.850 mm, 21.836 mm], [-5.850 mm, 22.236 mm], [-10.700 mm, 22.236 mm]])
+    rinne = polygon([[-14.500 mm, 16.236 mm], [-10.500 mm, 16.236 mm], [-10.500 mm, 20.236 mm], [-14.500 mm, 20.236 mm]])
+    nase = polygon([[-14.500 mm, 20.036 mm], [-13.300 mm, 20.036 mm], [-13.300 mm, 23.236 mm], [-14.500 mm, 23.236 mm]])
+    outline = boden + rinne + nase
+  }
+  sketch b5 on place(origin: [295.695 mm, 0.000 mm, 0.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, 1.000000, 0.000000]) {
+    boden = polygon([[-10.700 mm, 15.736 mm], [13.500 mm, 15.736 mm], [13.500 mm, 21.736 mm], [5.850 mm, 21.736 mm], [5.850 mm, 21.336 mm], [6.200 mm, 21.336 mm], [6.200 mm, 20.336 mm], [-6.200 mm, 20.336 mm], [-6.200 mm, 21.336 mm], [-5.850 mm, 21.336 mm], [-5.850 mm, 21.736 mm], [-10.700 mm, 21.736 mm]])
+    rinne = polygon([[-14.500 mm, 15.736 mm], [-10.500 mm, 15.736 mm], [-10.500 mm, 19.736 mm], [-14.500 mm, 19.736 mm]])
+    nase = polygon([[-14.500 mm, 19.536 mm], [-13.300 mm, 19.536 mm], [-13.300 mm, 22.736 mm], [-14.500 mm, 22.736 mm]])
+    outline = boden + rinne + nase
+  }
+  boden5 = loft([a5, b5])
+  sketch quer on yz {
+    dach = polygon([[-14.500 mm, 79.000 mm], [-9.509 mm, 79.000 mm], [-9.509 mm, 78.000 mm], [-8.509 mm, 78.000 mm], [-8.509 mm, 80.500 mm], [-0.009 mm, 80.500 mm], [-0.009 mm, 78.000 mm], [0.991 mm, 78.000 mm], [0.991 mm, 79.000 mm], [13.500 mm, 79.000 mm], [13.500 mm, 82.600 mm], [-14.500 mm, 82.600 mm]])
+    blende = polygon([[-14.500 mm, 74.000 mm], [-13.300 mm, 74.000 mm], [-13.300 mm, 80.200 mm], [-14.500 mm, 80.200 mm]])
+    leiste = polygon([[13.300 mm, 76.000 mm], [15.500 mm, 78.000 mm], [15.500 mm, 80.000 mm], [13.300 mm, 80.000 mm]])
+    hinten = polygon([[10.500 mm, -24.000 mm], [13.500 mm, -24.000 mm], [13.500 mm, 82.000 mm], [10.500 mm, 82.000 mm]])
+    schuerze = polygon([[13.300 mm, -24.000 mm], [16.500 mm, -24.000 mm], [16.500 mm, -8.000 mm], [13.300 mm, -8.000 mm]])
+    abschluss = polygon([[13.300 mm, 52.000 mm], [23.600 mm, 52.000 mm], [23.600 mm, 54.000 mm], [13.300 mm, 54.000 mm]])
+    boden_unten = polygon([[13.300 mm, -16.000 mm], [23.600 mm, -16.000 mm], [23.600 mm, -14.000 mm], [13.300 mm, -14.000 mm]])
+    steg = polygon([[13.300 mm, 27.000 mm], [14.000 mm, 27.000 mm], [14.000 mm, 35.000 mm], [13.300 mm, 35.000 mm]])
+    haken = polygon([[13.300 mm, 32.200 mm], [21.500 mm, 32.200 mm], [21.500 mm, 35.000 mm], [13.300 mm, 35.000 mm]])
+    zunge = polygon([[16.500 mm, 33.000 mm], [16.500 mm, 24.000 mm], [18.000 mm, 22.000 mm], [20.000 mm, 22.000 mm], [21.500 mm, 24.000 mm], [21.500 mm, 33.000 mm]])
+    anlage = polygon([[13.300 mm, 12.000 mm], [14.000 mm, 12.000 mm], [14.000 mm, 18.000 mm], [13.300 mm, 18.000 mm]])
+    outline = dach + blende + leiste + hinten + schuerze + abschluss + boden_unten + steg + haken + zunge + anlage
+  }
+  rohr = extrude(quer, 295.695 mm)
+  sketch kabel on xz(-12 mm) { p = polygon([[143.848 mm, 66.000 mm], [151.848 mm, 66.000 mm], [151.848 mm, 71.000 mm], [143.848 mm, 71.000 mm]]) }
+  kabelc = cut(kabel, depth: 3.6 mm, both: true)
+  sketch eov on xz(-6.850 mm) { p = polygon([[-0.600 mm, 23.960 mm], [2.400 mm, 23.960 mm], [6.200 mm, 27.760 mm], [-0.600 mm, 27.760 mm]]) }
+  eovc = cut(eov, depth: 13.700 mm, both: true)
+  sketch eoh on xz(-6.850 mm) { p = polygon([[16.000 mm, 23.960 mm], [18.400 mm, 23.960 mm], [22.200 mm, 27.760 mm], [16.000 mm, 27.760 mm]]) }
+  eohc = cut(eoh, depth: 13.700 mm, both: true)
+  sketch eor on xy(39.980 mm) { p = polygon([[-0.600 mm, 13.500 mm], [22.500 mm, 13.500 mm], [22.500 mm, 16.500 mm], [-0.600 mm, 16.500 mm]]) }
+  eorc = cut(eor, depth: 32.040 mm, both: true)
+  sketch ledk on xy(53.000 mm) { p = polygon([[143.848 mm, 13.300 mm], [151.848 mm, 13.300 mm], [151.848 mm, 18.000 mm], [143.848 mm, 18.000 mm]]) }
+  ledkc = cut(ledk, depth: 6.000 mm, both: true)
+  // Hier sitzt der Hänger der Kehre: Rückwand ausgespart
+  sketch aus on xy(14.5 mm) { p = polygon([[250.195 mm, 10.000 mm], [296.695 mm, 10.000 mm], [296.695 mm, 24.000 mm], [250.195 mm, 24.000 mm]]) }
+  aussparung = cut(aus, depth: 80 mm, both: true)
+  // Vorderkante zurückgenommen: Platz für lange Wagen am Beginn der Kehre
+  sketch luft on xz(14.5 mm) { p = polygon([[-5 mm, 11.5 mm], [25 mm, 11.5 mm], [25 mm, 33 mm], [-5 mm, 33 mm]]) }
+  luftc = cut(luft, depth: 2.4 mm, both: true)
+  // Einspeisung ganz unter dem Gleis durch, an beiden Rändern breiter zum Anlöten
+  sketch eohq on xz(4.650 mm) { p = polygon([[16.000 mm, 23.960 mm], [18.400 mm, 23.960 mm], [22.200 mm, 27.760 mm], [16.000 mm, 27.760 mm]]) }
+  eohqc = cut(eohq, depth: 9.500 mm, both: true)
+  sketch eohb00 on xz(7.200 mm) { p = polygon([[17.600 mm, 23.960 mm], [20.500 mm, 23.960 mm], [24.300 mm, 27.760 mm], [13.800 mm, 27.760 mm]]) }
+  eohb00c = cut(eohb00, depth: 4.400 mm, both: true)
+  sketch eohb01 on xz(-7.200 mm) { p = polygon([[17.600 mm, 23.960 mm], [20.500 mm, 23.960 mm], [24.300 mm, 27.760 mm], [13.800 mm, 27.760 mm]]) }
+  eohb01c = cut(eohb01, depth: 4.400 mm, both: true)
+  // Zwei Rautenlöcher je Gleis für Blumendraht um die Schwellen
+  sketch dro0 on xy(-5.020 mm) { p = polygon([[144.350 mm, 0.000 mm], [142.850 mm, 1.500 mm], [141.350 mm, 0.000 mm], [142.850 mm, -1.500 mm]]) }
+  dro0c = cut(dro0, depth: 69.960 mm, both: true)
+  sketch dro1 on xy(-5.020 mm) { p = polygon([[154.350 mm, 0.000 mm], [152.850 mm, 1.500 mm], [151.350 mm, 0.000 mm], [152.850 mm, -1.500 mm]]) }
+  dro1c = cut(dro1, depth: 69.960 mm, both: true)
+  frame print_bed = place(origin: [0 mm, 0 mm, 30 mm], z: [-1, 0, 0])
+  sketch aus_led on xy(17.650 mm) { p = polygon([[255.695 mm, 7.300 mm], [263.695 mm, 7.300 mm], [263.695 mm, 10.300 mm], [255.695 mm, 10.300 mm]]) }
+  aus_ledc = cut(aus_led, depth: 4.800 mm, both: true)
+  sketch ls4 on place(origin: [295.707 mm, 0.000 mm, 16.586 mm], z: [0.013109, 0.000000, 0.999914], x: [-0.999914, -0.000000, 0.013109]) { p = polygon([[-25.300 mm, -7.200 mm], [25.300 mm, -7.200 mm], [25.300 mm, 7.200 mm], [-25.300 mm, 7.200 mm]]) }
+  ls4c = cut(ls4, depth: 3.300 mm, both: true)
+  sketch ls4h2 on place(origin: [295.728 mm, 0.000 mm, 18.236 mm], z: [0.013109, 0.000000, 0.999914], x: [-0.999914, -0.000000, 0.013109]) { c = circle(d: 2.1 mm, center: [8.000 mm, 4.000 mm]) }
+  ls4h2c = cut(ls4h2, depth: 5.2 mm, both: true)
+  sketch ls4h3 on place(origin: [295.728 mm, 0.000 mm, 18.236 mm], z: [0.013109, 0.000000, 0.999914], x: [-0.999914, -0.000000, 0.013109]) { c = circle(d: 2.1 mm, center: [17.000 mm, -4.000 mm]) }
+  ls4h3c = cut(ls4h3, depth: 5.2 mm, both: true)
+  sketch ls4w on place(origin: [295.737 mm, 0.000 mm, 18.936 mm], z: [0.013109, 0.000000, 0.999914], x: [-0.999914, -0.000000, 0.013109]) { p = polygon([[-34.000 mm, -2.700 mm], [34.000 mm, -2.700 mm], [34.000 mm, 2.700 mm], [-34.000 mm, 2.700 mm]]) }
+  ls4wc = cut(ls4w, depth: 1.6 mm, both: true)
+  sketch dk11 on xy(81.9 mm) { p = polygon([[-12.150 mm, 0.050 mm], [0.000 mm, 2.550 mm], [12.150 mm, 0.050 mm], [12.150 mm, 10.350 mm], [0.000 mm, 7.850 mm], [-12.150 mm, 10.350 mm]]) }
+  dk11c = cut(dk11, depth: 1.6 mm, both: true)
+  sketch dk12 on xy(81.9 mm) { p = polygon([[283.545 mm, 0.050 mm], [295.695 mm, 2.550 mm], [307.845 mm, 0.050 mm], [307.845 mm, 10.350 mm], [295.695 mm, 7.850 mm], [283.545 mm, 10.350 mm]]) }
+  dk12c = cut(dk12, depth: 1.6 mm, both: true)
+  sketch bl10 on place(origin: [0.014 mm, 0.000 mm, 18.910 mm], z: [0.014284, 0.000000, 0.999898], x: [0.999898, 0.000000, -0.014284]) { p = polygon([[-20.150 mm, -10.150 mm], [20.150 mm, -10.150 mm], [20.150 mm, 10.150 mm], [-20.150 mm, 10.150 mm]]) }
+  bl10c = cut(bl10, depth: 2.300 mm, both: true)
+  sketch mt10_0 on place(origin: [0.066 mm, 0.000 mm, 22.610 mm], z: [0.014284, 0.000000, 0.999898], x: [0.999898, 0.000000, -0.014284]) { p = polygon([[-0.200 mm, -8.050 mm], [12.900 mm, -8.050 mm], [12.900 mm, -2.950 mm], [-0.200 mm, -2.950 mm]]) }
+  mt10_0c = cut(mt10_0, depth: 2.300 mm, both: true)
+  sketch sl10_0 on place(origin: [0.059 mm, 0.000 mm, 22.110 mm], z: [0.014284, 0.000000, 0.999898], x: [0.999898, 0.000000, -0.014284]) { c = circle(d: 2.8 mm, center: [10.000 mm, -5.500 mm]) }
+  sl10_0c = cut(sl10_0, depth: 4.300 mm, both: true)
+  sketch mt10_1 on place(origin: [0.066 mm, 0.000 mm, 22.610 mm], z: [0.014284, 0.000000, 0.999898], x: [0.999898, 0.000000, -0.014284]) { p = polygon([[-0.200 mm, 2.950 mm], [12.900 mm, 2.950 mm], [12.900 mm, 8.050 mm], [-0.200 mm, 8.050 mm]]) }
+  mt10_1c = cut(mt10_1, depth: 2.300 mm, both: true)
+  sketch sl10_1 on place(origin: [0.059 mm, 0.000 mm, 22.110 mm], z: [0.014284, 0.000000, 0.999898], x: [0.999898, 0.000000, -0.014284]) { c = circle(d: 2.8 mm, center: [10.000 mm, 5.500 mm]) }
+  sl10_1c = cut(sl10_1, depth: 4.300 mm, both: true)
+  sketch kh_e0 on place(origin: [37.900 mm, 11.250 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[0.000 mm, -20.000 mm], [5.800 mm, -14.200 mm], [0.000 mm, -8.400 mm], [-5.800 mm, -14.200 mm]]) }
+  kh_e0c = cut(kh_e0, depth: 1.800 mm, both: true)
+  sketch kh_h0 on place(origin: [37.900 mm, 13.350 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[-3.500 mm, -18.800 mm], [3.500 mm, -18.800 mm], [7.100 mm, -15.200 mm], [3.500 mm, -11.600 mm], [-3.500 mm, -11.600 mm], [-7.100 mm, -15.200 mm]]) }
+  kh_h0c = cut(kh_h0, depth: 2.700 mm, both: true)
+  sketch kh_e1 on place(origin: [77.900 mm, 11.250 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[0.000 mm, -20.000 mm], [5.800 mm, -14.200 mm], [0.000 mm, -8.400 mm], [-5.800 mm, -14.200 mm]]) }
+  kh_e1c = cut(kh_e1, depth: 1.800 mm, both: true)
+  sketch kh_h1 on place(origin: [77.900 mm, 13.350 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[-3.500 mm, -18.800 mm], [3.500 mm, -18.800 mm], [7.100 mm, -15.200 mm], [3.500 mm, -11.600 mm], [-3.500 mm, -11.600 mm], [-7.100 mm, -15.200 mm]]) }
+  kh_h1c = cut(kh_h1, depth: 2.700 mm, both: true)
+  sketch kh_e2 on place(origin: [117.900 mm, 11.250 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[0.000 mm, -20.000 mm], [5.800 mm, -14.200 mm], [0.000 mm, -8.400 mm], [-5.800 mm, -14.200 mm]]) }
+  kh_e2c = cut(kh_e2, depth: 1.800 mm, both: true)
+  sketch kh_h2 on place(origin: [117.900 mm, 13.350 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[-3.500 mm, -18.800 mm], [3.500 mm, -18.800 mm], [7.100 mm, -15.200 mm], [3.500 mm, -11.600 mm], [-3.500 mm, -11.600 mm], [-7.100 mm, -15.200 mm]]) }
+  kh_h2c = cut(kh_h2, depth: 2.700 mm, both: true)
+  sketch kh_e3 on place(origin: [157.900 mm, 11.250 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[0.000 mm, -20.000 mm], [5.800 mm, -14.200 mm], [0.000 mm, -8.400 mm], [-5.800 mm, -14.200 mm]]) }
+  kh_e3c = cut(kh_e3, depth: 1.800 mm, both: true)
+  sketch kh_h3 on place(origin: [157.900 mm, 13.350 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[-3.500 mm, -18.800 mm], [3.500 mm, -18.800 mm], [7.100 mm, -15.200 mm], [3.500 mm, -11.600 mm], [-3.500 mm, -11.600 mm], [-7.100 mm, -15.200 mm]]) }
+  kh_h3c = cut(kh_h3, depth: 2.700 mm, both: true)
+  sketch kh_e4 on place(origin: [197.900 mm, 11.250 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[0.000 mm, -20.000 mm], [5.800 mm, -14.200 mm], [0.000 mm, -8.400 mm], [-5.800 mm, -14.200 mm]]) }
+  kh_e4c = cut(kh_e4, depth: 1.800 mm, both: true)
+  sketch kh_h4 on place(origin: [197.900 mm, 13.350 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[-3.500 mm, -18.800 mm], [3.500 mm, -18.800 mm], [7.100 mm, -15.200 mm], [3.500 mm, -11.600 mm], [-3.500 mm, -11.600 mm], [-7.100 mm, -15.200 mm]]) }
+  kh_h4c = cut(kh_h4, depth: 2.700 mm, both: true)
+  sketch kh_e5 on place(origin: [237.900 mm, 11.250 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[0.000 mm, -20.000 mm], [5.800 mm, -14.200 mm], [0.000 mm, -8.400 mm], [-5.800 mm, -14.200 mm]]) }
+  kh_e5c = cut(kh_e5, depth: 1.800 mm, both: true)
+  sketch kh_h5 on place(origin: [237.900 mm, 13.350 mm, 0.000 mm], z: [0.000000, -1.000000, 0.000000], x: [1.000000, 0.000000, 0.000000]) { p = polygon([[-3.500 mm, -18.800 mm], [3.500 mm, -18.800 mm], [7.100 mm, -15.200 mm], [3.500 mm, -11.600 mm], [-3.500 mm, -11.600 mm], [-7.100 mm, -15.200 mm]]) }
+  kh_h5c = cut(kh_h5, depth: 2.700 mm, both: true)
+  sketch sp0 on xz(-12 mm) { p = polygon([[151.748 mm, 66.000 mm], [151.848 mm, 66.000 mm], [154.348 mm, 68.500 mm], [151.848 mm, 71.000 mm], [151.748 mm, 71.000 mm]]) }
+  sp0c = cut(sp0, depth: 3.600 mm, both: true)
+  sketch sp1 on xy(53.000 mm) { p = polygon([[151.748 mm, 13.300 mm], [151.848 mm, 13.300 mm], [154.198 mm, 15.650 mm], [151.848 mm, 18.000 mm], [151.748 mm, 18.000 mm]]) }
+  sp1c = cut(sp1, depth: 6.000 mm, both: true)
+  sketch sp2 on xy(17.650 mm) { p = polygon([[263.595 mm, 7.300 mm], [263.695 mm, 7.300 mm], [266.195 mm, 8.800 mm], [263.695 mm, 10.300 mm], [263.595 mm, 10.300 mm]]) }
+  sp2c = cut(sp2, depth: 4.800 mm, both: true)
+  sketch sp3 on place(origin: [12.150 mm, 5.200 mm, 0 mm], z: [0.000000, -1.000000, 0], x: [1.000000, 0.000000, 0]) { p = polygon([[-0.100 mm, 81.100 mm], [0.000 mm, 81.100 mm], [1.600 mm, 82.700 mm], [-0.100 mm, 82.700 mm]]) }
+  sp3c = cut(sp3, depth: 10.300 mm, both: true)
+  sketch sp4 on place(origin: [0.014 mm, 0.000 mm, 0 mm], z: [0.000000, -1.000000, 0], x: [1.000000, 0.000000, 0]) { p = polygon([[20.050 mm, 17.760 mm], [22.450 mm, 17.760 mm], [20.150 mm, 20.060 mm], [20.050 mm, 20.060 mm]]) }
+  sp4c = cut(sp4, depth: 20.300 mm, both: true)
+  sketch sp5 on place(origin: [0.066 mm, 0.000 mm, 22.610 mm], z: [0.014284, 0.000000, 0.999898], x: [0.999898, 0.000000, -0.014284]) { p = polygon([[12.800 mm, -8.050 mm], [12.900 mm, -8.050 mm], [15.450 mm, -5.500 mm], [12.900 mm, -2.950 mm], [12.800 mm, -2.950 mm]]) }
+  sp5c = cut(sp5, depth: 2.300 mm, both: true)
+  sketch sp6 on place(origin: [0.066 mm, 0.000 mm, 22.610 mm], z: [0.014284, 0.000000, 0.999898], x: [0.999898, 0.000000, -0.014284]) { p = polygon([[12.800 mm, 2.950 mm], [12.900 mm, 2.950 mm], [15.450 mm, 5.500 mm], [12.900 mm, 8.050 mm], [12.800 mm, 8.050 mm]]) }
+  sp6c = cut(sp6, depth: 2.300 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Kabelrillen in der Rückwand: führen die Leitungen hinter der U-Schiene nach oben, Flanken 45°, ohne Stützen
+  sketch kabelrille0 on xy(36.500 mm) { p = polygon([[-0.600 mm, 13.600 mm], [-0.600 mm, 11.700 mm], [4.200 mm, 11.700 mm], [6.100 mm, 13.600 mm]]) }
+  kabelrille0c = cut(kabelrille0, depth: 12.540 mm)
+  sketch kabelrille1 on xy(36.500 mm) { p = polygon([[14.500 mm, 13.600 mm], [16.400 mm, 11.700 mm], [20.500 mm, 11.700 mm], [22.400 mm, 13.600 mm]]) }
+  kabelrille1c = cut(kabelrille1, depth: 12.540 mm)
+  // Untere Strecke: an der Wand unter der Rampe hindurch, wächst aus der Rückwand
+  sketch td1 on place(origin: [0.000 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[-10.900 mm, -26.159 mm], [11.000 mm, -26.159 mm], [11.000 mm, -19.159 mm], [5.850 mm, -19.159 mm], [5.850 mm, -19.559 mm], [6.200 mm, -19.559 mm], [6.200 mm, -20.559 mm], [-6.200 mm, -20.559 mm], [-6.200 mm, -19.559 mm], [-5.850 mm, -19.559 mm], [-5.850 mm, -19.159 mm], [-10.900 mm, -19.159 mm]]) }
+  sketch td2 on place(origin: [250.195 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[-10.900 mm, -30.987 mm], [11.000 mm, -30.987 mm], [11.000 mm, -23.987 mm], [5.850 mm, -23.987 mm], [5.850 mm, -24.387 mm], [6.200 mm, -24.387 mm], [6.200 mm, -25.387 mm], [-6.200 mm, -25.387 mm], [-6.200 mm, -24.387 mm], [-5.850 mm, -24.387 mm], [-5.850 mm, -23.987 mm], [-10.900 mm, -23.987 mm]]) }
+  tdeck3 = loft([td1, td2])
+  sketch td4 on place(origin: [250.195 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[-10.900 mm, -30.987 mm], [9.800 mm, -30.987 mm], [9.800 mm, -23.987 mm], [5.850 mm, -23.987 mm], [5.850 mm, -24.387 mm], [6.200 mm, -24.387 mm], [6.200 mm, -25.387 mm], [-6.200 mm, -25.387 mm], [-6.200 mm, -24.387 mm], [-5.850 mm, -24.387 mm], [-5.850 mm, -23.987 mm], [-10.900 mm, -23.987 mm]]) }
+  sketch td5 on place(origin: [295.695 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[-10.900 mm, -31.865 mm], [9.800 mm, -31.865 mm], [9.800 mm, -24.865 mm], [5.850 mm, -24.865 mm], [5.850 mm, -25.265 mm], [6.200 mm, -25.265 mm], [6.200 mm, -26.265 mm], [-6.200 mm, -26.265 mm], [-6.200 mm, -25.265 mm], [-5.850 mm, -25.265 mm], [-5.850 mm, -24.865 mm], [-10.900 mm, -24.865 mm]]) }
+  tdeck6 = loft([td4, td5])
+  sketch td32 on place(origin: [-0.200 mm, -8.400 mm, -23.459 mm], z: [-1, 0, 0], x: [0, 1, 0]) { p = circle(d: 2.150 mm, center: [0.000 mm, 0.000 mm]) }
+  td32c = cut(td32, depth: 10.500 mm)
+  sketch td33 on place(origin: [-0.200 mm, 5.000 mm, -23.459 mm], z: [-1, 0, 0], x: [0, 1, 0]) { p = circle(d: 2.150 mm, center: [0.000 mm, 0.000 mm]) }
+  td33c = cut(td33, depth: 10.500 mm)
+  // Geländer vor dem Hänger
+  sketch l34a on place(origin: [245.000 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[9.000 mm, -24.887 mm], [10.800 mm, -24.887 mm], [10.800 mm, -13.887 mm], [9.000 mm, -13.887 mm]]) }
+  sketch l34b on place(origin: [250.195 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[9.000 mm, -24.987 mm], [10.800 mm, -24.987 mm], [10.800 mm, -13.987 mm], [9.000 mm, -13.987 mm]]) }
+  l34 = loft([l34a, l34b])
+  sketch l35a on place(origin: [250.095 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[9.000 mm, -26.987 mm], [10.100 mm, -26.987 mm], [10.100 mm, -13.987 mm], [9.000 mm, -13.987 mm]]) }
+  sketch l35b on place(origin: [295.695 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[9.000 mm, -27.865 mm], [10.100 mm, -27.865 mm], [10.100 mm, -14.865 mm], [9.000 mm, -14.865 mm]]) }
+  l35 = loft([l35a, l35b])
+  // Rückwand bis unter die Fahrbahn verlängert
+  sketch l39a on place(origin: [0.000 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[10.500 mm, -26.159 mm], [13.500 mm, -26.159 mm], [13.500 mm, -20.000 mm], [10.500 mm, -20.000 mm]]) }
+  sketch l39b on place(origin: [250.195 mm, 0 mm, 0 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = polygon([[10.500 mm, -30.987 mm], [13.500 mm, -30.987 mm], [13.500 mm, -20.000 mm], [10.500 mm, -20.000 mm]]) }
+  l39 = loft([l39a, l39b])
+  sketch td40 on place(origin: [295.895 mm, -8.400 mm, -29.165 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = circle(d: 2.150 mm, center: [0.000 mm, 0.000 mm]) }
+  td40c = cut(td40, depth: 10.500 mm)
+  sketch td41 on place(origin: [295.895 mm, 5.000 mm, -29.165 mm], z: [1, 0, 0], x: [0, 1, 0]) { p = circle(d: 2.150 mm, center: [0.000 mm, 0.000 mm]) }
+  td41c = cut(td41, depth: 10.500 mm)
+  // Dübellöcher an den Stößen für die wahlweisen Gleisdübel (G1), Ø 2 mm, je 10 mm tief
+  sketch duebel1 on place(origin: [-0.200 mm, 11.700 mm, 21.663 mm], z: [-0.999898, 0.000000, 0.014284], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.15 mm) }
+  duebel1c = cut(duebel1, depth: 10.5 mm)
+  sketch duebel1s on place(origin: [-0.200 mm, 11.700 mm, 21.663 mm], z: [-0.999898, 0.000000, 0.014284], x: [0.000000, 1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
+  duebel1sc = cut(duebel1s, depth: 0.6 mm)
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [59.996 mm, 0.000 mm, 16.803 mm], z: [-0.014284, 0.000000, -0.999898], x: [0.999898, 0.000000, -0.014284]) { t = text("T21", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
+}

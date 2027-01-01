@@ -1,0 +1,16 @@
+partdown 3
+part "U-Profil Wand 2" {
+  material "Aluminium"
+  color "#c9ccd1"
+  made bought
+
+  sketch u on yz {
+    o = polygon([[-10.000 mm, 12.000 mm], [0.000 mm, 12.000 mm], [0.000 mm, 32.000 mm], [-2.000 mm, 32.000 mm], [-2.000 mm, 14.000 mm], [-8.000 mm, 14.000 mm], [-8.000 mm, 32.000 mm], [-10.000 mm, 32.000 mm]])
+    outline = o
+  }
+  profil = extrude(u, 2994.000 mm)
+  // 6-mm-Bohrung im Steg für die Kabel zum Steuerstand, entgraten und Tülle setzen
+  sketch bo on xy(13 mm) { c = circle(d: 6 mm, center: [2925.000 mm, -5.000 mm]) }
+  boc = cut(bo, depth: 4 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

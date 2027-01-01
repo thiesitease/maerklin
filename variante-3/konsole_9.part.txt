@@ -1,0 +1,38 @@
+partdown 3
+part "Konsole C9 Abstellbahnhof links" {
+  material "PETG"
+  color "#59402c"
+  made by print(walls: 5, infill: 25)
+
+  // Hängt oben in der U-Schiene, unten eine Wandschraube 4 mm. Flach auf der Seite drucken, ohne Stützen
+  sketch p on yz(-14 mm) {
+    steg = polygon([[-10.600 mm, -150.000 mm], [-13.700 mm, -150.000 mm], [-13.700 mm, 35.000 mm], [-10.600 mm, 35.000 mm]])
+    haken = polygon([[-2.500 mm, 32.000 mm], [-10.800 mm, 32.000 mm], [-10.800 mm, 35.000 mm], [-2.500 mm, 35.000 mm]])
+    zunge = polygon([[-7.500 mm, 33.000 mm], [-7.500 mm, 24.000 mm], [-6.000 mm, 22.000 mm], [-4.000 mm, 22.000 mm], [-2.500 mm, 24.000 mm], [-2.500 mm, 33.000 mm]])
+    ruecken = polygon([[-13.500 mm, -150.000 mm], [-20.000 mm, -150.000 mm], [-20.000 mm, -34.394 mm], [-13.500 mm, -34.394 mm]])
+    arm = polygon([[-13.500 mm, -44.394 mm], [-86.000 mm, -44.394 mm], [-86.000 mm, -34.394 mm], [-13.500 mm, -34.394 mm]])
+    strebe = polygon([[-19.000 mm, -122.000 mm], [-19.000 mm, -107.000 mm], [-66.000 mm, -43.394 mm], [-83.000 mm, -43.394 mm]])
+    oben = polygon([[-13.500 mm, 8.077 mm], [-93.000 mm, 8.077 mm], [-93.000 mm, 14.077 mm], [-13.500 mm, 14.077 mm]])
+    r1 = polygon([[-0.300 mm, -16.000 mm], [-10.800 mm, -16.000 mm], [-10.800 mm, -6.000 mm], [-0.300 mm, -6.000 mm]])
+    r2 = polygon([[-0.300 mm, -150.000 mm], [-10.800 mm, -150.000 mm], [-10.800 mm, -130.000 mm], [-0.300 mm, -130.000 mm]])
+    outline = steg + haken + zunge + ruecken + arm + strebe + r1 + r2 + oben
+  }
+  konsole = extrude(p, 28 mm)
+  sketch w0 on xz(-0.1 mm) { c = circle(d: 4.5 mm, center: [0 mm, -140.000 mm]) }
+  wl0 = cut(w0, depth: 60 mm, both: true)
+  sketch wk0 on xz(14 mm) { c = circle(d: 9 mm, center: [0 mm, -140.000 mm]) }
+  wk0c = cut(wk0, depth: 60 mm)
+  sketch b5 on xy(-33.394 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -36.500 mm]) }
+  b5c = cut(b5, depth: 11 mm)
+  sketch b6 on xy(-33.394 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -61.500 mm]) }
+  b6c = cut(b6, depth: 11 mm)
+  sketch u5 on xy(15.077 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -43.700 mm]) }
+  u5c = cut(u5, depth: 8 mm)
+  sketch u6 on xy(15.077 mm) { c = circle(d: 2.100 mm, center: [0.000 mm, -68.700 mm]) }
+  u6c = cut(u6, depth: 8 mm)
+  frame print_bed = place(origin: [-14 mm, -40 mm, -50 mm], z: [-1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [0 mm, -16.7 mm, -150.300 mm], z: [0, 0, -1], x: [1, 0, 0]) { t = text("C9", height: 5.5 mm, font: bold, at: [0 mm, -2.75 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
+}

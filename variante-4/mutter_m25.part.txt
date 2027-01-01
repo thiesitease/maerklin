@@ -1,0 +1,12 @@
+partdown 3
+part "Sechskantmutter M2,5 (Kaufteil)" {
+  material "Steel"
+  color "#b8bcc0"
+  made bought
+
+  sketch a on xy(3.55 mm) { p = polygon([[2.887 mm, 0.000 mm], [1.443 mm, 2.500 mm], [-1.443 mm, 2.500 mm], [-2.887 mm, 0.000 mm], [-1.443 mm, -2.500 mm], [1.443 mm, -2.500 mm]]) }
+  mutter = extrude(a, 2 mm)
+  sketch b on xy(3.55 mm) { c = circle(d: 2.2 mm) }
+  loch = cut(b, depth: 6 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

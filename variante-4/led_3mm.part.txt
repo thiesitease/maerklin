@@ -1,0 +1,12 @@
+partdown 3
+part "LED 3 mm (Kaufteil)" {
+  material "PMMA"
+  color "#ffe9a0"
+  made bought
+
+  sketch a on xy(-1.0 mm) { c = circle(d: 3.8 mm) }
+  rand = extrude(a, 1 mm)
+  sketch b on xy(0 mm) { c = circle(d: 3 mm) }
+  koerper = extrude(b, 4.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

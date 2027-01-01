@@ -1,35 +1,23 @@
 partdown 3
-part "Lasche 8" {
+part "Lasche 8 untere Strecke" {
   material "PETG"
-  color "#d9822b"
-  made by print(walls: 5, infill: 100)
+  color "#59402c"
+  made by print(walls: 5, infill: 40)
 
-  // Unter den Stoß in die Tasche legen, 4 x Senkschraube M2,5 x 5 von unten. Flach drucken, Senkungen oben
-  sketch s on xy(0 mm) { p = polygon([[-29.589 mm, 9.924 mm], [-22.827 mm, 8.736 mm], [-17.166 mm, 7.975 mm], [-11.459 mm, 7.440 mm], [-5.732 mm, 7.105 mm], [0.064 mm, 7.000 mm], [6.000 mm, 7.000 mm], [12.000 mm, 7.000 mm], [18.000 mm, 7.000 mm], [24.000 mm, 7.000 mm], [31.000 mm, 7.000 mm], [31.000 mm, -7.000 mm], [24.000 mm, -7.000 mm], [18.000 mm, -7.000 mm], [12.000 mm, -7.000 mm], [6.000 mm, -7.000 mm], [-0.064 mm, -7.000 mm], [-6.268 mm, -6.885 mm], [-12.521 mm, -6.520 mm], [-18.754 mm, -5.935 mm], [-24.993 mm, -5.096 mm], [-32.011 mm, -3.864 mm]]) }
-  lasche = extrude(s, 2.500 mm)
-  sketch d0 on xy(3.500 mm) { c = circle(d: 2.7 mm, center: [-17.000 mm, 4.930 mm]) }
-  dc0 = cut(d0, depth: 4.500 mm)
-  sketch k0 on xy(1.2 mm) { c = circle(d: 5.2 mm, center: [-17.000 mm, 4.930 mm]) }
-  kc0 = cut(k0, depth: 1.3 mm)
-  sketch d1 on xy(3.500 mm) { c = circle(d: 2.7 mm, center: [-8.000 mm, -3.773 mm]) }
-  dc1 = cut(d1, depth: 4.500 mm)
-  sketch k1 on xy(1.2 mm) { c = circle(d: 5.2 mm, center: [-8.000 mm, -3.773 mm]) }
-  kc1 = cut(k1, depth: 1.3 mm)
-  sketch d2 on xy(3.500 mm) { c = circle(d: 2.7 mm, center: [8.000 mm, 4.000 mm]) }
-  dc2 = cut(d2, depth: 4.500 mm)
-  sketch k2 on xy(1.2 mm) { c = circle(d: 5.2 mm, center: [8.000 mm, 4.000 mm]) }
-  kc2 = cut(k2, depth: 1.3 mm)
-  sketch d3 on xy(3.500 mm) { c = circle(d: 2.7 mm, center: [17.000 mm, -4.000 mm]) }
-  dc3 = cut(d3, depth: 4.500 mm)
-  sketch k3 on xy(1.2 mm) { c = circle(d: 5.2 mm, center: [17.000 mm, -4.000 mm]) }
-  kc3 = cut(k3, depth: 1.3 mm)
-  sketch e0 on xy(3.500 mm) { c = circle(d: 4.3 mm, center: [-25.000 mm, 2.011 mm]) }
-  ec0 = cut(e0, depth: 4.500 mm)
-  sketch e1 on xy(3.500 mm) { c = circle(d: 4.3 mm, center: [25.000 mm, 0.000 mm]) }
-  ec1 = cut(e1, depth: 4.500 mm)
-  frame print_bed = place(origin: [0 mm, 0 mm, 2.500 mm], z: [0, 0, 1])
+  // Verbindet N1 und N2 von unten. Flach drucken
+  sketch e1 on xy(-47.050 mm) { p = polygon([[-30.000 mm, -17.500 mm], [30.000 mm, -17.500 mm], [30.000 mm, -44.500 mm], [-30.000 mm, -44.500 mm]]) }
+  e1k = extrude(e1, 8.000 mm)
+  sketch pl2 on xy(-38.050 mm) { p = circle(d: 2.100 mm, center: [-22.000 mm, -40.900 mm]) }
+  pl2c = cut(pl2, depth: 10.000 mm)
+  sketch pl3 on xy(-38.050 mm) { p = circle(d: 2.100 mm, center: [-8.000 mm, -40.900 mm]) }
+  pl3c = cut(pl3, depth: 10.000 mm)
+  sketch pl4 on xy(-38.050 mm) { p = circle(d: 2.100 mm, center: [8.000 mm, -40.900 mm]) }
+  pl4c = cut(pl4, depth: 10.000 mm)
+  sketch pl5 on xy(-38.050 mm) { p = circle(d: 2.100 mm, center: [22.000 mm, -40.900 mm]) }
+  pl5c = cut(pl5, depth: 10.000 mm)
+  frame print_bed = place(origin: [0.000 mm, -28.000 mm, -47.050 mm], z: [0, 0, -1])
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
   // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [0.239 mm, 0.674 mm, -0.300 mm], z: [0.000000, 0.000000, -1.000000], x: [0.866025, -0.500000, 0.000000]) { t = text("L8", height: 5.5 mm, font: bold, at: [0 mm, -2.75 mm], align: center) }
+  sketch nummer on place(origin: [0.000 mm, -28.000 mm, -47.350 mm], z: [0, 0, -1], x: [1, 0, 0]) { t = text("L8", height: 8.000 mm, font: bold, at: [0 mm, -4.000 mm], align: center) }
   gravur = cut(nummer, depth: 0.90 mm)
 }

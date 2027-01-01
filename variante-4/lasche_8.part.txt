@@ -1,0 +1,23 @@
+partdown 3
+part "Lasche 8 untere Strecke" {
+  material "PETG"
+  color "#59402c"
+  made by print(walls: 5, infill: 40)
+
+  // Verbindet N1 und N2 von unten. Flach drucken
+  sketch e1 on xy(-47.050 mm) { p = polygon([[-30.000 mm, -17.500 mm], [30.000 mm, -17.500 mm], [30.000 mm, -44.500 mm], [-30.000 mm, -44.500 mm]]) }
+  e1k = extrude(e1, 8.000 mm)
+  sketch pl2 on xy(-38.050 mm) { p = circle(d: 2.100 mm, center: [-22.000 mm, -40.900 mm]) }
+  pl2c = cut(pl2, depth: 10.000 mm)
+  sketch pl3 on xy(-38.050 mm) { p = circle(d: 2.100 mm, center: [-8.000 mm, -40.900 mm]) }
+  pl3c = cut(pl3, depth: 10.000 mm)
+  sketch pl4 on xy(-38.050 mm) { p = circle(d: 2.100 mm, center: [8.000 mm, -40.900 mm]) }
+  pl4c = cut(pl4, depth: 10.000 mm)
+  sketch pl5 on xy(-38.050 mm) { p = circle(d: 2.100 mm, center: [22.000 mm, -40.900 mm]) }
+  pl5c = cut(pl5, depth: 10.000 mm)
+  frame print_bed = place(origin: [0.000 mm, -28.000 mm, -47.050 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // Teilenummer laut Übersichtskarte. Von unten lesbar
+  sketch nummer on place(origin: [0.000 mm, -28.000 mm, -47.350 mm], z: [0, 0, -1], x: [1, 0, 0]) { t = text("L8", height: 8.000 mm, font: bold, at: [0 mm, -4.000 mm], align: center) }
+  gravur = cut(nummer, depth: 0.90 mm)
+}
