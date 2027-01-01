@@ -18,12 +18,13 @@ part "Rampentunnel Wand 1 Nr 2" {
     outline = boden + rinne + nase
   }
   boden0 = loft([a0, b0])
+  // Rückwand 14 mm verlängert. Nut zur Wand hin: LED-Streifen bis 10 mm Breite einkleben, das Licht fällt auf die Wand
   sketch quer on yz {
     dach = polygon([[-14.500 mm, 79.000 mm], [-9.509 mm, 79.000 mm], [-9.509 mm, 78.000 mm], [-8.509 mm, 78.000 mm], [-8.509 mm, 80.500 mm], [-0.009 mm, 80.500 mm], [-0.009 mm, 78.000 mm], [0.991 mm, 78.000 mm], [0.991 mm, 79.000 mm], [13.500 mm, 79.000 mm], [13.500 mm, 82.600 mm], [-14.500 mm, 82.600 mm]])
     blende = polygon([[-14.500 mm, 74.000 mm], [-13.300 mm, 74.000 mm], [-13.300 mm, 80.200 mm], [-14.500 mm, 80.200 mm]])
     leiste = polygon([[13.300 mm, 76.000 mm], [15.500 mm, 78.000 mm], [15.500 mm, 80.000 mm], [13.300 mm, 80.000 mm]])
-    hinten = polygon([[10.500 mm, -24.000 mm], [13.500 mm, -24.000 mm], [13.500 mm, 82.000 mm], [10.500 mm, 82.000 mm]])
-    schuerze = polygon([[13.300 mm, -24.000 mm], [16.500 mm, -24.000 mm], [16.500 mm, -8.000 mm], [13.300 mm, -8.000 mm]])
+    hinten = polygon([[10.500 mm, -38.000 mm], [13.500 mm, -38.000 mm], [13.500 mm, 82.000 mm], [10.500 mm, 82.000 mm]])
+    schuerze = polygon([[13.300 mm, -38.000 mm], [16.500 mm, -38.000 mm], [16.500 mm, -36.500 mm], [14.000 mm, -36.500 mm], [14.000 mm, -25.500 mm], [16.500 mm, -25.500 mm], [16.500 mm, -8.000 mm], [13.300 mm, -8.000 mm]])
     abschluss = polygon([[13.300 mm, 52.000 mm], [23.600 mm, 52.000 mm], [23.600 mm, 54.000 mm], [13.300 mm, 54.000 mm]])
     boden_unten = polygon([[13.300 mm, -16.000 mm], [23.600 mm, -16.000 mm], [23.600 mm, -14.000 mm], [13.300 mm, -14.000 mm]])
     steg = polygon([[13.300 mm, 27.000 mm], [14.000 mm, 27.000 mm], [14.000 mm, 35.000 mm], [13.300 mm, 35.000 mm]])
@@ -251,7 +252,7 @@ part "Rampentunnel Wand 1 Nr 2" {
   duebel4c = cut(duebel4, depth: 10.5 mm)
   sketch duebel4s on place(origin: [295.896 mm, -8.083 mm, 25.887 mm], z: [0.999898, 0.000000, 0.014284], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
   duebel4sc = cut(duebel4s, depth: 0.6 mm)
-  // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [60.004 mm, 0.000 mm, 18.517 mm], z: [0.014284, 0.000000, -0.999898], x: [0.999898, 0.000000, 0.014284]) { t = text("T2", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
-  gravur = cut(nummer, depth: 0.90 mm)
+  // Teilenummer laut Übersichtskarte. Außen auf der untersten Platte, auch am fertigen Aufbau von unten lesbar
+  sketch nummer on place(origin: [90.000 mm, -23.000 mm, 0.975 mm], z: [-0.053900, 0, -0.998546], x: [0.998546, 0, -0.053900]) { t = text("T2", height: 14.0 mm, font: bold, at: [0 mm, -7.00 mm], align: center) }
+  gravur = cut(nummer, depth: 1.80 mm, both: true)
 }
