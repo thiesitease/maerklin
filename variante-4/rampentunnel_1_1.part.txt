@@ -326,7 +326,7 @@ part "Rampentunnel Wand 1 Nr 1" {
   drc0c = cut(drc0, depth: 21.000 mm, both: true)
   sketch drc1 on xy(-25.500 mm) { p = polygon([[25.754 mm, -45.353 mm], [27.473 mm, -46.596 mm], [28.717 mm, -44.878 mm], [26.998 mm, -43.634 mm]]) }
   drc1c = cut(drc1, depth: 21.000 mm, both: true)
-  // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [59.991 mm, 0.000 mm, 15.523 mm], z: [-0.031529, 0.000000, -0.999503], x: [0.999503, 0.000000, -0.031529]) { t = text("T1", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
-  gravur = cut(nummer, depth: 0.90 mm)
+  // Teilenummer laut Übersichtskarte. Außen auf der untersten Platte, auch am fertigen Aufbau von unten lesbar
+  sketch nummer on place(origin: [110.000 mm, 0.000 mm, -29.742 mm], z: [0.019293, 0, -0.999814], x: [0.999814, 0, 0.019293]) { t = text("T1", height: 14.0 mm, font: bold, at: [0 mm, -7.00 mm], align: center) }
+  gravur = cut(nummer, depth: 1.80 mm, both: true)
 }

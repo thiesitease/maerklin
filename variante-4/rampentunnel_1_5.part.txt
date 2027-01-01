@@ -383,7 +383,7 @@ part "Rampentunnel Wand 1 Nr 5" {
   duebel5c = cut(duebel5, depth: 10.5 mm)
   sketch duebel5s on place(origin: [295.896 mm, -8.083 mm, 38.000 mm], z: [1.000000, 0.000000, 0.000000], x: [0.000000, -1.000000, 0.000000]) { c = circle(d: 2.8 mm) }
   duebel5sc = cut(duebel5s, depth: 0.6 mm)
-  // Teilenummer laut Übersichtskarte. Von unten lesbar
-  sketch nummer on place(origin: [60.003 mm, 0.000 mm, 30.696 mm], z: [0.008933, 0.000000, -0.999960], x: [0.999960, 0.000000, 0.008933]) { t = text("T5", height: 10.0 mm, font: bold, at: [0 mm, -5.00 mm], align: center) }
-  gravur = cut(nummer, depth: 0.90 mm)
+  // Teilenummer laut Übersichtskarte. Außen auf der untersten Platte, auch am fertigen Aufbau von unten lesbar
+  sketch nummer on place(origin: [60.000 mm, -23.000 mm, -8.000 mm], z: [0.000000, 0, -1.000000], x: [1.000000, 0, 0.000000]) { t = text("T5", height: 14.0 mm, font: bold, at: [0 mm, -7.00 mm], align: center) }
+  gravur = cut(nummer, depth: 1.80 mm, both: true)
 }
